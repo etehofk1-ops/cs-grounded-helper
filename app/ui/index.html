@@ -143,6 +143,22 @@ mark{background:linear-gradient(transparent 8%,#ffec8a 8%,#ffec8a 92%,transparen
 .agent dl{margin:0}.agent dt{font-size:var(--fsXS);color:var(--mute);margin-top:12px;font-weight:800}.agent dd{margin:2px 0 0}
 .confirm{margin-top:16px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:800;font-size:var(--fsS)}
 .confirmed{margin-top:12px;color:var(--green);font-weight:800;font-size:var(--fsS)}
+/* 문서 갱신 시연 — 서버를 DEMO_LIVE=1 로 띄웠을 때만 보인다 */
+.docadd{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.docadd .sec{margin:0 0 6px}
+.docadd .doc{margin:0}
+.addbtn{margin-top:12px;border:0;background:var(--green);color:#fff;border-radius:10px;padding:9px 16px;font-weight:800;font-size:var(--fsS)}
+.addbtn:disabled{opacity:.55;cursor:default}
+.addst{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:var(--fsS);font-weight:700;color:var(--gray);animation:rise 280ms var(--ease)}
+.addst.ok{color:var(--green)}
+.addst.fail{color:var(--red)}
+.addst .clock{font-variant-numeric:tabular-nums;color:var(--ink)}
+.docadd code.cmd{font-size:var(--mono);line-height:1.45;background:#f3f4f6;border-radius:7px;padding:6px 9px;display:block;margin-top:8px;word-break:break-all;color:#2b2f36}
+.again{margin-top:10px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:800;font-size:var(--fsS)}
+.again:disabled{opacity:.55;cursor:default}
+.newtag{display:inline-block;margin-left:7px;background:var(--green);color:#fff;border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:800;vertical-align:1px}
+.docst{font-size:var(--fsXS);font-weight:800;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--graySoft);color:var(--gray);white-space:nowrap;transition:background var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.docst.on{background:var(--greenSoft);color:var(--green);border-color:var(--greenLine)}
 
 /* 호출 기록 */
 .models{position:sticky;top:-18px;z-index:2;margin:-18px -22px 14px;padding:12px 22px;background:#f8f9fb;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
@@ -228,6 +244,7 @@ html.s1080 .cmp .v{font-size:25px}
       </div>
     </div>
     <button class="reset" id="resetBtn">처음으로</button>
+    <span class="docst" id="docSt" hidden>문서 처음 그대로</span><button class="reset" id="docResetBtn" title="문서 사본을 처음 문서로 되돌리고 색인을 새로 고친 뒤 화면을 비웁니다" hidden>처음 상태로</button>
   </div>
 </header>
 <main>
@@ -326,8 +343,9 @@ html.s1080 .cmp .v{font-size:25px}
       '<span class="mb"><span class="tag t-ar">AutoRAG</span><span class="mono">' + esc(INFO.autorag || "autorag CLI") + "</span></span>";
   }
   renderModels();
-  if (!DEMO) fetch("/api/info").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+  var infoP = DEMO ? Promise.resolve() : fetch("/api/info").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
     if (j && j.model) { INFO = j; renderModels(); }
+    if (j && j.demo_live) return enableDocLive();
   }).catch(function () {});
 
   // ---------- API ----------
@@ -508,7 +526,7 @@ html.s1080 .cmp .v{font-size:25px}
         var cls = unresolved || won === null ? "both" : (won ? "new" : "old");
         var lab = unresolved ? " · 사람이 판단" : won === null ? "" : (won ? " · 따른 문서" : " · 따르지 않음");
         vs.appendChild(el("div", "doc " + cls,
-          '<div class="src">' + esc(p.doc) + " · " + esc(cid) + lab + "</div>" +
+          '<div class="src">' + esc(p.doc) + " · " + esc(cid) + lab + newTag(cid) + "</div>" +
           (cls === "new" ? "<mark>" + esc(p.text) + "</mark>" : esc(p.text))));
       }
       pane.appendChild(vs);
@@ -527,7 +545,7 @@ html.s1080 .cmp .v{font-size:25px}
       var ps = await getPassage(id);
       var on = !focusId || id === focusId;
       var box = el("div", "doc" + (on ? "" : " dim") + (id === focusId ? " focus" : ""),
-        '<div class="src">' + esc(ps.doc) + " · " + esc(id) + "</div>" + (id === focusId ? "<mark>" + esc(ps.text) + "</mark>" : esc(ps.text)));
+        '<div class="src">' + esc(ps.doc) + " · " + esc(id) + newTag(id) + "</div>" + (id === focusId ? "<mark>" + esc(ps.text) + "</mark>" : esc(ps.text)));
       pane.appendChild(box);
       if (id === focusId) focusEl = box;
     }
@@ -587,11 +605,103 @@ html.s1080 .cmp .v{font-size:25px}
       card.appendChild(el("div", "confirmed", "✓ 상담원이 확정함 · " + hhmm(new Date()) + " 기록"));
     });
     card.appendChild(btn);
+    if (DOCLIVE && docRule && /리넨|LN-1150/.test(q)) {
+      var add = docAddBlock(q);
+      card.appendChild(add);
+      if (PLAY && !playAdded) { playAdded = true; setTimeout(function () { var b = add.querySelector(".addbtn"); if (b && !b.disabled) b.click(); }, 3000); }
+    }
     pane.appendChild(card);
     clampBlock(reason, 2);
     $("#agDot").hidden = false;
     showTab("ag");
   }
+
+  // ---------- 문서 갱신 시연 (서버가 DEMO_LIVE=1 일 때만) ----------
+  // 상담원 판단을 문서 사본(demo_live/docs)에 한 문단 덧붙이고 AutoRAG lite 색인을 새로 고친다.
+  // 평가 정본·평가용 lite 홈은 서버가 건드리지 않는다.
+  var DOCLIVE = false, docRule = null, ADDED = {}, playAdded = false;
+  var PLAY = qs.get("play") === "1";   // 녹화용: 처음 상태로 → 질문 → 문서에 추가 → 다시 묻기를 저절로
+  function docLabel(f) { return String(f || "").replace(/\.md$/, "").replace(/_/g, " "); }
+  function newTag(id) { return ADDED[id] ? '<span class="newtag">방금 추가</span>' : ""; }
+  function setDocState(added) {
+    var s = $("#docSt");
+    s.hidden = false;
+    s.classList.toggle("on", !!added);
+    s.textContent = added ? "문서에 " + (docRule ? docRule.rule_id : "") + " 추가됨" : "문서 처음 그대로";
+  }
+  function enableDocLive() {
+    return fetch("/api/demo/status").then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+      if (!st) return;
+      DOCLIVE = true; docRule = st;
+      $("#docResetBtn").hidden = false;
+      setDocState(st.rule_added);
+    }).catch(function () {});
+  }
+  function logRefresh(r, what) {
+    var c = r.counts || {};
+    addLog('<div class="hd"><span class="tag t-ar">AutoRAG</span>lite refresh<span class="ms">' + fmtMs(r.refresh_ms) + "</span></div>" +
+      '<div class="sub">' + what + " · 다시 색인한 파일 <b>" + (c.written != null ? c.written : "-") + "</b>개</div>" +
+      (r.command ? '<code class="cmd">$ ' + esc(r.command) + "</code>" : ""));
+  }
+  function docAddBlock(q) {
+    var box = el("div", "docadd");
+    box.appendChild(el("div", "sec", "상담원 판단을 문서로 남기기"));
+    var m = /^\[[A-Z]{2}-\d{2}\]\s*([\s\S]*)$/.exec(docRule.rule_text || "");
+    box.appendChild(el("div", "doc new", '<div class="src">' + esc(docLabel(docRule.file)) + " · " + esc(docRule.rule_id) + " · 덧붙일 문단</div>" + esc(m ? m[1] : docRule.rule_text)));
+    var btn = el("button", "addbtn", "판단을 문서에 추가");
+    btn.type = "button";
+    if (docRule.rule_added) { btn.disabled = true; btn.textContent = "이미 문서에 있음"; }
+    btn.addEventListener("click", function () { docAdd(btn, box, q); });
+    box.appendChild(btn);
+    return box;
+  }
+  async function docAdd(btn, box, q) {
+    btn.disabled = true;
+    document.body.dataset.docstate = "adding";
+    var st = el("div", "addst", '<span class="spin"></span><span>문서에 덧붙이고 AutoRAG 색인 새로 고치는 중 · <span class="clock">0.0초</span></span>');
+    var cmd = el("code", "cmd", "$ autorag lite refresh --json");
+    box.append(st, cmd);
+    var clk = st.querySelector(".clock"), t0 = performance.now();
+    var tmr = setInterval(function () { clk.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "초"; }, 100);
+    try {
+      var r = await post("/api/demo/add_rule", {});
+      clearInterval(tmr);
+      ADDED[r.rule_id] = true; delete passageCache[r.rule_id];
+      docRule.rule_added = true; setDocState(true);
+      st.className = "addst ok";
+      st.innerHTML = "✓ " + esc(docLabel(r.file)) + "에 " + esc(r.rule_id) + (r.added ? " 추가" : " 이미 있음") + " · 색인 새로 고침 " + fmtMs(r.refresh_ms);
+      cmd.textContent = "$ " + (r.command || "autorag lite refresh --json");
+      logRefresh(r, "문서 사본 <b>" + esc(docLabel(r.file)) + "</b>에 " + esc(r.rule_id) + " 덧붙임");
+      var again = el("button", "again", "같은 질문 다시 묻기");
+      again.type = "button";
+      again.addEventListener("click", function () { again.disabled = true; ask(q); });
+      box.appendChild(again);
+      document.body.dataset.docstate = "added";
+      if (PLAY) setTimeout(function () { if (!again.disabled) again.click(); }, 1500);
+    } catch (e) {
+      clearInterval(tmr);
+      st.className = "addst fail";
+      st.textContent = "추가하지 못했습니다 · " + e.message;
+      btn.disabled = false;
+      document.body.dataset.docstate = "fail";
+    }
+  }
+  async function docReset() {
+    var b = $("#docResetBtn"), old = b.textContent;
+    b.disabled = true; b.textContent = "되돌리는 중…";
+    try {
+      var r = await post("/api/demo/reset", {});
+      ADDED = {}; playAdded = false;
+      if (docRule) { delete passageCache[docRule.rule_id]; docRule.rule_added = false; }
+      setDocState(false);
+      $("#resetBtn").click();
+      logRefresh(r, "문서 사본을 처음 문서로 되돌림");
+      delete document.body.dataset.docstate;
+    } catch (e) {
+      $("#docSt").textContent = "되돌리지 못함 · " + e.message;
+    } finally { b.disabled = false; b.textContent = old; }
+  }
+  $("#docResetBtn").addEventListener("click", function () { docReset(); });
 
   // ---------- 비교표 ----------
   var CMP_ROWS = [
@@ -892,12 +1002,14 @@ html.s1080 .cmp .v{font-size:25px}
   }
 
   // ---------- 녹화·시연용 주소 ----------
-  // ?ask=C04|C05|H01  &r=basic|autorag|agent  &agent=live|cached  &size=1080  &tab=ev|ag|lg|cp
+  // ?ask=C04|C05|H01  &r=basic|autorag|agent  &agent=live|cached  &size=1080  &tab=ev|ag|lg|cp  &play=1(DEMO_LIVE 서버)
   var rq = qs.get("r");
   if (rq && /^(basic|autorag|agent)$/.test(rq)) setRetr(rq);
   var autoKey = (qs.get("ask") || "").toUpperCase();
   var exBtn = document.querySelector('.ex[data-k="' + autoKey + '"]');
-  if (exBtn) setTimeout(function () { exBtn.click(); }, 400);
+  // &play=1 (문서 갱신 시연 서버에서만): 문서를 처음 상태로 되돌린 뒤 묻는다 → 넘김 → 문서에 추가 → 다시 묻기
+  if (exBtn && PLAY) infoP.then(function () { return DOCLIVE ? docReset() : null; }).then(function () { setTimeout(function () { exBtn.click(); }, 400); });
+  else if (exBtn) setTimeout(function () { exBtn.click(); }, 400);
   if (qs.get("tab")) showTab(qs.get("tab"));
 })();
 </script>

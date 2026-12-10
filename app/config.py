@@ -19,7 +19,16 @@ AUTORAG_BIN = os.getenv("AUTORAG_BIN", "autorag")
 AUTORAG_HOME_DIR = os.getenv("AUTORAG_HOME_DIR", str(ROOT / "autorag_home"))
 AUTORAG_PATH_PREFIX = os.getenv("AUTORAG_PATH_PREFIX", "")
 
-DOCS_DIR = ROOT / "data" / "policy_docs"
+# 정책 문서 폴더. 평가 정본은 data/policy_docs, 다른 사본으로 돌릴 땐 환경 변수 DOCS_DIR
+DOCS_DIR = Path(os.getenv("DOCS_DIR", str(ROOT / "data" / "policy_docs")))
+
+# 문서 갱신 시연(DEMO_LIVE=1): 상담원 판단을 문서 사본에 덧붙이고 lite 색인을 새로 고친다.
+# 평가 정본·평가용 lite 홈은 건드리지 않게, 켜면 문서·lite 홈을 demo_live/ 안 사본으로 바꾼다.
+DEMO_LIVE = os.getenv("DEMO_LIVE", "0") == "1"
+DEMO_DIR = ROOT / "demo_live"
+if DEMO_LIVE:
+    DOCS_DIR = DEMO_DIR / "docs"
+    AUTORAG_HOME_DIR = str(DEMO_DIR / "home")
 # 다른 문항 파일(예: 처음 보는 질문 data/holdout_questions.csv)로 돌릴 땐 환경 변수 QUESTIONS_CSV
 QUESTIONS_CSV = Path(os.getenv("QUESTIONS_CSV", str(ROOT / "data" / "test_questions.csv")))
 LOGS_DIR = ROOT / "logs"

@@ -195,9 +195,50 @@ def api_info():
     try:
         from app import config  # noqa: WPS433
         return {"fast_model": config.QWEN_FAST_MODEL, "model": config.QWEN_MODEL,
-                "verify_thinking": config.QWEN_VERIFY_THINKING, "autorag": _autorag_version()}
+                "verify_thinking": config.QWEN_VERIFY_THINKING, "autorag": _autorag_version(),
+                "demo_live": config.DEMO_LIVE}
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
+
+
+# ---- 문서 갱신 시연 (DEMO_LIVE=1 일 때만 켬) ------------------------------
+# 상담원 판단을 demo_live/docs 사본에 한 문단 덧붙이고 lite 색인을 새로 고친다.
+# 평가 정본(data/policy_docs)·평가용 lite 홈은 건드리지 않는다(app/demo_live.py).
+def _register_demo_live():
+    try:
+        from app import config  # noqa: WPS433
+    except Exception:
+        return
+    if not config.DEMO_LIVE:
+        return
+    from app import demo_live  # noqa: WPS433
+
+    if not demo_live.is_ready():
+        demo_live.setup()
+
+    def _fail(kind: str, e: Exception) -> JSONResponse:
+        return JSONResponse({"error": kind, "detail": f"{type(e).__name__}: {e}"}, status_code=500)
+
+    @app.get("/api/demo/status")
+    def api_demo_status():
+        return demo_live.status()
+
+    @app.post("/api/demo/add_rule")
+    def api_demo_add_rule():
+        try:
+            return demo_live.add_rule()
+        except Exception as e:  # noqa: BLE001
+            return _fail("add_rule_failed", e)
+
+    @app.post("/api/demo/reset")
+    def api_demo_reset():
+        try:
+            return demo_live.reset()
+        except Exception as e:  # noqa: BLE001
+            return _fail("reset_failed", e)
+
+
+_register_demo_live()
 
 
 # ---- AutoRAG Agent 실시간 실행 (SSE) ------------------------------------

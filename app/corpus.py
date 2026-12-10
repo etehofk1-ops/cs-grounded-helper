@@ -1,17 +1,30 @@
 """정책 문서를 [XX-NN] 태그 문단 단위로 나눈다."""
 import re
-from functools import lru_cache
 
-from app.config import DOCS_DIR
+from app import config
 
 TAG_RE = re.compile(r"^\[([A-Z]{2}-\d{2})\]\s*")
 ID_RE = re.compile(r"\[([A-Z]{2}-\d{2})\]")
 
+# 문서 파일의 (이름, 수정 시각, 크기)가 바뀌면 다시 읽는다(문서 갱신 시연에서 문단이 늘었다 줄었다 한다).
+_cache: dict = {"sig": None, "paras": [], "index": {}}
 
-@lru_cache(maxsize=1)
-def load() -> list[dict]:
+
+def _files():
+    return sorted(config.DOCS_DIR.glob("*.md"))
+
+
+def _signature(files) -> tuple:
+    out = []
+    for path in files:
+        st = path.stat()
+        out.append((path.name, st.st_mtime_ns, st.st_size))
+    return tuple(out)
+
+
+def _parse(files) -> list[dict]:
     paras: list[dict] = []
-    for path in sorted(DOCS_DIR.glob("*.md")):
+    for path in files:
         lines = path.read_text(encoding="utf-8").splitlines()
         title = next((l.lstrip("# ").strip() for l in lines if l.startswith("# ")), path.stem)
         cur = None
@@ -28,9 +41,18 @@ def load() -> list[dict]:
     return paras
 
 
-@lru_cache(maxsize=1)
+def load() -> list[dict]:
+    files = _files()
+    sig = _signature(files)
+    if sig != _cache["sig"]:
+        paras = _parse(files)
+        _cache.update(sig=sig, paras=paras, index={p["id"]: p for p in paras})
+    return _cache["paras"]
+
+
 def _index() -> dict:
-    return {p["id"]: p for p in load()}
+    load()
+    return _cache["index"]
 
 
 def get(pid: str) -> dict | None:

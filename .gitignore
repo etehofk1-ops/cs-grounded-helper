@@ -11,3 +11,4 @@ logs/raw/
 .DS_Store
 .jikji*
 logs/tmp_*
+demo_live/
