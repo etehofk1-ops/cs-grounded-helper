@@ -661,6 +661,9 @@ html.s1080 .cmp .v{font-size:25px}
     var st = el("div", "addst", '<span class="spin"></span><span>문서에 덧붙이고 AutoRAG 색인 새로 고치는 중 · <span class="clock">0.0초</span></span>');
     var cmd = el("code", "cmd", "$ autorag lite refresh --json");
     box.append(st, cmd);
+    var pane = $("#p-ag");
+    function toEnd() { pane.scrollTop = pane.scrollHeight; }   // 패널 안에서만 굴린다(scrollIntoView 는 머리를 밀어냄)
+    toEnd();
     var clk = st.querySelector(".clock"), t0 = performance.now();
     var tmr = setInterval(function () { clk.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "초"; }, 100);
     try {
@@ -676,6 +679,7 @@ html.s1080 .cmp .v{font-size:25px}
       again.type = "button";
       again.addEventListener("click", function () { again.disabled = true; ask(q); });
       box.appendChild(again);
+      toEnd();
       document.body.dataset.docstate = "added";
       if (PLAY) setTimeout(function () { if (!again.disabled) again.click(); }, 1500);
     } catch (e) {
