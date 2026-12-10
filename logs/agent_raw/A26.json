@@ -1,0 +1,35 @@
+{
+ "id": "A26",
+ "question": "무통장입금 주문 현금영수증은 어떻게 받나요?",
+ "exit": 0,
+ "ms": 44435,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 7,
+ "final": {
+  "answer": "**계좌이체·무통장입금 주문은 결제일로부터 7일 안에 마이페이지 '주문 상세'에서 현금영수증을 신청하면 됩니다.** [1]",
+  "results": [
+   {
+    "number": 1,
+    "title": "07_자주묻는질문.md",
+    "summary": "계좌이체·무통장입금 주문은 결제일로부터 7일 안에 마이페이지 '주문 상세'에서 현금영수증을 신청하면 됩니다.**",
+    "source": "data/policy_docs/07_자주묻는질문.md",
+    "locations": [
+     {
+      "lineStart": 20,
+      "lineEnd": 32,
+      "section": "결마켓 자주 묻는 질문 (고객용)"
+     }
+    ]
+   }
+  ]
+ }
+}

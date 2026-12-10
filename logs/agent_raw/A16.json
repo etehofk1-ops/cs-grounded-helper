@@ -1,0 +1,35 @@
+{
+ "id": "A16",
+ "question": "하의 L 사이즈 허리는 몇 cm인가요?",
+ "exit": 0,
+ "ms": 50891,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 8,
+ "final": {
+  "answer": "**하의 L 사이즈 허리는 80cm입니다.**\n\n결마켓 사이즈 안내 기준 하의 허리 둘레는 S 72cm, M 76cm, **L 80cm**, XL 84cm이며, 단면이 아닌 둘레 기준입니다 [1].",
+  "results": [
+   {
+    "number": 1,
+    "title": "03_사이즈.md",
+    "summary": "결마켓 사이즈 안내 기준 하의 허리 둘레는 S 72cm, M 76cm, **L 80cm**, XL 84cm이며, 단면이 아닌 둘레 기준입니다",
+    "source": "data/policy_docs/03_사이즈.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 13,
+      "section": "결마켓 사이즈 안내"
+     }
+    ]
+   }
+  ]
+ }
+}

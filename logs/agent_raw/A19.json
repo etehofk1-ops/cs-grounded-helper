@@ -1,0 +1,35 @@
+{
+ "id": "A19",
+ "question": "적립금은 얼마부터 쓸 수 있나요?",
+ "exit": 0,
+ "ms": 48944,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 4,
+ "final": {
+  "answer": "**적립금은 1,000원 이상 모였을 때부터 10원 단위로 사용할 수 있습니다.** 한 주문에서는 결제 금액의 최대 30%까지 쓸 수 있습니다 [1].",
+  "results": [
+   {
+    "number": 1,
+    "title": "04_적립금_쿠폰.md",
+    "summary": "적립금은 1,000원 이상 모였을 때부터 10원 단위로 사용할 수 있습니다.** 한 주문에서는 결제 금액의 최대 30%까지 쓸 수 있습니다",
+    "source": "data/policy_docs/04_적립금_쿠폰.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 13,
+      "section": "결마켓 적립금·쿠폰 안내"
+     }
+    ]
+   }
+  ]
+ }
+}

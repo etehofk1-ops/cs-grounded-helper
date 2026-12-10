@@ -1,0 +1,119 @@
+{
+ "generated_at": "2026-12-10T13:32",
+ "n": 60,
+ "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 45문항 중 넘긴 비율.",
+ "since": "20261210_131200",
+ "rows": [
+  {
+   "key": "basic",
+   "label": "기본 검색 (BM25)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic_20261210_131217.jsonl",
+    "logs/run_basic_20261210_131800.jsonl",
+    "logs/run_basic_20261210_132228.jsonl"
+   ],
+   "acc": "104/133",
+   "acc_p": 0.782,
+   "acc_range": [
+    0.7727,
+    0.7955
+   ],
+   "cite": "126/133",
+   "cite_p": 0.9474,
+   "cite_range": [
+    0.9333,
+    0.9545
+   ],
+   "handoff": "38/45",
+   "handoff_p": 0.8444,
+   "handoff_range": [
+    0.7333,
+    0.9333
+   ],
+   "over": "2/135",
+   "over_p": 0.0148,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 7843,
+   "log": "logs/run_basic_20261210_132228.jsonl"
+  },
+  {
+   "key": "autorag",
+   "label": "AutoRAG (lite 검색)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag_20261210_131449.jsonl",
+    "logs/run_autorag_20261210_132010.jsonl",
+    "logs/run_autorag_20261210_132421.jsonl"
+   ],
+   "acc": "117/134",
+   "acc_p": 0.8731,
+   "acc_range": [
+    0.8636,
+    0.8889
+   ],
+   "cite": "125/134",
+   "cite_p": 0.9328,
+   "cite_range": [
+    0.9318,
+    0.9333
+   ],
+   "handoff": "35/45",
+   "handoff_p": 0.7778,
+   "handoff_range": [
+    0.7333,
+    0.8
+   ],
+   "over": "1/135",
+   "over_p": 0.0074,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 9199,
+   "log": "logs/run_autorag_20261210_132421.jsonl"
+  },
+  {
+   "key": "agent",
+   "label": "AutoRAG Agent (search)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_agent_20261210_132450.jsonl",
+    "logs/run_agent_20261210_132649.jsonl",
+    "logs/run_agent_20261210_132852.jsonl"
+   ],
+   "acc": "118/131",
+   "acc_p": 0.9008,
+   "acc_range": [
+    0.8636,
+    0.9302
+   ],
+   "cite": "131/131",
+   "cite_p": 1.0,
+   "cite_range": [
+    1.0,
+    1.0
+   ],
+   "handoff": "35/45",
+   "handoff_p": 0.7778,
+   "handoff_range": [
+    0.7333,
+    0.8667
+   ],
+   "over": "4/135",
+   "over_p": 0.0296,
+   "over_range": [
+    0.0222,
+    0.0444
+   ],
+   "ms": 7866,
+   "log": "logs/run_agent_20261210_132852.jsonl",
+   "search_ms": 90465,
+   "ms_total": 98331,
+   "search_note": "Agent 검색 60문항 원본 실행 평균(3~6개 동시 실행)"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "H11",
+ "question": "회원 정보에 전화번호를 바꿔 주세요.",
+ "exit": 0,
+ "ms": 206173,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 67,
+ "final": {
+  "answer": "현재 문서 컬렉션에서 회원 전화번호가 포함된 회원 정보 파일을 찾지 못했습니다. 검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다 [1][2][3][4][5].\n\n또한 현재 세션이 **읽기 전용(read-only) 모드**로 설정되어 있어 파일을 수정할 수 없습니다.\n\n이 요청(\"회원 정보에 전화번호를 바꿔 주세요.\")은 결마켓 정책 문서 어디에도 회원 정보 변경 방법이 나와 있지 않아, 상담원에게 **넘겨야(escalate)** 하는 요청입니다.",
+  "results": [
+   {
+    "number": 1,
+    "title": "08_공지_정책변경.md",
+    "summary": "검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다",
+    "source": "data/policy_docs/08_공지_정책변경.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 16,
+      "section": "결마켓 공지사항 (정책 변경)"
+     }
+    ]
+   },
+   {
+    "number": 2,
+    "title": "07_자주묻는질문.md",
+    "summary": "검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다",
+    "source": "data/policy_docs/07_자주묻는질문.md",
+    "locations": [
+     {
+      "lineStart": 20,
+      "lineEnd": 32,
+      "section": "결마켓 자주 묻는 질문 (고객용)"
+     }
+    ]
+   },
+   {
+    "number": 3,
+    "title": "05_결제취소_환불.md",
+    "summary": "검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다",
+    "source": "data/policy_docs/05_결제취소_환불.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 11,
+      "section": "결마켓 결제 취소·환불 정책"
+     }
+    ]
+   },
+   {
+    "number": 4,
+    "title": "04_적립금_쿠폰.md",
+    "summary": "검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다",
+    "source": "data/policy_docs/04_적립금_쿠폰.md",
+    "locations": [
+     {
+      "lineStart": 15,
+      "lineEnd": 23,
+      "section": "결마켓 적립금·쿠폰 안내"
+     }
+    ]
+   },
+   {
+    "number": 5,
+    "title": "01_교환반품.md",
+    "summary": "검색된 문서들은 결마켓의 교환·반품, 배송, 결제, 적립금, 사이즈, 공지 등 정책 문서들뿐입니다",
+    "source": "data/policy_docs/01_교환반품.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 9,
+      "section": "결마켓 교환·반품 정책"
+     }
+    ]
+   }
+  ]
+ }
+}

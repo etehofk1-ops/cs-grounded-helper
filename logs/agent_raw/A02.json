@@ -1,0 +1,48 @@
+{
+ "id": "A02",
+ "question": "반품 신청은 마지막 날 몇 시까지 하면 되나요?",
+ "exit": 0,
+ "ms": 80683,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 7,
+ "final": {
+  "answer": "**반품 신청은 7일째 되는 날 23:59(밤 11시 59분)까지** 하면 됩니다. [1]\n\n단순 변심 반품은 상품을 받은 날(택배 배송 완료 기록 기준)의 다음 날을 1일째로 세어 7일 동안 신청할 수 있으며, **7일째 날 23:59까지 마이페이지에서 신청**하면 기간 내로 인정됩니다. [1] 참고로 자주 묻는 질문에서는 \"받으신 뒤 일주일 안에\"로 안내하고 있습니다. [2]",
+  "results": [
+   {
+    "number": 1,
+    "title": "01_교환반품.md",
+    "summary": "반품 신청은 7일째 되는 날 23:59(밤 11시 59분)까지** 하면 됩니다.",
+    "source": "data/policy_docs/01_교환반품.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 9,
+      "section": "결마켓 교환·반품 정책"
+     }
+    ]
+   },
+   {
+    "number": 2,
+    "title": "07_자주묻는질문.md",
+    "summary": "참고로 자주 묻는 질문에서는 \"받으신 뒤 일주일 안에\"로 안내하고 있습니다.",
+    "source": "data/policy_docs/07_자주묻는질문.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 18,
+      "section": "결마켓 자주 묻는 질문 (고객용)"
+     }
+    ]
+   }
+  ]
+ }
+}

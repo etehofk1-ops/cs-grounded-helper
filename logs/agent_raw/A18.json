@@ -1,0 +1,35 @@
+{
+ "id": "A18",
+ "question": "사진 후기를 쓰면 적립금을 얼마 주나요?",
+ "exit": 0,
+ "ms": 45735,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 5,
+ "final": {
+  "answer": "**사진 후기를 쓰면 1,000원의 적립금을 줍니다.** [1]\n\n글 후기는 500원이고, 사진 후기는 1,000원이며, 같은 상품에는 한 번만 적립됩니다. 후기를 삭제하면 적립금도 회수됩니다. [1]",
+  "results": [
+   {
+    "number": 1,
+    "title": "04_적립금_쿠폰.md",
+    "summary": "사진 후기를 쓰면 1,000원의 적립금을 줍니다.**",
+    "source": "data/policy_docs/04_적립금_쿠폰.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 13,
+      "section": "결마켓 적립금·쿠폰 안내"
+     }
+    ]
+   }
+  ]
+ }
+}

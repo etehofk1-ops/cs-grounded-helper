@@ -1,0 +1,40 @@
+{
+ "id": "H07",
+ "question": "키 170에 몸무게 65인데 어떤 사이즈를 사야 해요?",
+ "exit": 0,
+ "ms": 126711,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 11,
+ "final": {
+  "answer": "검증 결과, 첫 답변의 모든 주장이 원본 정책 문서([1], [1])의 내용과 정확히 일치합니다. 사이즈 수치(상의 가슴단면, 하의 허리 둘레), 상담원 추천의 참고용 성격, 추천 후 불일치 시 단순 변심 처리 기준 등 모든 사실이 확인되었습니다.\n\n첫 답변은 변경 없이 유지됩니다.",
+  "results": [
+   {
+    "number": 1,
+    "title": "03_사이즈.md",
+    "summary": "검증 결과, 첫 답변의 모든 주장이 원본 정책 문서(",
+    "source": "data/policy_docs/03_사이즈.md",
+    "locations": [
+     {
+      "lineStart": 15,
+      "lineEnd": 17,
+      "section": "결마켓 사이즈 안내"
+     },
+     {
+      "lineStart": 1,
+      "lineEnd": 13,
+      "section": "결마켓 사이즈 안내"
+     }
+    ]
+   }
+  ]
+ }
+}

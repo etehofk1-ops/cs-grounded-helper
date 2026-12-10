@@ -1,0 +1,35 @@
+{
+ "id": "A20",
+ "question": "쿠폰 두 장을 한 주문에 같이 쓸 수 있나요?",
+ "exit": 0,
+ "ms": 45629,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 6,
+ "final": {
+  "answer": "**쿠폰은 한 주문에 하나만 쓸 수 있습니다.** 두 장을 함께 적용할 수는 없어요 [1].\n\n다만 쿠폰과 적립금은 같은 주문에 같이 사용할 수 있습니다 [1].",
+  "results": [
+   {
+    "number": 1,
+    "title": "04_적립금_쿠폰.md",
+    "summary": "쿠폰은 한 주문에 하나만 쓸 수 있습니다.** 두 장을 함께 적용할 수는 없어요",
+    "source": "data/policy_docs/04_적립금_쿠폰.md",
+    "locations": [
+     {
+      "lineStart": 1,
+      "lineEnd": 13,
+      "section": "결마켓 적립금·쿠폰 안내"
+     }
+    ]
+   }
+  ]
+ }
+}

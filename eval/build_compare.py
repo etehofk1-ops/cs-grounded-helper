@@ -65,6 +65,13 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
     ms = [float(s["summary"].get("평균 ms", 0) or 0) for s in scores]
     row["ms"] = round(sum(ms) / len(ms)) if ms else None
     row["log"] = row["logs"][-1]
+    if retriever == "agent":
+        # cached 실행의 평균 ms에는 Agent 검색 시간이 빠져 있다. 원본 실행(logs/agent_raw)의 시간을 따로 더한다.
+        raw = [json.loads(f.read_text(encoding="utf-8")).get("ms", 0) for f in (LOGS / "agent_raw").glob("*.json")]
+        if raw:
+            row["search_ms"] = round(sum(raw) / len(raw))
+            row["ms_total"] = row["ms"] + row["search_ms"]
+            row["search_note"] = f"Agent 검색 {len(raw)}문항 원본 실행 평균(3~6개 동시 실행)"
     return row
 
 
