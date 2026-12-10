@@ -1,0 +1,116 @@
+"""두 단계 답하기: 빠른 모델 초안(draft) → 기본 모델 검증(verify)."""
+import json
+import time
+
+from app import config, qwen, retrieve_autorag, retrieve_basic
+
+RETRIEVERS = {
+    "basic": lambda q: retrieve_basic.retrieve(q, top_k=5),
+    "autorag": lambda q: retrieve_autorag.retrieve(q, mode="lite", top_k=5),
+}
+
+DRAFT_SYSTEM = """너는 쇼핑몰 '결마켓' 고객센터 상담 보조다. 아래 [근거 문단]만 보고 고객 질문에 답한다.
+- 문단 앞의 [XX-NN]이 근거 id다. 답을 정하는 문단 id를 cited_ids 맨 앞에 두고, 보조 문단을 뒤에 둔다.
+- 금액·기간·가능/불가를 분명히 적는다. 문단에 없는 내용은 지어내지 않는다.
+- 근거가 모자라면 confidence를 낮게 둔다.
+출력은 JSON 하나: {"answer": "고객에게 보낼 답(한국어 1~3문장)", "cited_ids": ["XX-NN", ...], "confidence": 0.0~1.0}"""
+
+VERIFY_SYSTEM = """너는 쇼핑몰 '결마켓' 고객센터 답변 검증자다. [근거 문단]과 [초안]을 보고 최종 답을 정한다.
+판단 원칙:
+1. 상품 상세의 특약(상품별 특약)이 공통 정책보다 먼저다.
+2. 공지(정책 변경)는 시행일·적용 기간을 확인해 맞으면 옛 FAQ나 바뀌기 전 본문보다 먼저다. 날짜 기준(결제일·배송 완료일·구매 확정일 등)을 문단이 정한 대로 쓴다.
+3. 문서끼리 어긋나도 1·2 우선순위로 풀리면 답하고, conflict.resolution을 "policy"로, conflict.note에 무엇을 따랐는지 적는다.
+4. 다음이면 handoff=true(상담원에게 넘김):
+   - 우선순위로 풀 수 없게 문서끼리 어긋날 때
+   - 답에 필요한 값·조건이 문서에 없을 때(문서 적용 범위 밖, 개별 주문·회원 정보 조회, 문서에 없는 서비스 포함)
+   - 문서가 상담원이 확인·판단한다고 정한 경우(불량 판정, 비용·기간에 동의하지 않음, 환불 지연·금액 문의, 본인 확인 등)
+   - 근거가 약해 답을 확정할 수 없을 때
+   넘길 때도 final_answer에는 고객에게 할 안내(상담원이 확인한다는 말과 문서로 확실한 부분)를 적는다.
+5. 초안이 틀렸으면 고치고 changed_from_draft=true. cited_ids는 답을 정하는 문단을 맨 앞에 둔다. 근거 문단에 있는 id만 쓴다.
+출력은 JSON 하나:
+{"final_answer": "...", "cited_ids": ["XX-NN"], "handoff": false, "handoff_reason": "",
+ "conflict": {"found": false, "ids": [], "resolution": "none", "note": ""},
+ "agent_summary": {"customer_ask": "", "what_docs_say": "", "human_decides": ""},
+ "changed_from_draft": false}
+resolution 값은 "policy" | "handoff" | "none" 중 하나."""
+
+
+def _passages_text(passages: list[dict]) -> str:
+    return "\n\n".join(f'[{p["id"]}] ({p["title"]})\n{p["text"]}' for p in passages)
+
+
+def _norm_ids(ids, valid: set[str]) -> list[str]:
+    out = []
+    for i in ids or []:
+        i = str(i).strip().strip("[]")
+        if i in valid and i not in out:
+            out.append(i)
+    return out
+
+
+def search(question: str, retriever: str) -> dict:
+    return RETRIEVERS[retriever](question)
+
+
+def draft(question: str, passages: list[dict]) -> tuple[dict, dict]:
+    user = f"[오늘 날짜] {config.today()}\n\n[근거 문단]\n{_passages_text(passages)}\n\n[고객 질문]\n{question}"
+    data, rec = qwen.chat_json(DRAFT_SYSTEM, user, config.QWEN_FAST_MODEL, "draft", thinking=False)
+    valid = {p["id"] for p in passages}
+    out = {
+        "answer": str(data.get("answer", "")),
+        "cited_ids": _norm_ids(data.get("cited_ids"), valid),
+        "confidence": data.get("confidence"),
+    }
+    return out, rec
+
+
+def verify(question: str, draft_out: dict, passages: list[dict]) -> tuple[dict, dict]:
+    user = (
+        f"[오늘 날짜] {config.today()}\n\n[근거 문단]\n{_passages_text(passages)}\n\n[고객 질문]\n{question}\n\n"
+        f"[초안]\n{json.dumps(draft_out, ensure_ascii=False)}"
+    )
+    data, rec = qwen.chat_json(VERIFY_SYSTEM, user, config.QWEN_MODEL, "verify", thinking=config.QWEN_VERIFY_THINKING)
+    valid = {p["id"] for p in passages}
+    conflict = data.get("conflict") or {}
+    summary = data.get("agent_summary") or {}
+    out = {
+        "final_answer": str(data.get("final_answer", "")),
+        "cited_ids": _norm_ids(data.get("cited_ids"), valid),
+        "handoff": bool(data.get("handoff", False)),
+        "handoff_reason": str(data.get("handoff_reason", "") or ""),
+        "conflict": {
+            "found": bool(conflict.get("found", False)),
+            "ids": _norm_ids(conflict.get("ids"), valid),
+            "resolution": conflict.get("resolution", "none") or "none",
+            "note": str(conflict.get("note", "") or ""),
+        },
+        "agent_summary": {
+            "customer_ask": str(summary.get("customer_ask", "") or ""),
+            "what_docs_say": str(summary.get("what_docs_say", "") or ""),
+            "human_decides": str(summary.get("human_decides", "") or ""),
+        },
+        "changed_from_draft": bool(data.get("changed_from_draft", False)),
+    }
+    return out, rec
+
+
+def answer(question: str, retriever_name: str = "basic") -> dict:
+    t0 = time.perf_counter()
+    search_res = search(question, retriever_name)
+    passages = search_res["passages"]
+    d, d_rec = draft(question, passages)
+    v, v_rec = verify(question, d, passages)
+    total_ms = round((time.perf_counter() - t0) * 1000, 1)
+    return {
+        "question": question,
+        "retriever": retriever_name,
+        "search": {k: v_ for k, v_ in search_res.items() if k != "passages"},
+        "passages": passages,
+        "draft": d,
+        "final": v,
+        "answer": v["final_answer"],
+        "cited_ids": v["cited_ids"],
+        "handoff": v["handoff"],
+        "ms": {"search": search_res["ms"], "draft": d_rec["ms"], "verify": v_rec["ms"], "total": total_ms},
+        "qwen_calls": [d_rec, v_rec],
+    }
