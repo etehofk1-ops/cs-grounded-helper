@@ -1,6 +1,6 @@
-"""'일반 RAG 챗봇'과 비교하는 표, 문서끼리 어긋나는 조건 문항만 따로 본 표를 만든다.
+"""'기본 RAG'(검색 → 한 번 답)와 비교하는 표, 문서끼리 어긋나는 조건 문항만 따로 본 표를 만든다.
 
-- 일반 챗봇: eval.draft_only로 만든 사본(같은 검색 결과로 빠른 모델이 한 번에 답, 검증·우선순위·넘김 없음).
+- 기본 RAG: eval.draft_only로 만든 사본(같은 검색 결과로 빠른 모델이 한 번에 답, 검증·우선순위·넘김 없음).
   넘김 칸이 없으므로 ③은 두 가지로 센다. 넘김 표시(항상 0)와, 답 문장이 사람 확인을 안내한 것까지 넘김으로 쳐 준 값.
 - 우리: 같은 실행의 최종 답(안전장치 켬 사본, *-guard).
 - ①은 Qwen 판정(eval.score). 조건 문항 ①은 GPT 재판정(logs/judge_gpt_60.csv)으로도 센다.
@@ -74,7 +74,7 @@ def gpt_cond(it):
 
 
 def main():
-    out = {"note": "60문항 × 3회. 일반 챗봇 = 같은 검색으로 빠른 모델이 한 번에 답(검증·우선순위·넘김 없음). ①은 Qwen 판정, ①조건_GPT는 GPT 재판정.",
+    out = {"note": "60문항 × 3회. 기본 RAG = 같은 검색으로 빠른 모델이 한 번에 답(검증·우선순위·넘김 없음). ①은 Qwen 판정, ①조건_GPT는 GPT 재판정.",
            "chatbot": {}, "ours": {}, "cond_gpt": {}}
     for r in ["basic", "autorag", "agent"]:
         out["chatbot"][r] = summary(items(f"{r}-draftonly", STAMPS[r]), text_handoff=True)
