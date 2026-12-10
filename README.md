@@ -63,6 +63,25 @@ Qwen API는 OpenAI 호환 엔드포인트로 부르고, 모든 호출을 모델�
 - 60문항 비교에서는 Agent를 문항마다 한 번 실행한 원본 출력을 `logs/agent_raw/`에 남기고, 그 결과로 검증을 돌립니다.
 - 비교용 `autorag lite retrieve`(모델 없이 검색만)도 같은 문서 색인으로 씁니다.
 
+## 일반 챗봇과 무엇이 다른가
+
+흔한 RAG 챗봇은 "검색 → 모델이 한 번 답"으로 끝납니다. 같은 실행에서 빠른 모델이 낸 첫 답(초안)이 바로 그것입니다. 초안 지시문에는 우선순위도 넘김 기준도 없습니다. 그래서 같은 검색 결과로 "초안을 그대로 내보낸 경우"와 "검증·우선순위·넘김을 거친 경우"를 견줬습니다. 새로 생성한 답은 없습니다. 이미 돌린 실행 로그에서 초안만 꺼내 같은 채점기로 채점했습니다(`eval/draft_only.py`, `eval/baseline_table.py`, `logs/compare_chatbot.json`, ①은 Qwen 판정).
+
+| 60문항 × 3회, 검색 3가지(BM25·lite·Agent) | 일반 챗봇 (같은 검색, 한 번에 답) | 이 도우미 (안전장치 켬) |
+|---|---|---|
+| ③ 넘겨야 할 15문항을 넘김 | **0%**. 답 문장이 사람 확인을 안내한 것까지 넘김으로 쳐 줘도 16~27% | **87~91%** |
+| ④ 괜히 넘김 | 0% | 1~3% |
+| ① 정답률 (Qwen 판정) | 82~88% | 80~92% |
+
+- 일반 챗봇은 넘겨야 할 질문(문서끼리 풀 수 없게 어긋남, 판단에 필요한 값이 문서에 없음)에도 그럴듯한 답을 내보냅니다. 상담에서 가장 비싼 실수가 이것입니다.
+- 정답률은 비슷하거나 조금 오릅니다. 차이는 "답할 때"가 아니라 "답하면 안 될 때"에서 납니다.
+
+AutoRAG가 보탠 것은 **문서끼리 말이 다른 조건 문항**에서 보입니다(GPT 판정, `logs/compare_chatbot.json`의 `cond_gpt`).
+
+| 조건 문항 15개 × 3회 | 기본 BM25 | BM25 문단 20개 | AutoRAG lite | AutoRAG Agent | 합친 검색 |
+|---|---|---|---|---|---|
+| ① 정답률 (GPT 판정) | 70% | 78% | 70% | 80% | **84%** |
+
 ## 결과: 같은 60문항, 다섯 가지 검색
 
 방식마다 3회 돌려 합친 값입니다. ①은 두 번 판정했습니다. Qwen 판정이 하나, 다른 회사 모델(OpenAI gpt-6.2-astra) 판정이 하나입니다. 판정 모델이 같은 회사 모델에 후할 수 있어서, GPT 판정을 앞에 적었습니다. 넘김 안전장치는 켠 상태가 기본입니다(아래 "넘김 안전장치").
@@ -144,6 +163,8 @@ AUTORAG_HOME=$PWD/autorag_home AUTORAG_CONFIG=$PWD/autorag_home/config.json npx 
 QUESTIONS_CSV=data/holdout_questions.csv .venv/bin/python -m eval.run_eval --retriever hybrid --tag holdout   # 처음 보는 19문항
 .venv/bin/python -m eval.apply_guard logs/run_<검색>_<시각>.jsonl   # 안전장치 끈 실행에 사후 적용한 사본(켬/끔 비교)
 .venv/bin/python -m eval.gpt_judge_table logs/judge_gpt_60.csv     # ①을 GPT 판정으로 다시 세기
+.venv/bin/python -m eval.draft_only logs/run_<검색>_<시각>.jsonl    # 초안만 내보낸 '일반 챗봇' 사본
+.venv/bin/python -m eval.baseline_table                          # 일반 챗봇 비교·조건 문항 표
 ```
 
 ### 넘김 안전장치
