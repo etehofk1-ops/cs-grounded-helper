@@ -2,7 +2,7 @@
 
 Build with Qwen AutoRAG 해커톤(2026-12-10) 자유 아이디어 트랙 출품작입니다.
 
-**한 줄로:** 근거 상담 도우미는 쇼핑몰의 교환·반품·배송 문서끼리 말이 다를 때 어느 문서를 따를지 따져서 근거 문단과 함께 답하고, 문서로 정할 수 없는 질문은 요약을 붙여 상담원에게 넘기는 고객 상담 AI입니다. 검색은 AutoRAG, 답과 검증은 Qwen(qwen3.8-flash 초안, qwen3.7-plus 검증)이 맡습니다. 같은 60문항 시험에서 넘겨야 할 질문을 넘긴 비율이 기본 RAG 16%에서 91%로 올랐고, 괜히 넘긴 답은 135개 중 1개였습니다.
+**한 줄로:** 근거 상담 도우미는 쇼핑몰의 교환·반품·배송 문서끼리 말이 다를 때 어느 문서를 따를지 따져서 근거 문단과 함께 답하고, 문서로 정할 수 없는 질문은 요약을 붙여 상담원에게 넘기는 고객 상담 AI입니다. 검색은 AutoRAG, 답과 검증은 Qwen(qwen3.8-flash 초안, qwen3.7-plus 검증)이 맡습니다. 같은 60문항 시험(화면 기본값인 AutoRAG lite 검색)에서 넘겨야 할 질문을 넘긴 비율이 기본 RAG 16%에서 91%로 올랐고, 괜히 넘긴 답은 135개 중 1개였습니다.
 
 ![상담 화면](docs/screens/hero.png)
 
@@ -10,7 +10,7 @@ Build with Qwen AutoRAG 해커톤(2026-12-10) 자유 아이디어 트랙 출품�
 
 쇼핑몰 상담 AI가 자주 틀리는 곳은 답이 아니라 근거입니다. 상품 상세의 특약, 예전에 써 둔 FAQ, 시행일이 있는 공지가 서로 다른 말을 하는 곳에서 AI는 엉뚱한 문단을 잡고도 자신 있게 답합니다. 반품된다고 안내했다가 뒤집으면 고객도 잃고 비용도 생깁니다.
 
-실제로 2024년 캐나다에서는 항공사 상담 챗봇이 "유족 할인은 여행 뒤에도 신청할 수 있다"고 안내했는데, 같은 누리집의 정책 페이지에는 "여행을 마친 뒤에는 적용되지 않는다"고 적혀 있었습니다. 재판소는 정보가 정적 페이지에서 나왔든 챗봇에서 나왔든 회사가 책임진다며 배상을 명령했습니다([Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), 2024-02-14). 문서끼리 말이 다른 곳에서 AI가 틀린 쪽을 고른 경우입니다. 판결이 드물 뿐 일은 이어지고 있습니다. 2025년 4월 코딩 도구 Cursor의 상담 AI가 없는 로그인 정책을 지어내 공동창업자가 "1차 AI 상담 봇의 잘못된 답"이라며 사과했고([Fortune](https://fortune.com/article/customer-support-ai-cursor-went-rogue/)), 같은 해 5월 Klarna 대표는 비용 위주로 AI 상담을 늘렸더니 품질이 떨어졌다며 사람 상담원을 다시 뽑겠다고 했습니다([Bloomberg](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service)). 2026년 2월 서울시 조사에서도 온라인 쇼핑 소비자의 39.4%가 AI 챗봇이 질문과 관련 없는 획일적인 답을 한다고 불편을 꼽았습니다([내 손안에 서울](https://mediahub.seoul.go.kr/archives/2017269)). 모델이 좋아져도 이 문제는 남습니다. 문서가 서로 다른 말을 하면 어느 쪽을 따를지는 모델 실력이 아니라 문서에 적힌 우선순위로 정해야 하기 때문입니다. 실제로 이 저장소에서 2026-12-10에 qwen3.8-flash로 잰 기본 RAG(넘김 규칙 없이 검색해서 한 번에 답)는 넘겨야 할 질문의 16%에서만 사람 확인을 안내했고, 더 큰 qwen3.7-plus로 검증해도 넘김 기준을 보정하지 않으면 78%였습니다(아래 "결과").
+실제로 2024년 캐나다에서는 항공사 상담 챗봇이 "유족 할인은 여행 뒤에도 신청할 수 있다"고 안내했는데, 같은 누리집의 정책 페이지에는 "여행을 마친 뒤에는 적용되지 않는다"고 적혀 있었습니다. 재판소는 정보가 정적 페이지에서 나왔든 챗봇에서 나왔든 회사가 책임진다며 배상을 명령했습니다([Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), 2024-02-14). 문서끼리 말이 다른 곳에서 AI가 틀린 쪽을 고른 경우입니다. 판결이 드물 뿐 일은 이어지고 있습니다. 2025년 4월 코딩 도구 Cursor의 상담 AI가 없는 로그인 정책을 지어내 공동창업자가 "1차 AI 상담 봇의 잘못된 답"이라며 사과했고([Fortune](https://fortune.com/article/customer-support-ai-cursor-went-rogue/)), 같은 해 5월 Klarna 대표는 비용 위주로 AI 상담을 늘렸더니 품질이 떨어졌다며 사람 상담원을 다시 뽑겠다고 했습니다([Bloomberg](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service)). 2026년 2월 서울시 조사에서도 온라인 쇼핑 소비자의 39.4%가 AI 챗봇이 질문과 관련 없는 획일적인 답을 한다고 불편을 꼽았습니다([내 손안에 서울](https://mediahub.seoul.go.kr/archives/2017269)). 모델이 좋아져도 이 문제는 남습니다. 문서가 서로 다른 말을 하면 어느 쪽을 따를지는 모델 실력이 아니라 문서에 적힌 우선순위로 정해야 하기 때문입니다. 실제로 이 저장소에서 2026-12-10에 qwen3.8-flash로 잰 기본 RAG(AutoRAG lite 검색, 넘김 규칙 없이 검색해서 한 번에 답)는 넘겨야 할 질문의 16%에서만 사람 확인을 안내했고, 더 큰 qwen3.7-plus로 검증해도 넘김 기준을 보정하지 않으면 78%였습니다(아래 "결과").
 
 이 도우미는 세 가지를 합니다.
 
@@ -79,6 +79,8 @@ flowchart LR
 | qwen3.7-plus (Qwen API) | AutoRAG Agent 설정 `model`·`queryDecomposition`·`jev` | Agent가 질의를 나누고 검색 결과를 고르는 판단 모델 |
 | Qwen3-Embedding-0.6B (로컬) | AutoRAG 색인 `minSync.embedder` | 정책 문서 색인 임베딩 |
 | qwen3.7-plus (Qwen API) | `eval/score.py` | 규칙으로 판정하지 못한 문항의 정답 여부 보조 판정(같은 답을 GPT로 다시 판정해 교차 확인, 아래 "정답 판정 교차 확인") |
+| gpt-6.2-astra (OpenAI, 평가 전용) | `eval/gpt_judge_table.py` | 같은 답을 한 번씩 311개(60문항 275, 처음 보는 문항 36) Qwen 판정을 보지 않고 다시 판정. 서비스에는 쓰지 않음 |
+| gemini-4-neon-xhigh (Google, Antigravity CLI, 평가 전용) | `data/holdout_questions.csv` | 정책 문서만 보고 처음 보는 19문항 작성(`data/holdout_README.md`). 서비스에는 쓰지 않음 |
 
 Qwen API는 OpenAI 호환 엔드포인트로 부르고, 모든 호출을 모델·용도·시간·토큰과 함께 화면의 "호출 기록" 탭과 실행 로그에 남깁니다.
 
@@ -146,7 +148,7 @@ AutoRAG Agent가 보탠 것은 **문서끼리 말이 다른 조건 문항**에�
 
 - **AutoRAG lite는 문단 수를 맞춘 BM25와 비슷하고, 차이는 Agent에서 납니다.** 처음에는 방식마다 검증에 넣는 문단 수가 달랐습니다(BM25 5개, lite 20개). 그래서 BM25에 20개를 넣은 줄을 따로 돌렸더니 ①이 78% → 81%로 lite(80%)와 비슷해졌습니다. Agent는 문단을 절반(9.9개)만 쓰고도 ① 85%, ② 100%입니다.
 - **검색이 좋아질수록 넘김이 약해졌습니다.** 안전장치가 없으면 ③은 BM25 84%, lite 78%, Agent 78%, 합친 검색 76%입니다. 근거가 많아질수록 검증 모델이 "답할 수 있다"고 여기고, 답 문장에는 "상담원이 확인해 드리겠다"고 써 놓고도 넘김 표시를 빠뜨렸습니다. 안전장치가 이 자기모순을 잡아 ③을 76% → 87%(합친 검색), 78% → 91%(lite)로 올렸고, ①(GPT 판정)과 ④는 바뀌지 않았습니다. Qwen 판정 ①은 사본을 다시 채점할 때 판정이 흔들려 ±1건 달라졌습니다(예: lite 120 → 121/134).
-- **검증 모델은 큰 쪽이 낫습니다.** 검증까지 qwen3.8-flash로 하면 약 2.8초 빨라지고 ①(GPT 판정)은 80%로 같지만, ③이 78% → 73%로 떨어집니다. 그래서 초안은 flash, 검증은 plus로 나눴습니다.
+- **검증 모델 선택은 속도와 넘김 2건의 절충입니다.** 검증까지 qwen3.8-flash로 하면 약 2.8초 빨라지고(6.4초, plus는 9.2초) ①(GPT 판정) 80%와 ④ 1%는 같으며 ② 근거 일치는 96%로 plus(93%)보다 높습니다. 대신 ③이 안전장치 없이 78% → 73%, 안전장치를 켜면 91% → 87%(45개 중 2개)로 내려갑니다. 놓친 넘김 하나가 잘못된 환불 안내로 이어지는 상담이라 기본은 plus 검증으로 두었고, 속도가 먼저면 flash 검증 + 안전장치로 바꿀 수 있습니다.
 - **채점기 버그를 고쳤습니다.** 다른 모델(Codex)에게 코드 검토를 맡겼더니, "아니요, 쿠폰은 하나만 쓸 수 있습니다"를 '가능'으로 잘못 읽어 A20을 모든 회차에서 오답 처리하고 있었습니다. 고친 뒤 다시 채점했고, 판정이 바뀐 것은 A20뿐인 것을 기계로 대조했습니다.
 
 ### 처음 보는 19문항
@@ -163,7 +165,7 @@ AutoRAG Agent가 보탠 것은 **문서끼리 말이 다른 조건 문항**에�
 
 - 처음 보는 문항에서도 답하는 문항의 정답률은 높습니다. 다만 답할 문항이 13개뿐이라 방식 사이 차이는 크게 읽지 않습니다.
 - **넘김 판단이 약점입니다.** ③은 67~80%입니다. 특히 특약(반품 7일)과 공지(연말 14일)가 충돌하는데 문서가 둘 사이 우선순위를 정하지 않은 X15는, 모든 방식이 모든 회차에서 넘기지 않았습니다. 반대로 H01과 같은 리넨 셔츠를 다룬 X12는 넘긴 회차가 있었습니다. X12 정답지는 "특약이 먼저라 교환 불가(답함)"이고, 60문항 H01 정답지는 "이 상품의 수축률 값이 없어 불량인지 정할 수 없으니 넘김"이라, 두 정답지의 기준이 서로 엇갈려 있습니다. 넘긴 회차는 H01 기준을 따른 것으로 보며, 이 엇갈림은 정답지를 만들 때 잡았어야 했습니다.
-- 안전장치는 처음 보는 문항에서 BM25(61% → 67%), BM25 문단 20개(56% → 67%), lite(72% → 78%)의 ③을 올렸고, Agent(78%)와 합친 검색(80%)은 그대로였습니다. ④는 어느 방식에서도 늘지 않았습니다. 안전장치의 낱말 목록은 60문항 실행 기록을 보고 만들었으므로, 60문항에서의 효과(lite 78% → 91%)는 실제보다 크게 잡혔을 수 있습니다. 처음 보는 문항의 효과(lite +6%p)가 더 믿을 만한 값입니다.
+- 안전장치는 처음 보는 문항에서 BM25(61% → 67%), BM25 문단 20개(56% → 67%), lite(72% → 78%)의 ③을 올렸고, Agent(78%)와 합친 검색(80%)은 그대로였습니다. ④는 어느 방식에서도 늘지 않았습니다. 안전장치의 낱말 목록은 60문항 실행 기록을 보고 만들었으므로, 60문항에서의 효과(lite 78% → 91%)는 실제보다 크게 잡혔을 수 있습니다. 처음 보는 문항의 효과(lite +5.6%p, 18개 중 1개)가 더 믿을 만한 값입니다.
 - \* 합친 검색 1회에서 lite 검색 시간 초과로 3문항이 빠졌습니다(오류로 기록, 채점에서 제외). 빠진 3문항이 모두 넘김 문항이라 ③의 분모가 15입니다(다른 방식은 18). 시간 초과 땐 BM25로 물러서는 길을 다음 판에 붙입니다.
 - 정답지에서 X08 하나는 결과를 본 뒤 원래 정답('답함')으로 되돌렸습니다. 이유와 바꾸기 전 집계는 `data/holdout_README.md`, `logs/compare_holdout_before_X08.json`에 있습니다. 또 X08은 60문항의 A26과 같은 근거 문단(FQ-08, 현금영수증 7일)을 묻고, X12는 H01과 같은 상품(리넨 셔츠)을 다뤄서 완전히 새로운 문항은 아닙니다.
 - 문서가 8개뿐이라 BM25에 문단 20개를 넣으면 관련 문단이 거의 다 들어갑니다. 처음 보는 문항에서 BM25 문단 20개가 ①·②·④ 모두 가장 좋거나 같은 것도 그래서로 봅니다. 문서가 수백 개로 늘면 문단을 적게 쓰는 Agent 쪽이 유리해질 것으로 보지만, 아직 재 보지는 않았습니다. 문서 8개 전체를 지시문에 다 넣는 비교도 하지 못했습니다.
@@ -195,7 +197,7 @@ AUTORAG_HOME=$PWD/autorag_home AUTORAG_CONFIG=$PWD/autorag_home/config.json npx 
 .venv/bin/python -m app.server                                 # http://localhost:8765
 .venv/bin/python -m eval.run_eval --retriever hybrid           # basic | basic20 | autorag | agent | hybrid
 .venv/bin/python -m eval.score                                 # 가장 최근 실행 채점
-.venv/bin/python -m eval.build_compare --since 20261210_131200 --retrievers basic,basic20,autorag,agent,hybrid
+.venv/bin/python -m eval.build_compare --since 20261210_131200 --retrievers basic,basic20,autorag,agent,hybrid,autorag-flashverify,autorag-flashverify-guard,basic-guard,basic20-guard,autorag-guard,agent-guard,hybrid-guard   # 지금 logs/compare.json의 12행 전부
 QUESTIONS_CSV=data/holdout_questions.csv .venv/bin/python -m eval.run_eval --retriever hybrid --tag holdout   # 처음 보는 19문항
 .venv/bin/python -m eval.apply_guard logs/run_<검색>_<시각>.jsonl   # 안전장치 끈 실행에 사후 적용한 사본(켬/끔 비교)
 .venv/bin/python -m eval.gpt_judge_table logs/judge_gpt_60.csv     # ①을 GPT 판정으로 다시 세기
@@ -252,7 +254,7 @@ DEMO_LIVE=1 PORT=8767 .venv/bin/python -m app.server   # H01 상담원 카드의
 
 ## In English
 
-cs-grounded-helper (근거 상담 도우미, "grounded CS helper") is a public GitHub project: a customer-support assistant for online stores, built at the Build with Qwen AutoRAG Hackathon (2026-12-10). When store policies conflict (product-specific terms, outdated FAQs, dated notices), it resolves the conflict by the priority the documents themselves state, cites the exact passage, and hands the case to a human agent with a summary when the documents cannot decide. Retrieval uses AutoRAG; drafting and verification use Qwen (qwen3.8-flash and qwen3.7-plus). On the same 60-question benchmark (3 runs), the share of must-handoff questions actually handed off rose from 16% (plain RAG) to 91%, with 1 unnecessary handoff out of 135 answers.
+cs-grounded-helper (근거 상담 도우미, "grounded CS helper") is a public GitHub project: a customer-support assistant for online stores, built at the Build with Qwen AutoRAG Hackathon (2026-12-10). When store policies conflict (product-specific terms, outdated FAQs, dated notices), it resolves the conflict by the priority the documents themselves state, cites the exact passage, and hands the case to a human agent with a summary when the documents cannot decide. Retrieval uses AutoRAG; drafting and verification use Qwen (qwen3.8-flash and qwen3.7-plus). On the same 60-question benchmark (3 runs), the share of must-handoff questions actually handed off rose from 16% (plain RAG) to 91% on the default AutoRAG lite retrieval, with 1 unnecessary handoff out of 135 answers.
 
 ## AI 사용 표시
 
