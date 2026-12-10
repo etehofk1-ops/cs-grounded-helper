@@ -108,7 +108,9 @@ def answer(question: str, retriever_name: str = "basic", qid: str | None = None)
     search_res = search(question, retriever_name, qid)
     passages = search_res["passages"]
     d, d_rec = draft(question, passages)
-    v, v_rec = verify(question, d, passages, search_res.get("agent_answer", ""))
+    # 검색 방식만 바꿔 비교하려고 Agent가 낸 답은 검증에 넣지 않는다(화면·로그에만 남김).
+    # H01에서 Agent의 단정("세탁 후 교환 불가")이 검증을 끌고 가 넘김을 놓친 것을 보고 정함.
+    v, v_rec = verify(question, d, passages)
     total_ms = round((time.perf_counter() - t0) * 1000, 1)
     return {
         "question": question,
