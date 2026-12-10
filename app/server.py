@@ -79,8 +79,11 @@ def _split(res):
 
 
 @app.post("/api/draft")
-def api_draft(body: DraftIn):
+def api_draft(body: DraftIn, request: Request):
     body.question = _clean_q(body.question)
+    if _is_public(request) and body.retriever not in ("basic", "basic20", "autorag"):
+        return JSONResponse({"error": "바깥 체험 주소에서는 AutoRAG Agent·합친 검색 실행을 막아 두었어요. "
+                                      "기본 검색(AutoRAG lite)으로 질문해 주세요."}, status_code=403)
     pipeline, why = _backend()
     if pipeline is None or not hasattr(pipeline, "draft") or not hasattr(pipeline, "search"):
         return _unavailable(why or "pipeline.search/draft 없음")
