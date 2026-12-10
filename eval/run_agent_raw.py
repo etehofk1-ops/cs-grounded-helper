@@ -50,7 +50,7 @@ if __name__ == "__main__":
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     flags = sys.argv[2:] or ["--mode", "local", "--fast-thinking", "off", "--final-thinking", "off", "--top-k", "5"]
     OUT.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(open(ROOT / "data" / "test_questions.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(config.QUESTIONS_CSV, encoding="utf-8")))
     with ThreadPoolExecutor(workers) as ex:
         for qid, st in ex.map(lambda r: run_one(r, flags), rows):
             print(time.strftime("%H:%M:%S"), qid, st, flush=True)

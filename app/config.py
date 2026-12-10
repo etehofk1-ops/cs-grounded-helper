@@ -20,7 +20,8 @@ AUTORAG_HOME_DIR = os.getenv("AUTORAG_HOME_DIR", str(ROOT / "autorag_home"))
 AUTORAG_PATH_PREFIX = os.getenv("AUTORAG_PATH_PREFIX", "")
 
 DOCS_DIR = ROOT / "data" / "policy_docs"
-QUESTIONS_CSV = ROOT / "data" / "test_questions.csv"
+# 다른 문항 파일(예: 처음 보는 질문 data/holdout_questions.csv)로 돌릴 땐 환경 변수 QUESTIONS_CSV
+QUESTIONS_CSV = Path(os.getenv("QUESTIONS_CSV", str(ROOT / "data" / "test_questions.csv")))
 LOGS_DIR = ROOT / "logs"
 
 

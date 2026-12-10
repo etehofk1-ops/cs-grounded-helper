@@ -9,7 +9,40 @@ RETRIEVERS = {
     "autorag": lambda q, qid=None: retrieve_autorag.retrieve(q, mode="lite", top_k=5),
     # agent: qid가 있고 logs/agent_raw/<qid>.json이 있으면 cached, 아니면 live(문항당 약 2분)
     "agent": lambda q, qid=None: retrieve_agent.retrieve(q, qid=qid, mode="auto"),
+    # hybrid: 빠른 답은 AutoRAG lite 근거로, 검증은 lite + AutoRAG Agent 근거를 합쳐서.
+    "hybrid": lambda q, qid=None: retrieve_hybrid(q, qid),
 }
+
+
+def retrieve_hybrid(question: str, qid: str | None = None, on_progress=None) -> dict:
+    """AutoRAG lite(1~2초)로 빠른 초안을 쓰고, AutoRAG Agent가 더 깊게 찾은 근거를 더해 검증한다.
+    lite가 놓친 문단(예외 조건·적용 범위)을 Agent가 찾으면 검증이 넘김을 판단할 재료가 생긴다."""
+    lite = retrieve_autorag.retrieve(question, mode="lite", top_k=5)
+    if on_progress is None:
+        agent = retrieve_agent.retrieve(question, qid=qid, mode="auto")
+    else:
+        agent = retrieve_agent.retrieve(question, qid=qid, mode="auto", on_progress=on_progress)
+    seen, merged = set(), []
+    for p in lite["passages"] + agent["passages"]:
+        if p["id"] not in seen:
+            seen.add(p["id"])
+            merged.append(p)
+    return {
+        "retriever": "hybrid",
+        "ids": [p["id"] for p in merged],
+        "lite_ids": lite["ids"],
+        "agent_ids": agent["ids"],
+        "added_by_agent": [i for i in agent["ids"] if i not in set(lite["ids"])],
+        "agent_answer": agent.get("agent_answer", ""),
+        "results": agent.get("results", []),
+        "progress": agent.get("progress", []),
+        "search_mode": agent.get("search_mode") or agent.get("mode"),
+        "passages": merged,
+        "draft_passages": lite["passages"],
+        "ms": round(lite["ms"] + agent["ms"], 1),
+        "ms_parts": {"lite": lite["ms"], "agent": agent["ms"]},
+        "command": f'{lite["command"]}  +  {agent["command"]}',
+    }
 
 DRAFT_SYSTEM = """너는 쇼핑몰 '결마켓' 고객센터 상담 보조다. 아래 [근거 문단]만 보고 고객 질문에 답한다.
 - 문단 앞의 [XX-NN]이 근거 id다. 답을 정하는 문단 id를 cited_ids 맨 앞에 두고, 보조 문단을 뒤에 둔다.
@@ -107,7 +140,8 @@ def answer(question: str, retriever_name: str = "basic", qid: str | None = None)
     t0 = time.perf_counter()
     search_res = search(question, retriever_name, qid)
     passages = search_res["passages"]
-    d, d_rec = draft(question, passages)
+    # hybrid는 빠른 초안을 lite 근거만으로 쓴다(실제 화면에서 먼저 보이는 답과 같게).
+    d, d_rec = draft(question, search_res.get("draft_passages", passages))
     # 검색 방식만 바꿔 비교하려고 Agent가 낸 답은 검증에 넣지 않는다(화면·로그에만 남김).
     # H01에서 Agent의 단정("세탁 후 교환 불가")이 검증을 끌고 가 넘김을 놓친 것을 보고 정함.
     v, v_rec = verify(question, d, passages)

@@ -22,6 +22,8 @@ LABELS = {
     "basic": "기본 검색 (BM25)",
     "autorag": "AutoRAG (lite 검색)",
     "agent": "AutoRAG Agent (search)",
+    "hybrid": "AutoRAG lite 초안 + Agent 근거 더해 검증",
+    "autorag-flashverify": "(비교) AutoRAG lite, 검증도 qwen3.8-flash",
 }
 METRICS = {"acc": "①", "cite": "②", "handoff": "③", "over": "④"}
 FRAC = re.compile(r"(\d+)\s*/\s*(\d+)")
@@ -65,7 +67,7 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
     ms = [float(s["summary"].get("평균 ms", 0) or 0) for s in scores]
     row["ms"] = round(sum(ms) / len(ms)) if ms else None
     row["log"] = row["logs"][-1]
-    if retriever == "agent":
+    if retriever in ("agent", "hybrid"):
         # cached 실행의 평균 ms에는 Agent 검색 시간이 빠져 있다. 원본 실행(logs/agent_raw)의 시간을 따로 더한다.
         raw = [json.loads(f.read_text(encoding="utf-8")).get("ms", 0) for f in (LOGS / "agent_raw").glob("*.json")]
         if raw:

@@ -686,7 +686,7 @@ html.s1080 .cmp .v{font-size:25px}
     html += '<p class="srcline">' + (n ? n + "문항" : "") + runsTxt + (data.generated_at || data.created_at ? " · " + whenText(data.generated_at || data.created_at) : "") +
       (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
       " · 초록 = 열마다 가장 좋은 값 · 숫자 출처 <code>logs/compare.json</code>" + (data.note ? "<br>" + esc(data.note) : "") +
-      (logs.length ? "<br>로그 파일 " + logs.map(function (l) { return "<code>" + esc(l) + "</code>"; }).join(" ") : "") + "</p>";
+      (logs.length ? "<br>실행 기록 " + logs.length + "개 <code>logs/run_*.jsonl</code>" : "") + "</p>";
     pane.innerHTML = html;
     pane.dataset.loaded = "1";
     requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -817,7 +817,7 @@ html.s1080 .cmp .v{font-size:25px}
       showAgentCard(v, q);
     } else if (conflictPolicy) {
       var n = Math.max(1, (v.conflict.ids || []).length - 1);
-      setBadge(badge, "b-warn", "문서끼리 어긋남 " + n + "건 → 정책을 따름");
+      setBadge(badge, "b-warn", "문서끼리 어긋남 " + n + "건 → 우선순위로 풂");
       bot.classList.add("warn");
       if (v.final_answer) await swapText(txt, v.final_answer);
     } else {

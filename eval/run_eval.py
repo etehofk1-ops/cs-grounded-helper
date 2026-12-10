@@ -43,6 +43,7 @@ def run_one(q: dict, retriever: str, agent_live: bool = False) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--retriever", choices=list(pipeline.RETRIEVERS), required=True)
+    ap.add_argument("--tag", default="", help="로그 이름 꼬리표(예: flashverify, holdout) → run_<retriever>-<tag>_<시각>.jsonl")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--ids", help="쉼표 구분 문항 id")
     ap.add_argument("--workers", type=int, default=4)
@@ -58,7 +59,8 @@ def main():
 
     config.LOGS_DIR.mkdir(exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = config.LOGS_DIR / f"run_{args.retriever}_{stamp}.jsonl"
+    name = f"{args.retriever}-{args.tag}" if args.tag else args.retriever
+    out_path = config.LOGS_DIR / f"run_{name}_{stamp}.jsonl"
     lock = threading.Lock()
     print(f"{len(qs)}문항, retriever={args.retriever}, today={config.today()}, models={config.describe()['fast_model']}/{config.describe()['model']} → {out_path}")
     t0 = time.perf_counter()
