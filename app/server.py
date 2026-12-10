@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
@@ -24,6 +24,20 @@ AGENT_STREAM_DIR = ROOT / "logs" / "agent_stream"   # live 실행 기록(진행 
 QUESTIONS = ROOT / "data" / "test_questions.csv"
 
 app = FastAPI(title="근거 상담 도우미")
+
+MAX_Q = 300  # 질문 길이 상한(바깥 체험 주소 남용 막기)
+
+
+def _clean_q(q: str) -> str:
+    """질문 길이를 자르고, '-'로 시작하면 CLI 옵션으로 읽히지 않게 앞에 글자를 붙인다."""
+    q = (q or "").strip()[:MAX_Q]
+    return "질문: " + q if q.startswith("-") else q
+
+
+def _is_public(request: Request) -> bool:
+    """Cloudflare 터널로 들어온 요청(바깥 체험 주소)인지."""
+    h = request.headers
+    return bool(h.get("cf-connecting-ip")) or h.get("host", "").endswith("trycloudflare.com")
 
 
 class DraftIn(BaseModel):
@@ -66,6 +80,7 @@ def _split(res):
 
 @app.post("/api/draft")
 def api_draft(body: DraftIn):
+    body.question = _clean_q(body.question)
     pipeline, why = _backend()
     if pipeline is None or not hasattr(pipeline, "draft") or not hasattr(pipeline, "search"):
         return _unavailable(why or "pipeline.search/draft 없음")
@@ -97,6 +112,7 @@ def _passages_for(draft: dict) -> list:
 
 @app.post("/api/verify")
 def api_verify(body: VerifyIn):
+    body.question = _clean_q(body.question)
     pipeline, why = _backend()
     if pipeline is None or not hasattr(pipeline, "verify"):
         return _unavailable(why or "pipeline.verify 없음")
@@ -437,9 +453,14 @@ def _agent_events(question: str, qid: str | None, mode: str):
 
 
 @app.get("/api/agent_stream")
-def api_agent_stream(q: str, qid: str | None = None, mode: str = "live"):
+def api_agent_stream(request: Request, q: str, qid: str | None = None, mode: str = "live"):
+    if _is_public(request):
+        msg = _sse("error", {"stage": "search", "detail": "바깥 체험 주소에서는 AutoRAG Agent 실행을 막아 두었어요. "
+                             "Agent 실제 실행 장면은 시연 영상 1:30~1:51에 있어요. 기본 검색(AutoRAG lite)으로 질문해 주세요."})
+        return StreamingResponse(iter([msg]), media_type="text/event-stream")
     mode = mode if mode in ("live", "cached") else "live"
-    qid = (qid or "").upper() or _qid_for(q)
+    q = _clean_q(q)
+    qid = re.sub(r"[^A-Z0-9]", "", (qid or "").upper())[:8] or _qid_for(q)
     return StreamingResponse(_agent_events(q, qid, mode), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
