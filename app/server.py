@@ -7,18 +7,21 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 import time
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
 UI = Path(__file__).resolve().parent / "ui"
 DOCS = ROOT / "data" / "policy_docs"
-COMPARE = ROOT / "logs" / "compare.json"
+COMPARE = Path(__import__("os").getenv("COMPARE_JSON", str(ROOT / "logs" / "compare.json")))  # 시험용으로만 바꿈
+AGENT_STREAM_DIR = ROOT / "logs" / "agent_stream"   # live 실행 기록(진행 줄 포함) — 기록 재생에 씀
+QUESTIONS = ROOT / "data" / "test_questions.csv"
 
 app = FastAPI(title="근거 상담 도우미")
 
@@ -172,10 +175,220 @@ def api_reset():
     return {"ok": True}
 
 
+# ---- 화면 머리 정보(모델 이름 등, 키 없음) ------------------------------
+def _autorag_version() -> str:
+    try:
+        from app import config  # noqa: WPS433
+        cli = Path(config.AUTORAG_BIN).resolve()          # .../@autorag/librarian/dist/cli/index.js
+        for parent in cli.parents:
+            pj = parent / "package.json"
+            if pj.exists():
+                meta = json.loads(pj.read_text(encoding="utf-8"))
+                return f"{meta.get('name', 'autorag')} {meta.get('version', '')}".strip()
+    except Exception:
+        pass
+    return ""
+
+
+@app.get("/api/info")
+def api_info():
+    try:
+        from app import config  # noqa: WPS433
+        return {"fast_model": config.QWEN_FAST_MODEL, "model": config.QWEN_MODEL,
+                "verify_thinking": config.QWEN_VERIFY_THINKING, "autorag": _autorag_version()}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+# ---- AutoRAG Agent 실시간 실행 (SSE) ------------------------------------
+_qid_cache: dict[str, str] | None = None
+
+
+def _qid_for(question: str) -> str | None:
+    """평가셋 질문과 글자가 같으면 그 id(기록 재생용)."""
+    global _qid_cache
+    if _qid_cache is None:
+        import csv
+        _qid_cache = {}
+        try:
+            with QUESTIONS.open(encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    _qid_cache[row["질문"].strip()] = row["id"]
+        except Exception:
+            pass
+    return _qid_cache.get((question or "").strip())
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def _hhmm(ts: float) -> str:
+    return time.strftime("%H:%M", time.localtime(ts))
+
+
+def _cached_record(qid: str | None) -> dict | None:
+    """기록 재생할 것: 화면 live 실행 기록(진행 줄 있음)을 먼저, 없으면 60문항 미리 돌린 logs/agent_raw.
+    돌려주는 sr 은 retrieve_agent 결과와 같은 모양."""
+    if not qid:
+        return None
+    from app import corpus, retrieve_agent as ra  # noqa: WPS433
+
+    recs = sorted(AGENT_STREAM_DIR.glob(f"{qid}_*.json")) if AGENT_STREAM_DIR.exists() else []
+    for f in reversed(recs):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+            sr = dict(r["sr"])
+            sr["mode"] = "cached"
+            sr["passages"] = [x for x in (corpus.get(i) for i in sr.get("ids", [])) if x]
+            return {"sr": sr, "progress": r.get("progress") or [], "command": r.get("command", ""),
+                    "ms": sr.get("ms"), "source": f"logs/agent_stream/{f.name}",
+                    "recorded_at": _hhmm(f.stat().st_mtime)}
+        except Exception:
+            continue
+    raw = ROOT / "logs" / "agent_raw" / f"{qid}.json"
+    if raw.exists():
+        try:
+            sr = ra.retrieve_cached(qid)
+        except Exception:
+            return None
+        try:
+            r = json.loads(raw.read_text(encoding="utf-8"))
+        except Exception:
+            r = {}
+        cmd = "autorag search " + shlex.quote(r.get("question", "")) + " --json " + " ".join(r.get("flags") or [])
+        sr["command"] = cmd
+        return {"sr": sr, "progress": [], "progress_lines": r.get("progress_lines"), "command": cmd,
+                "ms": sr.get("ms"), "source": f"logs/agent_raw/{qid}.json", "recorded_at": _hhmm(raw.stat().st_mtime)}
+    return None
+
+
+def _save_live(qid: str | None, question: str, command: str, progress: list, sr: dict):
+    try:
+        AGENT_STREAM_DIR.mkdir(parents=True, exist_ok=True)
+        f = AGENT_STREAM_DIR / f"{qid or 'Q'}_{time.strftime('%Y%m%d_%H%M%S')}.json"
+        keep = {k: sr.get(k) for k in ("retriever", "ids", "results", "agent_answer", "progress", "ms", "command")}
+        f.write_text(json.dumps({"id": qid, "question": question, "command": command, "progress": progress, "sr": keep},
+                                ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _agent_events(question: str, qid: str | None, mode: str):
+    import queue
+    import threading
+
+    pipeline, why = _backend()
+    if pipeline is None:
+        yield _sse("error", {"stage": "backend", "detail": why})
+        return
+    from app import retrieve_agent as ra  # noqa: WPS433
+
+    t0 = time.perf_counter()
+    elapsed = lambda: round(time.perf_counter() - t0, 1)  # noqa: E731
+    if mode == "cached":
+        rec = _cached_record(qid)
+        if rec is None:
+            yield _sse("error", {"stage": "search", "detail": f"기록 없음(qid={qid}). live 로 실행하세요."})
+            return
+        yield _sse("start", {"mode": "cached", "command": rec.get("command", ""), "qid": qid,
+                             "recorded_at": rec.get("recorded_at"), "recorded_ms": rec.get("ms"),
+                             "source": rec.get("source"), "progress_saved": bool(rec.get("progress")),
+                             "progress_lines": rec.get("progress_lines")})
+        for p in rec.get("progress") or []:
+            time.sleep(0.3)
+            yield _sse("progress", {"t": p.get("t"), "text": p.get("text", ""), "raw": p.get("raw", "")})
+        time.sleep(0.3)
+        sr = rec["sr"]
+    else:
+        command = ra.live_command(question)
+        yield _sse("start", {"mode": "live", "command": command, "qid": qid})
+        q: "queue.Queue[tuple]" = queue.Queue()
+        stop = threading.Event()
+        box: dict = {}
+        progress_log: list = []
+
+        def on_progress(text: str, raw: str):
+            if stop.is_set():
+                raise RuntimeError("client gone")
+            item = {"t": elapsed(), "text": text, "raw": raw}
+            progress_log.append(item)
+            q.put(("p", item))
+
+        def work():
+            try:
+                box["sr"] = ra.retrieve_live(question, on_progress=on_progress)
+            except Exception as e:  # noqa: BLE001
+                box["err"] = f"{type(e).__name__}: {e}"
+            finally:
+                q.put(("end", None))
+
+        threading.Thread(target=work, daemon=True).start()
+        try:
+            while True:
+                try:
+                    kind, item = q.get(timeout=1.0)
+                except queue.Empty:
+                    yield _sse("tick", {"t": elapsed()})
+                    continue
+                if kind == "end":
+                    break
+                yield _sse("progress", item)
+        finally:
+            stop.set()
+        if "err" in box:
+            yield _sse("error", {"stage": "search", "detail": box["err"], "t": elapsed()})
+            return
+        sr = box["sr"]
+        _save_live(qid, question, command, progress_log, sr)
+
+    passages = sr.get("passages") or []
+    yield _sse("search", {"mode": sr.get("mode"), "ms": sr.get("ms"), "ids": sr.get("ids", []),
+                          "results": sr.get("results", []), "agent_answer": sr.get("agent_answer", ""),
+                          "command": sr.get("command", ""), "t": elapsed()})
+    # 찾은 문단으로 초안 → 검증 (두 단계 배지 그대로)
+    try:
+        d0 = time.perf_counter()
+        out, calls = _split(pipeline.draft(question, passages))
+        out.update({
+            "qwen_calls": calls,
+            "retrieval": {"name": "agent", "mode": sr.get("mode"), "ms": sr.get("ms"),
+                          "ids": sr.get("ids", []), "command": sr.get("command", "")},
+            "passages": passages,
+            "timings": {"search_ms": sr.get("ms"), "total_ms": round((time.perf_counter() - d0) * 1000, 1)},
+        })
+    except Exception as e:  # noqa: BLE001
+        yield _sse("error", {"stage": "draft", "detail": f"{type(e).__name__}: {e}"})
+        return
+    yield _sse("draft", out)
+    try:
+        v0 = time.perf_counter()
+        draft_core = {k: out.get(k) for k in ("answer", "cited_ids", "confidence")}
+        # Agent 자체 답은 검증 입력에 넣지 않는다(메인 결정 12-10) — 화면에 참고로만 보인다
+        vout, vcalls = _split(pipeline.verify(question, draft_core, passages))
+        vout["qwen_calls"] = vcalls
+        vout["timings"] = {"total_ms": round((time.perf_counter() - v0) * 1000, 1)}
+    except Exception as e:  # noqa: BLE001
+        yield _sse("error", {"stage": "verify", "detail": f"{type(e).__name__}: {e}"})
+        return
+    yield _sse("verify", vout)
+    yield _sse("done", {"t": elapsed()})
+
+
+@app.get("/api/agent_stream")
+def api_agent_stream(q: str, qid: str | None = None, mode: str = "live"):
+    mode = mode if mode in ("live", "cached") else "live"
+    qid = (qid or "").upper() or _qid_for(q)
+    return StreamingResponse(_agent_events(q, qid, mode), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 def main():
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8765, log_level="info")
+    import os
+
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "8765")), log_level="info")
 
 
 if __name__ == "__main__":

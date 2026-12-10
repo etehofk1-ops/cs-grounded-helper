@@ -139,16 +139,59 @@ def _package(final: dict, progress: list[str], ms: float, command: str, mode: st
     }
 
 
-def retrieve_live(query: str, timeout: int = 600) -> dict:
+def live_command(query: str) -> str:
+    """화면에 보일 명령 줄(키 없음)."""
+    return "autorag " + " ".join(shlex.quote(a) for a in ["search", query, "--json", *AGENT_FLAGS])
+
+
+def _run_streaming(args: list[str], timeout: int, on_progress) -> tuple[int, str, str]:
+    """stdout 을 줄마다 읽으며 progress 줄을 on_progress(text, raw_line)로 넘긴다.
+    on_progress 가 예외를 내면 프로세스를 끝내고 그 예외를 다시 낸다."""
+    import threading
+
+    proc = subprocess.Popen([config.AUTORAG_BIN, *args], env=_env(), stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, bufsize=1)
+    err_chunks: list[str] = []
+    drain = threading.Thread(target=lambda: err_chunks.append(proc.stderr.read()), daemon=True)
+    drain.start()
+    timer = threading.Timer(timeout, proc.kill)
+    timer.start()
+    out_lines: list[str] = []
+    try:
+        for line in proc.stdout:
+            out_lines.append(line)
+            if line.startswith('{"type":"progress"'):
+                try:
+                    text = json.loads(line).get("text", "")
+                except json.JSONDecodeError:
+                    continue
+                on_progress(text, line.rstrip("\n"))
+        proc.wait()
+    except BaseException:
+        proc.kill()
+        proc.wait()
+        raise
+    finally:
+        timer.cancel()
+    drain.join(timeout=2)
+    return proc.returncode, "".join(out_lines), "".join(err_chunks)
+
+
+def retrieve_live(query: str, timeout: int = 600, on_progress=None) -> dict:
+    """on_progress(text, raw_line) 를 주면 진행 줄을 실시간으로 넘긴다(명령·플래그·환경은 같음)."""
     args = ["search", query, "--json", *AGENT_FLAGS]
     shown = "autorag " + " ".join(shlex.quote(a) for a in args)
     t0 = time.perf_counter()
-    proc = subprocess.run([config.AUTORAG_BIN, *args], env=_env(), capture_output=True, text=True, timeout=timeout)
+    if on_progress is None:
+        proc = subprocess.run([config.AUTORAG_BIN, *args], env=_env(), capture_output=True, text=True, timeout=timeout)
+        code, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
+    else:
+        code, stdout, stderr = _run_streaming(args, timeout, on_progress)
     ms = round((time.perf_counter() - t0) * 1000, 1)
     try:
-        final, progress = parse_stdout(proc.stdout)
+        final, progress = parse_stdout(stdout)
     except (json.JSONDecodeError, ValueError):
-        raise RuntimeError(f"autorag search 실패(code {proc.returncode}): {proc.stderr[-300:]}")
+        raise RuntimeError(f"autorag search 실패(code {code}): {stderr[-300:]}")
     return _package(final, progress, ms, shown, "live")
 
 
@@ -167,10 +210,10 @@ def has_cached(qid: str) -> bool:
     return (RAW_DIR / f"{qid}.json").exists()
 
 
-def retrieve(query: str, qid: str | None = None, mode: str = "auto") -> dict:
+def retrieve(query: str, qid: str | None = None, mode: str = "auto", on_progress=None) -> dict:
     """mode: live | cached | auto(qid 캐시가 있으면 cached, 없으면 live)."""
     if mode == "cached" or (mode == "auto" and qid and has_cached(qid)):
         if not qid:
             raise ValueError("cached 모드에는 qid가 필요")
         return retrieve_cached(qid)
-    return retrieve_live(query)
+    return retrieve_live(query, on_progress=on_progress)
