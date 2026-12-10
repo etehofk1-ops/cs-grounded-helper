@@ -106,11 +106,34 @@ def api_draft(body: DraftIn, request: Request):
         return JSONResponse({"error": "draft_failed", "detail": f"{type(e).__name__}: {e}"}, status_code=500)
 
 
+_PID = re.compile(r"^[A-Z]{2}-\d{2}$")
+MAX_VERIFY_IDS = 30      # 검색기가 돌려주는 문단 수(basic20 = 20)보다 넉넉히
+MAX_DRAFT_ANSWER = 2000  # 검증에 넘길 초안 답 길이 상한
+
+
 def _passages_for(draft: dict) -> list:
-    if isinstance(draft.get("passages"), list) and draft["passages"]:
-        return draft["passages"]
+    """검증 근거는 서버 문서에서 id로 다시 꺼낸다.
+
+    화면이 보낸 draft["passages"]의 글은 쓰지 않는다. 그 글을 믿으면 지어낸 근거를
+    끼워 넣어 '근거 있음' 판정을 받을 수 있다. 검색기도 같은 corpus.get(id) 문단을
+    초안에 넘기므로, id로 다시 꺼내면 초안이 본 문단과 같다.
+    """
+    from app import corpus  # noqa: WPS433
+
     ids = (draft.get("retrieval") or {}).get("ids") or draft.get("cited_ids") or []
-    return [p for p in (_passage(i) for i in ids) if p]
+    out: list = []
+    seen: set[str] = set()
+    for i in ids if isinstance(ids, list) else []:
+        pid = str(i).strip().upper()
+        if pid in seen or not _PID.match(pid):
+            continue
+        p = corpus.get(pid)
+        if p:
+            out.append(p)
+            seen.add(pid)
+        if len(out) >= MAX_VERIFY_IDS:
+            break
+    return out
 
 
 @app.post("/api/verify")
@@ -122,7 +145,11 @@ def api_verify(body: VerifyIn):
     try:
         t0 = time.perf_counter()
         passages = _passages_for(body.draft)
+        if not passages:
+            return JSONResponse({"error": "no_passages", "detail": "검증할 근거 문단 id가 없어요. 다시 질문해 주세요."},
+                                status_code=400)
         draft_core = {k: body.draft.get(k) for k in ("answer", "cited_ids", "confidence")}
+        draft_core["answer"] = str(draft_core.get("answer") or "")[:MAX_DRAFT_ANSWER]
         out, calls = _split(pipeline.verify(body.question, draft_core, passages))
         out["qwen_calls"] = calls
         out["timings"] = {"total_ms": round((time.perf_counter() - t0) * 1000, 1)}

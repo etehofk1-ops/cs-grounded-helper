@@ -204,6 +204,7 @@ QUESTIONS_CSV=data/holdout_questions.csv .venv/bin/python -m eval.run_eval --ret
 .venv/bin/python -m eval.apply_guard logs/run_<검색>_<시각>.jsonl   # 안전장치 끈 실행에 사후 적용한 사본(켬/끔 비교)
 .venv/bin/python -m eval.gpt_judge_table logs/judge_gpt_60.csv     # ①을 GPT 판정으로 다시 세기
 .venv/bin/python -m eval.draft_only logs/run_<검색>_<시각>.jsonl    # 초안만 내보낸 '기본 RAG' 사본
+.venv/bin/python scripts/check_verify_passages.py              # 검증이 화면이 보낸 근거 글을 믿지 않는지(Qwen 호출 없음)
 .venv/bin/python -m eval.baseline_table                          # 기본 RAG 비교·조건 문항 표
 ```
 

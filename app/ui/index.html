@@ -232,6 +232,41 @@ html.s1080 .cmp .v{font-size:25px}
 .srcline{font-size:var(--fsXS);color:var(--mute);margin-top:12px;line-height:1.55}
 .srcline code{font-size:12px;background:#eef0f3;border-radius:5px;padding:1px 5px;word-break:break-all}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
+
+/* ---------- 좁은 화면(휴대폰·작은 태블릿): 머리는 줄바꿈, 채팅 아래에 오른쪽 칸 ---------- */
+@media (max-width:900px){
+  html,body{height:auto}
+  body{overflow:visible;min-height:100%}
+  header.bar{flex-wrap:wrap;gap:10px 12px;padding:12px 14px}
+  .brand{flex:1 1 100%;min-width:0}
+  .brand h1{font-size:21px}
+  .brand p{font-size:13.5px}
+  .brand p,.empty,.hint,.ex{word-break:keep-all}
+  .empty{padding:0 10px}
+  .ctrl{flex:1 1 100%;flex-wrap:wrap;gap:8px}
+  .seg-wrap{flex:1 1 100%;flex-wrap:wrap;gap:6px}
+  .seg-lab{flex:1 1 100%}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1 1 0;min-width:0;padding:6px 8px 7px}
+  .seg button b{font-size:14px}
+  .seg button small{font-size:11px}
+  .reset{padding:6px 12px}
+  main{display:flex;flex-direction:column;flex:none}
+  .chatcol{border-right:0;border-bottom:1px solid var(--line);min-height:62vh}
+  .chat{overflow:visible;padding:16px 14px;gap:14px}
+  .me{max-width:88%}
+  .bot{max-width:100%;padding:13px 15px 12px}
+  .inputwrap{position:sticky;bottom:0;z-index:3;padding:10px 14px 12px}
+  .examples{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .ex{flex:none;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  form.ask button{padding:0 16px}
+  .side{min-height:55vh}
+  .tabs{overflow-x:auto;padding:0 4px}
+  .tab{flex:none;padding:12px 10px 10px;font-size:15px;white-space:nowrap}
+  .pane{padding:14px;overflow-x:auto}
+  .models{margin:-14px -14px 12px;padding:10px 14px;top:0}
+  .vs{grid-template-columns:1fr}
+}
 </style></head>
 <body>
 <div class="demo-band" id="demoBand" hidden>예시 데이터 · 화면 확인용 고정 응답 (실제 Qwen·AutoRAG 호출 아님)</div>
