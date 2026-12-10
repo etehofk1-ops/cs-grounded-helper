@@ -1,11 +1,14 @@
 """두 단계 답하기: 빠른 모델 초안(draft) → 기본 모델 검증(verify)."""
 import json
+import re
 import time
 
 from app import config, qwen, retrieve_agent, retrieve_autorag, retrieve_basic
 
 RETRIEVERS = {
     "basic": lambda q, qid=None: retrieve_basic.retrieve(q, top_k=5),
+    # 공정 비교용: lite가 검증에 넘기는 문단 수(평균 약 20개)에 맞춘 기본 검색
+    "basic20": lambda q, qid=None: retrieve_basic.retrieve(q, top_k=20),
     "autorag": lambda q, qid=None: retrieve_autorag.retrieve(q, mode="lite", top_k=5),
     # agent: qid가 있고 logs/agent_raw/<qid>.json이 있으면 cached, 아니면 live(문항당 약 2분)
     "agent": lambda q, qid=None: retrieve_agent.retrieve(q, qid=qid, mode="auto"),
@@ -136,6 +139,29 @@ def verify(question: str, draft_out: dict, passages: list[dict], agent_answer: s
     return out, rec
 
 
+# 넘김 안전장치: 검증 모델이 답 문장에서는 "상담원에게 요청하세요"처럼 사람 확인을 안내하면서
+# handoff 표시를 빠뜨리는 경우가 있다(오늘 실행 로그에서 H09·H15). 문장과 표시가 어긋나면 넘김으로 맞춘다.
+# 특정 문항을 보고 고른 규칙이 아니라 '답이 스스로 사람에게 미룬다'는 일반 신호만 본다.
+# "고객센터로 연락"은 문서가 정상 안내로 쓰는 말이라(C12·A14) 넣지 않았다.
+HANDOFF_PAT = re.compile(
+    r"상담원(에게|께|과|이)[^.。]{0,20}(요청|문의|확인|연결|안내|판단)"
+    r"|(판매자|판매처|오픈마켓|입점\s*업체|입점사)[^.。]{0,20}(문의|연락|확인)"
+)
+
+
+def handoff_guard(final: dict) -> dict:
+    if final.get("handoff"):
+        return final
+    m = HANDOFF_PAT.search(final.get("final_answer", "") or "")
+    if not m:
+        return final
+    out = dict(final)
+    out["handoff"] = True
+    out["handoff_reason"] = f"넘김 안전장치: 답 문장이 사람 확인을 안내함(\"{m.group(0)}\")"
+    out["guarded"] = True
+    return out
+
+
 def answer(question: str, retriever_name: str = "basic", qid: str | None = None) -> dict:
     t0 = time.perf_counter()
     search_res = search(question, retriever_name, qid)
@@ -145,6 +171,8 @@ def answer(question: str, retriever_name: str = "basic", qid: str | None = None)
     # 검색 방식만 바꿔 비교하려고 Agent가 낸 답은 검증에 넣지 않는다(화면·로그에만 남김).
     # H01에서 Agent의 단정("세탁 후 교환 불가")이 검증을 끌고 가 넘김을 놓친 것을 보고 정함.
     v, v_rec = verify(question, d, passages)
+    if config.HANDOFF_GUARD:
+        v = handoff_guard(v)
     total_ms = round((time.perf_counter() - t0) * 1000, 1)
     return {
         "question": question,

@@ -27,7 +27,7 @@
         "provider": "qwen",
         "id": "qwen3.7-plus",
         "api": "openai-completions",
-        "baseUrl": "https://ws-xy0x6eo72e8uuer8.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+        "baseUrl": "https://<워크스페이스>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
         "apiKeyEnv": "QWEN_API_KEY",
         "reasoning": false,
         "input": [
@@ -43,7 +43,7 @@
       "provider": "qwen",
       "id": "qwen3.7-plus",
       "api": "openai-completions",
-      "baseUrl": "https://ws-xy0x6eo72e8uuer8.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+      "baseUrl": "https://<워크스페이스>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
       "apiKeyEnv": "QWEN_API_KEY",
       "reasoning": false,
       "input": [
@@ -57,7 +57,7 @@
     "provider": "qwen",
     "id": "qwen3.7-plus",
     "api": "openai-completions",
-    "baseUrl": "https://ws-xy0x6eo72e8uuer8.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "baseUrl": "https://<워크스페이스>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
     "apiKeyEnv": "QWEN_API_KEY",
     "reasoning": false,
     "input": [

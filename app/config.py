@@ -13,6 +13,8 @@ QWEN_MODEL = os.getenv("QWEN_MODEL", "qwen3.7-plus")
 QWEN_FAST_MODEL = os.getenv("QWEN_FAST_MODEL", "qwen3.8-flash")
 # 검증 단계에서 생각 모드를 켤지(느리지만 어긋남 판단이 나을 수 있음)
 QWEN_VERIFY_THINKING = os.getenv("QWEN_VERIFY_THINKING", "0") == "1"
+# 넘김 안전장치(pipeline.handoff_guard). 사용자 승인 전이라 기본은 꺼 둠
+HANDOFF_GUARD = os.getenv("HANDOFF_GUARD", "0") == "1"
 
 # AutoRAG CLI 위치. 설치한 곳이 다르면 .env에 적는다(README 실행 절 참고).
 AUTORAG_BIN = os.getenv("AUTORAG_BIN", "autorag")

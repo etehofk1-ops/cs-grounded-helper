@@ -22,9 +22,23 @@ LABELS = {
     "basic": "기본 검색 (BM25)",
     "autorag": "AutoRAG (lite 검색)",
     "agent": "AutoRAG Agent (search)",
+    "basic20": "(공정 비교) 기본 검색, 문단 20개",
     "hybrid": "AutoRAG lite 초안 + Agent 근거 더해 검증",
     "autorag-flashverify": "(비교) AutoRAG lite, 검증도 qwen3.8-flash",
+    "basic-guard": "기본 검색 + 넘김 안전장치",
+    "autorag-guard": "AutoRAG lite + 넘김 안전장치",
+    "agent-guard": "AutoRAG Agent + 넘김 안전장치",
+    "hybrid-guard": "lite 초안 + Agent 근거 검증 + 넘김 안전장치",
+    "basic20-guard": "기본 검색 문단 20개 + 넘김 안전장치",
 }
+def label_of(key: str) -> str:
+    """'agent-holdout-guard' 같은 새 문항 이름은 'agent-guard' 라벨에 (새 문항)을 붙인다."""
+    if "-holdout" in key:
+        base = key.replace("-holdout", "")
+        return LABELS.get(base, base) + " (새 문항)"
+    return LABELS.get(key, key)
+
+
 METRICS = {"acc": "①", "cite": "②", "handoff": "③", "over": "④"}
 FRAC = re.compile(r"(\d+)\s*/\s*(\d+)")
 
@@ -55,7 +69,7 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
     if not runs:
         return None
     scores = [score_of(r) for r in runs]
-    row = {"key": retriever, "label": LABELS.get(retriever, retriever), "n_runs": len(runs),
+    row = {"key": retriever, "label": label_of(retriever), "n_runs": len(runs),
            "logs": [f"logs/{r.name}" for r in runs]}
     for key, sym in METRICS.items():
         nums = [frac(s["summary"].get(sym, "")) for s in scores]
@@ -67,9 +81,23 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
     ms = [float(s["summary"].get("평균 ms", 0) or 0) for s in scores]
     row["ms"] = round(sum(ms) / len(ms)) if ms else None
     row["log"] = row["logs"][-1]
+    # 공정 비교: 검증 단계에 들어간 근거 문단 수(검색마다 다르다)
+    counts = []
+    for r in runs:
+        for line in r.read_text(encoding="utf-8").splitlines():
+            try:
+                counts.append(len(json.loads(line).get("retrieved_ids") or []))
+            except Exception:
+                pass
+    if counts:
+        row["passages_avg"] = round(sum(counts) / len(counts), 1)
+        row["passages_max"] = max(counts)
     if retriever in ("agent", "hybrid"):
         # cached 실행의 평균 ms에는 Agent 검색 시간이 빠져 있다. 원본 실행(logs/agent_raw)의 시간을 따로 더한다.
-        raw = [json.loads(f.read_text(encoding="utf-8")).get("ms", 0) for f in (LOGS / "agent_raw").glob("*.json")]
+        # 이 실행에 든 문항의 원본 실행만(다른 문항 세트의 agent_raw가 섞이지 않게, Codex 검토 12-10)
+        ids = {json.loads(l)["id"] for l in runs[-1].read_text(encoding="utf-8").splitlines() if l.strip()}
+        raw = [json.loads(f.read_text(encoding="utf-8")).get("ms", 0) for f in (LOGS / "agent_raw").glob("*.json")
+               if f.stem in ids]
         if raw:
             row["search_ms"] = round(sum(raw) / len(raw))
             row["ms_total"] = row["ms"] + row["search_ms"]
@@ -80,22 +108,24 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="00000000_000000", help="이 시각(YYYYMMDD_HHMMSS) 이후 실행만")
-    ap.add_argument("--retrievers", default="basic,autorag,agent")
+    ap.add_argument("--retrievers", default="basic,autorag,agent,hybrid")
+    ap.add_argument("--out", default="compare.json", help="logs/ 아래 출력 파일 이름(새 문항 비교는 compare_holdout.json)")
     a = ap.parse_args()
     rows = []
     for r in a.retrievers.split(","):
         row = build_row(r, runs_for(r, a.since))
         if row:
             rows.append(row)
-    out = {"generated_at": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"), "n": 60,
-           "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 45문항 중 넘긴 비율.",
+    from eval.common import load_questions
+    out = {"generated_at": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"), "n": len(load_questions()),
+           "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 문항 중 넘긴 비율.",
            "since": a.since, "rows": rows}
-    (LOGS / "compare.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (LOGS / a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for row in rows:
         print(row["label"], row["n_runs"], "회 |",
               " ".join(f"{METRICS[k]} {row[k]} ({row[k + '_p']:.0%}, {row[k + '_range'][0]:.0%}~{row[k + '_range'][1]:.0%})"
                        for k in METRICS if row[k + "_p"] is not None), "|", row["ms"], "ms")
-    print("→ logs/compare.json")
+    print(f"→ logs/{a.out}")
 
 
 if __name__ == "__main__":

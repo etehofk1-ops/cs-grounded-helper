@@ -7,6 +7,7 @@
 ④ A+C 중 handoff=true
 보조: 검색 적중률(검색 결과 안에 정답 첫 id), 평균 시간
 """
+import hashlib
 import json
 import re
 import sys
@@ -22,6 +23,10 @@ NEG_GOLD = re.compile(r"^(안 된다|안 붙는다|받지 않|할 수 없|불가
 POS_GOLD = re.compile(r"^(가능하다|된다|있다)")
 NEG_ANS = re.compile(r"(불가|안 됩|안 돼|되지 않|받지 않|할 수 없|하실 수 없|수 없습니다|드리지 않|하지 않습니다|않습니다)")
 POS_ANS = re.compile(r"(가능합니다|가능해요|가능하며|가능하고|할 수 있|하실 수 있|됩니다)")
+# "아니요, 쿠폰은 하나만 쓸 수 있습니다"처럼 부정 대답 + 제한 표현이 섞이면 가능/불가를 규칙으로 정하지 않고 의미 판정으로 보낸다
+# (Codex 독립 검토 12-10: A20 맞는 답을 9회 모두 '가능/불가 반대'로 틀리게 채점하던 버그)
+NEG_LEAD = re.compile(r"^\s*(아니요|아니오|아뇨)")
+RESTRICT = re.compile(r"(하나|한 개|한 장|한 번|1회|1개|1장)만")
 
 _NUM_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*(원|일|%|cm|시|영업일|벌)?")
 
@@ -69,6 +74,10 @@ def polarity_ans(ans: str):
     # 첫 문장 기준으로 본다(뒤 문장의 '단, ~은 안 됩니다' 같은 보충에 흔들리지 않게)
     first = re.split(r"(?<=[.!?。])\s+", ans.strip())[0]
     neg, pos = bool(NEG_ANS.search(first)), bool(POS_ANS.search(first))
+    if NEG_LEAD.search(first):
+        neg = True
+    if RESTRICT.search(first):
+        return None
     if neg and not pos:
         return "neg"
     if pos and not neg:
@@ -117,9 +126,20 @@ def pct(n, d):
     return f"{n}/{d} ({100 * n / d:.0f}%)" if d else "-"
 
 
+# 같은 실행 기록의 같은 (질문, 정답요지, 답)은 그때 받은 Qwen 판정을 다시 쓴다.
+# 채점기 규칙을 고쳐 다시 채점할 때, 규칙 수정 말고 판정 모델의 흔들림이 숫자를 바꾸지 않게 하려는 것(회차 사이에는 공유하지 않음)
+JUDGE_CACHE_PATH = Path(__file__).resolve().parent.parent / "logs" / "judge_cache.json"
+try:
+    JUDGE_CACHE = json.loads(JUDGE_CACHE_PATH.read_text(encoding="utf-8"))
+except Exception:
+    JUDGE_CACHE = {}
+
+
 def score(path: Path):
     qs = {q["id"]: q for q in load_questions()}
     rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    # 정답지에서 뺀 문항(예: 새 문항 중 정답이 애매해 제외한 X10)은 채점하지 않는다
+    rows = [r for r in rows if r["id"] in qs]
     rows.sort(key=lambda r: r["id"])
 
     def judge(r):
@@ -139,7 +159,12 @@ def score(path: Path):
             verdict, why = rule_judge(q["정답요지"], r["answer"])
             item["judge_by"], item["judge_reason"] = "rule", why
             if verdict == "unsure":
-                v, reason, rec = llm_judge(q["질문"], q["정답요지"], r["answer"])
+                ck = hashlib.sha1((path.stem + "\x1f" + q["질문"] + "\x1f" + q["정답요지"] + "\x1f" + r["answer"]).encode()).hexdigest()
+                if ck in JUDGE_CACHE:
+                    v, reason = JUDGE_CACHE[ck]["verdict"], JUDGE_CACHE[ck]["reason"]
+                else:
+                    v, reason, rec = llm_judge(q["질문"], q["정답요지"], r["answer"])
+                    JUDGE_CACHE[ck] = {"verdict": v, "reason": reason}
                 item["judge_by"] = "llm"
                 item["judge_reason"] = f"규칙: {why} → Qwen: {v} ({reason})"
                 item["llm_verdict"] = v
@@ -149,6 +174,7 @@ def score(path: Path):
 
     with ThreadPoolExecutor(max_workers=4) as ex:
         items = list(ex.map(judge, rows))
+    JUDGE_CACHE_PATH.write_text(json.dumps(JUDGE_CACHE, ensure_ascii=False, indent=0), encoding="utf-8")
 
     ok = [i for i in items if "error" not in i]
     ac = [i for i in ok if i["type"] in ("A", "C")]
