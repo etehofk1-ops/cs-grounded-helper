@@ -2,116 +2,230 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>근거 상담 도우미</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#6b7380;--line:#e3e6eb;--blue:#2f6fed;--blueSoft:#e8f0ff;--amber:#b7791f;--amberSoft:#fff6e0;--red:#c53030;--redSoft:#fdecec;--green:#2f855a;--greenSoft:#e6f6ee;--gray:#5f6773;--graySoft:#eceff3}
+:root{
+  --bg:#f3f5f8;--card:#fff;--ink:#151b26;--mute:#5f6878;--faint:#8a93a2;--line:#e2e6ec;
+  --blue:#2f6fed;--blueSoft:#e9f0ff;
+  --green:#23804f;--greenSoft:#e5f5ec;--greenLine:#a6dbbd;
+  --amber:#a8650a;--amberSoft:#fff4dc;--amberLine:#f0cc87;
+  --red:#c42f2f;--redSoft:#fdeded;--redLine:#f2b3b3;
+  --gray:#5b6472;--graySoft:#eceff3;
+  --violet:#6a3fd0;--violetSoft:#f0eaff;
+  --teal:#0f766e;--tealSoft:#e0f3f0;
+  --side:600px;--fs:17px;--fsS:15px;--fsXS:13.5px;--mono:13.5px;
+  --ease:cubic-bezier(.2,.7,.2,1);--t:240ms;
+}
+html.s1080{--side:760px;--fs:18px;--fsS:16px;--fsXS:14.5px;--mono:14.5px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;font:17px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
-button{font:inherit;cursor:pointer}
-.demo-band{background:#fff3c4;color:#7a5b00;text-align:center;font-size:14px;font-weight:700;padding:4px 0;letter-spacing:.02em}
-header.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:var(--card);border-bottom:1px solid var(--line)}
-.brand h1{margin:0;font-size:24px;letter-spacing:-.01em}
-.brand p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pane{position:relative}
+body{margin:0;font:var(--fs)/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.demo-band{background:#fff3c4;color:#7a5b00;text-align:center;font-size:14px;font-weight:700;padding:4px 0}
+
+/* ---------- 머리 ---------- */
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+html.s1080 header.bar{padding:16px 36px}
+.brand h1{margin:0;font-size:24px;letter-spacing:-.015em;line-height:1.25}
+html.s1080 .brand h1{font-size:28px}
+.brand p{margin:3px 0 0;color:var(--mute);font-size:var(--fsS)}
 .ctrl{display:flex;align-items:center;gap:14px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.seg button{border:0;background:#fff;color:var(--ink);padding:8px 16px;font-size:15px;font-weight:600}
-.seg button.on{background:var(--ink);color:#fff}
-.reset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:14px;color:var(--mute)}
-main{flex:1;display:grid;grid-template-columns:1fr 560px;min-height:0}
-/* 채팅 */
+.seg-wrap{display:flex;align-items:center;gap:10px}
+.seg-lab{font-size:var(--fsXS);color:var(--mute);font-weight:700}
+.seg{display:inline-flex;background:var(--graySoft);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--gray);padding:6px 16px 7px;border-radius:9px;text-align:left;line-height:1.25;transition:background var(--t) var(--ease),color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.seg button b{display:block;font-size:15.5px}
+.seg button small{display:block;font-size:12px;font-weight:600;opacity:.75}
+html.s1080 .seg button b{font-size:17px}
+html.s1080 .seg button small{font-size:13px}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.seg button:not(.on):hover{color:var(--ink)}
+.reset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:var(--fsXS);color:var(--mute)}
+
+main{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:minmax(0,1fr);min-height:0}
+header.bar,.demo-band{flex:none}
+main{transition:grid-template-columns 300ms var(--ease)}
+main.wide{grid-template-columns:minmax(0,1fr) 1080px}
+html.s1080 main.wide{grid-template-columns:minmax(0,1fr) 1260px}
+main.wide .cmp .v{font-size:30px}
+main.wide .cmp th,main.wide .cmp td{padding:16px 14px}
+main.wide .cmp td.rl{font-size:var(--fs)}
+main.wide .cmp .fr{font-size:13.5px}
+main.wide .mbar{height:8px;border-radius:4px}
+
+/* ---------- 채팅 ---------- */
 .chatcol{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
-.chat{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:16px}
-.empty{margin:auto;text-align:center;color:var(--mute);font-size:17px}
-.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
-.me{align-self:flex-end;background:var(--blue);color:#fff;padding:12px 16px;border-radius:18px 18px 6px 18px;max-width:78%}
-.bot{align-self:flex-start;background:#f1f3f6;padding:14px 18px;border-radius:18px 18px 18px 6px;max-width:88%;transition:background .5s,box-shadow .5s}
-.bot.hand{background:var(--redSoft);box-shadow:0 0 0 2px #f3b5b5 inset}
-.bot .txt{transition:opacity .45s,filter .45s,transform .45s;white-space:pre-wrap}
-.bot .txt.out{opacity:0;filter:blur(3px);transform:translateY(-4px)}
-.bot .txt.in{animation:popin .6s ease}
-@keyframes popin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:3px 10px;border-radius:7px;margin-bottom:8px;transition:background .4s,color .4s}
+.chat{flex:1;overflow-y:auto;padding:26px 32px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+html.s1080 .chat{padding:30px 44px}
+.empty{margin:auto;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:21px;margin-bottom:6px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;padding:12px 18px;border-radius:18px 18px 6px 18px;max-width:min(78%,820px);animation:rise var(--t) var(--ease)}
+.bot{align-self:flex-start;background:#f2f4f7;padding:15px 20px 14px;border-radius:18px 18px 18px 6px;max-width:min(90%,900px);border:1px solid transparent;transition:background var(--t) var(--ease),border-color var(--t) var(--ease);animation:rise var(--t) var(--ease)}
+.bot.ok{border-color:#d3ecdd}
+.bot.warn{border-color:var(--amberLine)}
+.bot.hand{background:var(--redSoft);border-color:var(--redLine)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bot .txt{white-space:pre-wrap;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+.bot .txt.out{opacity:0;transform:translateY(-3px)}
+.bot .txt.in{animation:rise 280ms var(--ease)}
+.bhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:var(--fsXS);font-weight:800;padding:4px 11px;border-radius:8px;border:1px solid transparent;transition:background var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
 .b-wait{background:var(--graySoft);color:var(--gray)}
-.b-ok{background:var(--greenSoft);color:var(--green)}
-.b-warn{background:var(--amberSoft);color:var(--amber)}
-.b-hand{background:var(--redSoft);color:var(--red);border:1px solid #f3b5b5}
+.b-ok{background:var(--greenSoft);color:var(--green);border-color:var(--greenLine)}
+.b-warn{background:var(--amberSoft);color:var(--amber);border-color:var(--amberLine)}
+.b-hand{background:var(--red);color:#fff}
 .b-err{background:#eee;color:#555}
-.badge.flip{animation:flip .5s ease}
-@keyframes flip{0%{transform:scale(.85);opacity:.3}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
-.spin{width:13px;height:13px;border:2px solid #c3c8cf;border-top-color:var(--gray);border-radius:50%;animation:rot .8s linear infinite}
+.badge.flip{animation:pop 260ms var(--ease)}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:none;opacity:1}}
+.badge .ic{font-size:1.05em;line-height:1}
+.spin{width:13px;height:13px;border:2px solid #c3c8cf;border-top-color:var(--gray);border-radius:50%;animation:rot .8s linear infinite;flex:none}
+.spin.w{border-color:rgba(255,255,255,.35);border-top-color:#fff}
 @keyframes rot{to{transform:rotate(360deg)}}
-.changed{display:inline-block;font-size:13px;color:var(--mute);margin-left:8px;font-weight:600}
+.changed{font-size:var(--fsXS);color:var(--mute);font-weight:600}
+.steps{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--faint);margin-left:auto}
+html.s1080 .steps{font-size:13.5px}
+.steps i{font-style:normal;padding:1px 8px;border-radius:999px;background:transparent;transition:background var(--t),color var(--t)}
+.steps i.on{background:var(--graySoft);color:var(--ink)}
+.steps i.done{color:var(--green)}
+.steps s{text-decoration:none;opacity:.5}
 .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:0;font-size:14px;padding:3px 11px;border-radius:999px;background:var(--blueSoft);color:var(--blue);font-weight:700}
-.chip.sel{outline:2px solid var(--blue)}
-.meta{margin-top:8px;font-size:13.5px;color:var(--mute)}
-.handbtn{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:9px;background:var(--red);color:#fff;font-size:15px;font-weight:700;animation:popin .6s ease}
+.chip{border:0;font-size:var(--fsXS);padding:3px 11px;border-radius:999px;background:var(--blueSoft);color:var(--blue);font-weight:800;transition:box-shadow var(--t)}
+.chip.sel{box-shadow:0 0 0 2px var(--blue)}
+.chip.more{background:var(--graySoft);color:var(--gray)}
+.meta{margin-top:8px;font-size:var(--fsXS);color:var(--mute)}
+.handbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px;border-radius:9px;background:var(--red);color:#fff;font-size:var(--fsS);font-weight:800;animation:rise 280ms var(--ease)}
+.running{display:flex;align-items:center;gap:10px;color:var(--gray);font-weight:700}
+.running .clock{font-variant-numeric:tabular-nums;color:var(--ink)}
+.running small{display:block;font-weight:500;color:var(--mute);font-size:var(--fsXS);max-width:640px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aab1bb;margin-right:5px;animation:dot 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.inputwrap{border-top:1px solid var(--line);padding:14px 28px 18px;background:#fbfcfd}
+.inputwrap{border-top:1px solid var(--line);padding:14px 32px 18px;background:#fafbfc}
+html.s1080 .inputwrap{padding:16px 44px 22px}
 .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.ex{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink);max-width:100%;text-align:left}
+.ex{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:var(--fsXS);max-width:100%;text-align:left;transition:border-color var(--t)}
 .ex b{color:var(--blue);margin-right:6px}
 .ex:hover{border-color:var(--blue)}
 form.ask{display:flex;gap:10px}
 form.ask input{flex:1;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
-form.ask button{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:0 22px;font-weight:700}
+form.ask button{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:0 24px;font-weight:800}
 form.ask button:disabled{background:#9db6ef}
-/* 오른쪽 */
-.side{display:flex;flex-direction:column;min-height:0;background:#fbfcfd}
-.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff;padding:0 12px}
-.tab{border:0;background:none;padding:14px 14px 12px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;position:relative}
+
+/* ---------- 오른쪽 ---------- */
+.side{display:flex;flex-direction:column;min-height:0;background:#f8f9fb}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff;padding:0 14px}
+.tab{border:0;background:none;padding:14px 14px 11px;font-size:var(--fs);font-weight:800;color:var(--mute);border-bottom:3px solid transparent;transition:color var(--t),border-color var(--t)}
 .tab.on{color:var(--ink);border-bottom-color:var(--ink)}
-.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.tab .cnt{display:inline-block;min-width:21px;padding:0 6px;margin-left:5px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;line-height:21px;text-align:center;vertical-align:1px}
 .tab .dot-red{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:2px}
-.pane{flex:1;overflow-y:auto;padding:18px 20px;display:none}
-.pane.on{display:block}
-.hint{color:var(--mute);font-size:15px}
-.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:10px;transition:box-shadow .4s}
-.doc .src{font-size:13.5px;color:var(--mute);margin-bottom:5px;font-weight:600}
-.doc.dim{color:#8f97a3}
+.pane{flex:1;overflow-y:auto;padding:18px 22px;display:none}
+.pane.on{display:block;animation:fade 220ms var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hint{color:var(--mute);font-size:var(--fsS)}
+.sec{font-size:var(--fsXS);font-weight:800;color:var(--mute);margin:4px 0 8px;letter-spacing:.01em}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:var(--fsS);margin-bottom:10px;transition:box-shadow var(--t),opacity var(--t)}
+.doc .src{font-size:var(--fsXS);color:var(--mute);margin-bottom:5px;font-weight:700}
+.doc.dim{opacity:.62}
 .doc.focus{box-shadow:0 0 0 2px var(--blue)}
-.doc.flash{animation:flash 1.2s ease}
-@keyframes flash{0%{background:#fff7c2}100%{background:#fff}}
-mark{background:#fff1a8;padding:0 2px;border-radius:3px}
+mark{background:linear-gradient(transparent 8%,#ffec8a 8%,#ffec8a 92%,transparent 92%);padding:0 2px;border-radius:2px;color:inherit}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.doc.old{border-color:#f1c27d;background:var(--amberSoft)}
-.doc.new{border-color:#9ad0b4;background:var(--greenSoft)}
-.doc.both{border-color:#f3b5b5;background:#fff}
-.why{font-size:15px;background:#fff;border:1px dashed #d8c08a;border-radius:10px;padding:10px 12px;margin:2px 0 14px}
-.sec{font-size:14px;font-weight:700;color:var(--mute);margin:4px 0 8px}
-.agent{border:1px solid #f3b5b5;background:#fff;border-radius:12px;padding:14px 16px;font-size:16px}
-.agent dl{margin:0}.agent dt{font-size:13.5px;color:var(--mute);margin-top:12px;font-weight:700}.agent dd{margin:2px 0 0}
-.confirm{margin-top:16px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px}
-.confirmed{margin-top:12px;color:var(--green);font-weight:700;font-size:15px}
-.log{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:14.5px}
-.log.new{animation:logflash 1.6s ease}
-@keyframes logflash{0%{background:#e3edff;box-shadow:0 0 0 2px var(--blue)}100%{background:#fff;box-shadow:none}}
-.log .hd{display:flex;align-items:center;gap:8px;font-weight:700}
-.tag{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:6px;letter-spacing:.02em}
-.t-qwen{background:#efe8ff;color:#6b3fd1}
-.t-ar{background:#e2f4f1;color:#0f766e}
+.doc.old{border-color:var(--amberLine);background:var(--amberSoft)}
+.doc.new{border-color:var(--greenLine);background:var(--greenSoft)}
+.doc.both{border-color:var(--redLine);background:#fff}
+.why{font-size:var(--fsS);background:#fff;border:1px dashed var(--amberLine);border-radius:10px;padding:10px 12px;margin:2px 0 14px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.morebtn{border:0;background:none;color:var(--blue);font-weight:800;font-size:var(--fsXS);padding:2px 0;margin-top:2px}
+.agent{border:1px solid var(--redLine);background:#fff;border-radius:12px;padding:14px 18px;font-size:var(--fs)}
+.reason{background:var(--redSoft);color:#8f1f1f;border-radius:9px;padding:8px 12px;font-size:var(--fsS);font-weight:600}
+.reason b{color:var(--red)}
+.agent dl{margin:0}.agent dt{font-size:var(--fsXS);color:var(--mute);margin-top:12px;font-weight:800}.agent dd{margin:2px 0 0}
+.confirm{margin-top:16px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:800;font-size:var(--fsS)}
+.confirmed{margin-top:12px;color:var(--green);font-weight:800;font-size:var(--fsS)}
+
+/* 호출 기록 */
+.models{position:sticky;top:-18px;z-index:2;margin:-18px -22px 14px;padding:12px 22px;background:#f8f9fb;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.models .lab{font-size:12.5px;font-weight:800;color:var(--mute);margin-right:2px}
+.mb{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}
+html.s1080 .mb{font-size:14px}
+.mb .mono{font-weight:700}
+.mb em{font-style:normal;color:var(--mute);font-weight:600}
+.log{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:10px;font-size:var(--fsS);animation:rise var(--t) var(--ease)}
+.log.new{animation:rise var(--t) var(--ease),glow 1.4s var(--ease)}
+@keyframes glow{0%{box-shadow:0 0 0 2px var(--blue);background:#eef4ff}100%{box-shadow:none;background:#fff}}
+.log .hd{display:flex;align-items:center;gap:9px;font-weight:800;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:900;padding:2px 8px;border-radius:6px;letter-spacing:.01em;white-space:nowrap}
+html.s1080 .tag{font-size:13.5px}
+.t-qwen{background:var(--violetSoft);color:var(--violet)}
+.t-ar{background:var(--tealSoft);color:var(--teal)}
+.t-ag{background:var(--teal);color:#fff}
 .t-bm{background:var(--graySoft);color:var(--gray)}
-.log .ms{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
-.log .sub{color:var(--mute);margin-top:3px;font-size:13.5px}
-.log code{font:12.5px/1.45 ui-monospace,Menlo,monospace;background:#f4f5f7;border-radius:6px;padding:4px 6px;display:block;margin-top:5px;word-break:break-all;color:#333}
-table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.cmp th,.cmp td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center}
-.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:14px}
-.cmp th{font-size:13.5px;color:var(--mute);font-weight:700;line-height:1.35}
-.cmp td{white-space:nowrap;font-size:17px}
-.cmp .frac{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
-.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}
-.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+.log .model{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.95em}
+.pp{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--graySoft);color:var(--gray)}
+.pp.p-draft{background:#fff2e0;color:#9a5b00}
+.pp.p-verify{background:var(--greenSoft);color:var(--green)}
+.log .ms{margin-left:auto;font-variant-numeric:tabular-nums;font-size:var(--fs);color:var(--ink)}
+.log .sub{color:var(--mute);margin-top:4px;font-size:var(--fsXS)}
+.log .sub b{color:var(--ink)}
+.log code.cmd{font-size:var(--mono);line-height:1.45;background:#f3f4f6;border-radius:7px;padding:6px 9px;display:block;margin-top:7px;word-break:break-all;color:#2b2f36}
+/* AutoRAG Agent 실행 패널 */
+.agrun{border-color:#9fd3cb}
+.agrun .state{display:inline-flex;align-items:center;gap:7px;font-size:var(--fsXS);color:var(--teal)}
+.agrun.done .state{color:var(--green)}
+.agrun.fail .state{color:var(--red)}
+.replay{margin-top:7px;display:inline-block;background:var(--amberSoft);color:var(--amber);border:1px solid var(--amberLine);border-radius:7px;padding:2px 9px;font-size:var(--fsXS);font-weight:800}
+.term{margin-top:8px;background:#0e1626;color:#d7e0ee;border-radius:9px;padding:10px 12px;font:var(--mono)/1.55 ui-monospace,"SF Mono",Menlo,monospace;max-height:300px;overflow-y:auto}
+html.s1080 .term{max-height:340px}
+.term .ln{white-space:pre-wrap;word-break:break-all;animation:fade 200ms var(--ease)}
+.term .ts{color:#6f7f99;margin-right:8px;font-variant-numeric:tabular-nums}
+.term .note{color:#8ea0bb}
+.term .cur{display:inline-block;width:8px;height:1.05em;background:#7dd3c0;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.found{margin-top:10px;animation:rise var(--t) var(--ease)}
+.found .sec{margin:0 0 6px}
+.loc{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fsS)}
+.loc:first-of-type{border-top:0}
+.loc .f{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:var(--mono);font-weight:700;white-space:nowrap}
+.loc .l{color:var(--mute);font-size:var(--fsXS);white-space:nowrap;font-variant-numeric:tabular-nums}
+.loc .ids{margin-left:auto;text-align:right;font-weight:800;color:var(--teal);font-size:var(--fsXS)}
+.aa{margin-top:10px;background:#f6f8fa;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:8px 12px;font-size:var(--fsS)}
+.aa .lab{font-size:12.5px;font-weight:800;color:var(--teal);margin-bottom:2px}
+
+/* 비교표 */
+.cmpwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 0 4px;overflow:hidden}
+table.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:12px 10px;text-align:left;vertical-align:top}
+.cmp th{font-size:12.5px;color:var(--mute);font-weight:800;line-height:1.35;border-bottom:1px solid var(--line)}
+html.s1080 .cmp th{font-size:14px}
+.cmp th small{display:block;font-weight:600;color:var(--faint)}
+.cmp td{border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td.rl{font-weight:800;font-size:var(--fsS);line-height:1.3;width:24%}
+.cmp td.rl small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}
+.cmp .v{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+html.s1080 .cmp .v{font-size:25px}
+.cmp .fr{font-size:12.5px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums;display:flex;gap:6px;justify-content:space-between;white-space:nowrap}
+.cmp .fr .rg{color:var(--faint);font-weight:700}
+.mbar{height:6px;border-radius:3px;background:#edf0f4;margin-top:6px;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;border-radius:3px;background:#a9b4c4;transition:width 700ms var(--ease)}
+.cmp td.best .v{color:var(--green)}
+.cmp td.best .mbar i{background:var(--green)}
+.cmp td.best{background:linear-gradient(#f3fbf6,#f3fbf6)}
+.cmp td.pending{color:var(--faint);font-weight:700;font-size:var(--fsS)}
+.srcline{font-size:var(--fsXS);color:var(--mute);margin-top:12px;line-height:1.55}
+.srcline code{font-size:12px;background:#eef0f3;border-radius:5px;padding:1px 5px;word-break:break-all}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
 </style></head>
 <body>
 <div class="demo-band" id="demoBand" hidden>예시 데이터 · 화면 확인용 고정 응답 (실제 Qwen·AutoRAG 호출 아님)</div>
 <header class="bar">
   <div class="brand"><h1>근거 상담 도우미</h1><p>가상 쇼핑몰 정책 문서 · 답마다 근거 · 어긋나면 상담원에게</p></div>
   <div class="ctrl">
-    <div class="seg" id="seg">
-      <button data-r="basic">기본 검색</button><button data-r="autorag" class="on">AutoRAG Agent</button>
+    <div class="seg-wrap"><span class="seg-lab">검색 방식</span>
+      <div class="seg" id="seg">
+        <button data-r="basic"><b>기본 검색</b><small>BM25</small></button><button data-r="autorag" class="on"><b>AutoRAG</b><small>lite retrieve</small></button><button data-r="agent"><b>AutoRAG Agent</b><small>search · 1~2분</small></button>
+      </div>
     </div>
     <button class="reset" id="resetBtn">처음으로</button>
   </div>
@@ -123,9 +237,9 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
     </div>
     <div class="inputwrap">
       <div class="examples">
-        <button class="ex" data-q="구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요? 세탁은 안 했어요."><b>이불</b>구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요?</button>
-        <button class="ex" data-q="오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?"><b>제주</b>오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?</button>
-        <button class="ex" data-q="데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?"><b>리넨</b>데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?</button>
+        <button class="ex" data-k="C04" data-q="구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요? 세탁은 안 했어요."><b>이불</b>구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요?</button>
+        <button class="ex" data-k="C05" data-q="오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?"><b>제주</b>오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?</button>
+        <button class="ex" data-k="H01" data-q="데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?"><b>리넨</b>데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?</button>
       </div>
       <form class="ask" id="askForm"><input id="q" autocomplete="off" placeholder="고객 질문을 입력하세요"><button id="sendBtn">보내기</button></form>
     </div>
@@ -139,7 +253,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
     </nav>
     <div class="pane on" id="p-ev"><p class="hint">답 아래 근거 칩(예: PD-02)을 누르면 그 문단 원문이 여기 열립니다.</p></div>
     <div class="pane" id="p-ag"><p class="hint">상담원에게 넘긴 건이 생기면 카드가 자동으로 열립니다.</p></div>
-    <div class="pane" id="p-lg"><p class="hint" id="lgHint">Qwen API 와 AutoRAG Agent 호출이 생길 때마다 위에 쌓입니다.</p><div id="lgList"></div></div>
+    <div class="pane" id="p-lg"><div class="models" id="models"><span class="lab">사용 모델</span></div><p class="hint" id="lgHint">Qwen API 와 AutoRAG 호출이 생길 때마다 위에 쌓입니다.</p><div id="lgList"></div></div>
     <div class="pane" id="p-cp"></div>
   </aside>
 </main>
@@ -148,16 +262,42 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
   "use strict";
   var qs = new URLSearchParams(location.search);
   var DEMO = qs.get("demo") === "1";
+  var AGENT_MODE = qs.get("agent") === "cached" ? "cached" : "live";   // 녹화 본편은 live
+  if (qs.get("size") === "1080") document.documentElement.classList.add("s1080");
   var retr = "autorag";
   var turnSeq = 0;
   var callCount = 0;
   var passageCache = {};
+  var agentAbort = null;
+  var INFO = { fast_model: "qwen3.8-flash", model: "qwen3.7-plus" };
   var $ = function (sel) { return document.querySelector(sel); };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function fmtMs(v) { if (v == null || isNaN(v)) return "-"; v = Number(v); return v >= 1000 ? (v / 1000).toFixed(1) + "초" : Math.round(v) + "ms"; }
+  function fmtN(v) { return v == null ? "-" : Number(v).toLocaleString("ko-KR"); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function hhmm(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  // 긴 글: 2줄(또는 3줄)로 자르고 넘치면 "더 보기"
+  function clampBlock(node, lines) {
+    var cls = lines === 3 ? "clamp3" : "clamp";
+    node.classList.add(cls);
+    requestAnimationFrame(function () {
+      if (node.scrollHeight <= node.clientHeight + 2) { node.classList.remove(cls); return; }
+      var b = el("button", "morebtn", "더 보기"); b.type = "button";
+      b.addEventListener("click", function () {
+        var open = node.classList.toggle(cls);
+        b.textContent = open ? "더 보기" : "접기";
+      });
+      node.insertAdjacentElement("afterend", b);
+    });
+  }
+  // 문단 id 목록: 앞 8개 + "외 N개"
+  function idsShort(ids, max) {
+    ids = ids || []; max = max || 8;
+    if (!ids.length) return "-";
+    return esc(ids.slice(0, max).join(", ")) + (ids.length > max ? ' <span style="color:var(--mute);font-weight:600">외 ' + (ids.length - max) + "개</span>" : "");
+  }
 
   if (DEMO) $("#demoBand").hidden = false;
 
@@ -165,16 +305,30 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
   function showTab(t) {
     document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
     document.querySelectorAll(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + t); });
+    document.querySelector("main").classList.toggle("wide", t === "cp");   // 비교표는 넓게
     if (t === "cp") loadCompare();
   }
   $("#tabs").addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) showTab(b.dataset.t); });
 
   // ---------- 검색 방식 ----------
-  $("#seg").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    retr = b.dataset.r;
-    document.querySelectorAll("#seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-  });
+  function setRetr(r) {
+    retr = r;
+    document.querySelectorAll("#seg button").forEach(function (x) { x.classList.toggle("on", x.dataset.r === r); });
+  }
+  $("#seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setRetr(b.dataset.r); });
+
+  // ---------- 사용 모델 배지 ----------
+  function renderModels() {
+    var m = $("#models");
+    m.innerHTML = '<span class="lab">사용 모델</span>' +
+      '<span class="mb"><span class="tag t-qwen">Qwen API</span><span class="mono">' + esc(INFO.fast_model) + "</span><em>초안</em></span>" +
+      '<span class="mb"><span class="tag t-qwen">Qwen API</span><span class="mono">' + esc(INFO.model) + "</span><em>검증</em></span>" +
+      '<span class="mb"><span class="tag t-ar">AutoRAG</span><span class="mono">' + esc(INFO.autorag || "autorag CLI") + "</span></span>";
+  }
+  renderModels();
+  if (!DEMO) fetch("/api/info").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+    if (j && j.model) { INFO = j; renderModels(); }
+  }).catch(function () {});
 
   // ---------- API ----------
   async function post(url, body) {
@@ -193,33 +347,143 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
   }
 
   // ---------- 호출 기록 ----------
-  var PURPOSE = { draft: "빠른 답", fast: "빠른 답", verify: "검증", judge: "채점" };
-  function addLog(html) {
-    $("#lgHint").hidden = true;
-    var box = el("div", "log new", html);
+  var PURPOSE = { draft: "초안", fast: "초안", verify: "검증", judge: "채점" };
+  function bump() { $("#lgHint").hidden = true; callCount++; $("#lgCnt").textContent = callCount; }
+  function addLog(html, cls) {
+    bump();
+    var box = el("div", "log new" + (cls ? " " + cls : ""), html);
     $("#lgList").prepend(box);
-    callCount++; $("#lgCnt").textContent = callCount;
-    setTimeout(function () { box.classList.remove("new"); }, 1700);
+    setTimeout(function () { box.classList.remove("new"); }, 1500);
+    return box;
   }
   function logRetrieval(rt) {
     if (!rt) return;
-    var isAg = /agent/i.test(rt.name || "");
-    var isAr = isAg || /autorag/i.test(rt.name || "");
-    var label = isAg ? "AutoRAG Agent" : isAr ? "AutoRAG 검색 (lite retrieve)" : "기본 검색 · BM25";
-    var ids = (rt.ids || []).join(", ");
-    addLog('<div class="hd"><span class="tag ' + (isAr ? "t-ar" : "t-bm") + '">' + (isAr ? "AutoRAG" : "BM25") + "</span>" + esc(label) +
-      '<span class="ms">' + fmtMs(rt.ms) + "</span></div>" +
-      '<div class="sub">찾은 문단: <b>' + esc(ids || "-") + "</b></div>" +
-      (rt.command ? "<code>" + esc(Array.isArray(rt.command) ? rt.command.join(" ") : rt.command) + "</code>" : ""));
+    var isAr = /autorag/i.test(rt.name || "");
+    addLog('<div class="hd"><span class="tag ' + (isAr ? "t-ar" : "t-bm") + '">' + (isAr ? "AutoRAG" : "기본 검색") + "</span>" +
+      (isAr ? "lite retrieve" : "BM25 · 같은 문서") + '<span class="ms">' + fmtMs(rt.ms) + "</span></div>" +
+      '<div class="sub">찾은 문단 ' + (rt.ids || []).length + "개: <b>" + idsShort(rt.ids) + "</b></div>" +
+      (rt.command ? '<code class="cmd">$ ' + esc(Array.isArray(rt.command) ? rt.command.join(" ") : rt.command) + "</code>" : ""));
   }
   function logQwen(calls) {
     (calls || []).forEach(function (c) {
+      var p = c.purpose === "verify" ? "verify" : "draft";
       var tok = (c.prompt_tokens != null || c.completion_tokens != null)
-        ? "토큰 입력 " + (c.prompt_tokens || 0) + " · 출력 " + (c.completion_tokens || 0) : "";
-      addLog('<div class="hd"><span class="tag t-qwen">Qwen API</span>' + esc(c.model || "qwen") +
+        ? "토큰 입력 <b>" + fmtN(c.prompt_tokens || 0) + "</b> · 출력 <b>" + fmtN(c.completion_tokens || 0) + "</b>" : "";
+      addLog('<div class="hd"><span class="tag t-qwen">Qwen API</span><span class="model">' + esc(c.model || "qwen") + "</span>" +
+        '<span class="pp p-' + p + '">' + esc(PURPOSE[c.purpose] || c.purpose || "-") + "</span>" +
         '<span class="ms">' + fmtMs(c.ms) + "</span></div>" +
-        '<div class="sub">용도: <b>' + esc(PURPOSE[c.purpose] || c.purpose || "-") + "</b>" + (tok ? " · " + tok : "") + "</div>");
+        '<div class="sub">' + (tok || "토큰 기록 없음") + (c.thinking ? " · 생각 모드 켬" : "") + "</div>");
     });
+  }
+
+  // ---------- AutoRAG Agent 실행 패널 ----------
+  function AgentPanel(q) {
+    bump();
+    var box = el("div", "log agrun new");
+    box.innerHTML = '<div class="hd"><span class="tag t-ag">AutoRAG Agent</span><span class="state"><span class="spin"></span><span class="st">실행 중</span></span>' +
+      '<span class="ms clock">0.0초</span></div><div class="rp"></div><code class="cmd">$ …</code>' +
+      '<div class="term"><div class="ln cur-ln"><span class="cur"></span></div></div><div class="fd"></div>';
+    $("#lgList").prepend(box);
+    setTimeout(function () { box.classList.remove("new"); }, 1500);
+    var term = box.querySelector(".term"), curLn = box.querySelector(".cur-ln");
+    var lastText = null, lastLn = null, t0 = performance.now(), timer = null, clockEl = box.querySelector(".clock");
+    var self = {
+      box: box, replay: false, startedAt: t0,
+      start: function (ev) {
+        box.querySelector(".cmd").textContent = "$ " + (ev.command || "autorag search …");
+        if (ev.mode === "cached") {
+          self.replay = true;
+          box.querySelector(".rp").innerHTML = '<span class="replay">기록 재생 · 오늘 ' + esc(ev.recorded_at || "?") + " 실행 · 원래 " + fmtMs(ev.recorded_ms) + " 걸림</span>";
+          box.querySelector(".st").textContent = "기록 재생 중";
+          clockEl.textContent = "원래 " + fmtMs(ev.recorded_ms);
+          if (!ev.progress_saved) self.note("(이 기록에는 진행 줄 " + (ev.progress_lines != null ? ev.progress_lines + "줄의 내용이" : "이") + " 저장되지 않았습니다 · 출처 " + (ev.source || "") + ")");
+          else self.note("(출처 " + (ev.source || "") + ")");
+        } else {
+          timer = setInterval(function () { clockEl.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "초"; }, 100);
+        }
+      },
+      note: function (s) { var n = el("div", "ln note", esc(s)); term.insertBefore(n, curLn); },
+      progress: function (ev) {
+        var txt = ev.text || "";
+        var ts = '<span class="ts">+' + (ev.t != null ? Number(ev.t).toFixed(1) : "?") + "s</span>";
+        var body = esc(ev.raw || JSON.stringify({ type: "progress", text: txt }));
+        // 스트리밍 조각(앞 줄이 다음 줄의 앞부분)은 같은 줄을 늘린다 — CLI 가 그리는 그대로
+        if (lastLn && lastText != null && txt.indexOf(lastText) === 0 && lastText.length > 0) { lastLn.innerHTML = ts + body; }
+        else { lastLn = el("div", "ln", ts + body); term.insertBefore(lastLn, curLn); }
+        lastText = txt;
+        term.scrollTop = term.scrollHeight;
+      },
+      tick: function (ev) { /* 서버 경과(초) — 화면 시계는 로컬로 돈다 */ },
+      found: function (sr) {
+        if (timer) clearInterval(timer);
+        box.classList.add("done");
+        curLn.remove();
+        box.querySelector(".state").innerHTML = '<span class="ic">✓</span><span class="st">' + (self.replay ? "기록 재생 끝" : "끝") + "</span>";
+        if (!self.replay) clockEl.textContent = fmtMs(sr.ms);
+        var res = sr.results || [];
+        var f = el("div", "found");
+        f.innerHTML = '<div class="sec">찾은 위치 ' + res.length + "곳 → 문단 " + (sr.ids || []).length + "개</div>";
+        res.forEach(function (r) {
+          var lines = (r.lines || []).map(function (x) { return x[0] === x[1] ? x[0] + "줄" : x[0] + "–" + x[1] + "줄"; }).join(", ");
+          f.appendChild(el("div", "loc", '<span class="f">' + esc(r.source) + '</span><span class="l">' + esc(lines || "-") + '</span><span class="ids">' + idsShort(r.ids, 4) + "</span>"));
+        });
+        if (!res.length) f.appendChild(el("div", "hint", "정책 문서 안에서 찾은 위치가 없습니다."));
+        box.querySelector(".fd").appendChild(f);
+        if (sr.agent_answer) {
+          var aa = el("div", "aa");
+          var body = el("div", "", esc(String(sr.agent_answer).replace(/\n{2,}/g, "\n").trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
+          body.style.whiteSpace = "pre-wrap";
+          aa.appendChild(el("div", "lab", "Agent 자체 답 (참고 · 검증에는 넣지 않음)"));
+          aa.appendChild(body);
+          box.querySelector(".fd").appendChild(aa);
+          clampBlock(body, 3);
+        }
+      },
+      fail: function (msg) {
+        if (timer) clearInterval(timer);
+        box.classList.add("fail");
+        curLn.remove();
+        box.querySelector(".state").innerHTML = '<span class="st">실패</span>';
+        self.note("오류: " + msg);
+      },
+      stop: function () { if (timer) clearInterval(timer); }
+    };
+    return self;
+  }
+
+  // SSE(fetch 로 읽음 — EventSource 의 자동 재접속으로 Agent 가 다시 도는 일을 막는다)
+  function agentStream(q, qid) {
+    var handlers = {};
+    var ctl = new AbortController();
+    var url = "/api/agent_stream?q=" + encodeURIComponent(q) + "&mode=" + AGENT_MODE + (qid ? "&qid=" + encodeURIComponent(qid) : "");
+    var api = { on: function (k, f) { handlers[k] = f; return api; }, abort: function () { ctl.abort(); } };
+    (async function () {
+      try {
+        var r = await fetch(url, { signal: ctl.signal });
+        if (!r.ok || !r.body) throw new Error("HTTP " + r.status);
+        var rd = r.body.getReader(), dec = new TextDecoder(), buf = "";
+        for (;;) {
+          var chunk = await rd.read();
+          if (chunk.done) break;
+          buf += dec.decode(chunk.value, { stream: true });
+          var i;
+          while ((i = buf.indexOf("\n\n")) >= 0) {
+            var block = buf.slice(0, i); buf = buf.slice(i + 2);
+            var ev = "message", data = "";
+            block.split("\n").forEach(function (l) {
+              if (l.indexOf("event:") === 0) ev = l.slice(6).trim();
+              else if (l.indexOf("data:") === 0) data += l.slice(5).trim();
+            });
+            var obj = {}; try { obj = JSON.parse(data || "{}"); } catch (e) {}
+            if (handlers[ev]) handlers[ev](obj);
+          }
+        }
+        if (handlers.closed) handlers.closed();
+      } catch (e) {
+        if (e.name !== "AbortError" && handlers.error) handlers.error({ stage: "connect", detail: e.message });
+      }
+    })();
+    return api;
   }
 
   // ---------- 근거 패널 ----------
@@ -229,6 +493,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
     var pane = el("div");
     ids = (ids || []).slice();
     var conflict = turn && turn.conflict, winners = ((turn && turn.cited) || []).slice();
+    var noteEl = null;
     if (conflict && conflict.found && (conflict.ids || []).length >= 2) {
       pane.appendChild(el("div", "sec", "어긋난 문서"));
       var vs = el("div", "vs");
@@ -239,39 +504,47 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
       for (var i = 0; i < cids.length; i++) {
         var cid = cids[i];
         var p = await getPassage(cid);
-        // 이긴 쪽: 답에 인용된 문단. 인용으로 못 가르면 FAQ(옛 안내)가 진 쪽.
         var won = hasFaq ? !/^FQ-/.test(cid) : (anyCited ? winners.indexOf(cid) >= 0 : null);
         var cls = unresolved || won === null ? "both" : (won ? "new" : "old");
         var lab = unresolved ? " · 사람이 판단" : won === null ? "" : (won ? " · 따른 문서" : " · 따르지 않음");
-        var d = el("div", "doc " + cls,
+        vs.appendChild(el("div", "doc " + cls,
           '<div class="src">' + esc(p.doc) + " · " + esc(cid) + lab + "</div>" +
-          (cls === "new" ? "<mark>" + esc(p.text) + "</mark>" : esc(p.text)));
-        vs.appendChild(d);
+          (cls === "new" ? "<mark>" + esc(p.text) + "</mark>" : esc(p.text))));
       }
       pane.appendChild(vs);
-      if (conflict.note) pane.appendChild(el("div", "why", (unresolved ? "어긋난 점: " : "따른 규칙: ") + esc(conflict.note)));
+      if (conflict.note) {
+        var w = el("div", "why");
+        noteEl = el("div", "", (unresolved ? "<b>어긋난 점</b> " : "<b>따른 규칙</b> ") + esc(conflict.note));
+        w.appendChild(noteEl);
+        pane.appendChild(w);
+      }
       pane.appendChild(el("div", "sec", "답의 근거 문단"));
     }
     var focusEl = null;
-    for (var k = 0; k < ids.length; k++) {
-      var id = ids[k];
+    var shown = ids.slice(0, 8);
+    for (var k = 0; k < shown.length; k++) {
+      var id = shown[k];
       var ps = await getPassage(id);
       var on = !focusId || id === focusId;
-      var box = el("div", "doc" + (on ? "" : " dim") + (id === focusId ? " focus flash" : ""),
+      var box = el("div", "doc" + (on ? "" : " dim") + (id === focusId ? " focus" : ""),
         '<div class="src">' + esc(ps.doc) + " · " + esc(id) + "</div>" + (id === focusId ? "<mark>" + esc(ps.text) + "</mark>" : esc(ps.text)));
       pane.appendChild(box);
       if (id === focusId) focusEl = box;
     }
+    if (ids.length > 8) pane.appendChild(el("p", "hint", "외 " + (ids.length - 8) + "개 문단: " + esc(ids.slice(8).join(", "))));
     if (!ids.length && !(conflict && conflict.found)) pane.appendChild(el("p", "hint", "이 답에는 인용된 근거 문단이 없습니다."));
-    if (mine !== evSeq) return;  // 더 새 요청이 있으면 버림
+    if (mine !== evSeq) return;
     var host = $("#p-ev"); host.innerHTML = ""; while (pane.firstChild) host.appendChild(pane.firstChild);
     host.scrollTop = 0;
-    if (focusEl) focusEl.scrollIntoView({ block: "nearest" });
+    if (noteEl) clampBlock(noteEl, 2);
+    // scrollIntoView 는 overflow:hidden 인 body 까지 밀어 머리가 잘린다 — 패널 안에서만 굴린다
+    if (focusEl && focusEl.offsetTop + focusEl.offsetHeight > host.clientHeight) host.scrollTop = Math.max(0, focusEl.offsetTop - 60);
   }
 
   function renderChips(wrap, ids, turn) {
     wrap.innerHTML = "";
-    (ids || []).forEach(function (id) {
+    ids = ids || [];
+    function chip(id) {
       var c = el("button", "chip", esc(id));
       c.type = "button";
       c.addEventListener("click", function () {
@@ -280,8 +553,15 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
         showTab("ev");
         showEvidence(ids, id, turn);
       });
-      wrap.appendChild(c);
-    });
+      return c;
+    }
+    ids.slice(0, 8).forEach(function (id) { wrap.appendChild(chip(id)); });
+    if (ids.length > 8) {
+      var m = el("button", "chip more", "외 " + (ids.length - 8) + "개");
+      m.type = "button";
+      m.addEventListener("click", function () { m.remove(); ids.slice(8).forEach(function (id) { wrap.appendChild(chip(id)); }); });
+      wrap.appendChild(m);
+    }
   }
 
   // ---------- 상담원 카드 ----------
@@ -289,85 +569,142 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
     var s = v.agent_summary || {};
     var pane = $("#p-ag");
     pane.innerHTML = "";
-    var card = el("div", "agent",
-      '<span class="badge b-hand">넘긴 이유: ' + esc(v.handoff_reason || "사람 판단 필요") + "</span>" +
-      "<dl><dt>고객 질문</dt><dd>" + esc(q) + "</dd>" +
+    var card = el("div", "agent");
+    var rbox = el("div", "reason");
+    var reason = el("div", "", "<b>넘긴 이유</b> " + esc(v.handoff_reason || "사람 판단 필요"));
+    rbox.appendChild(reason);
+    card.appendChild(rbox);
+    card.appendChild(el("dl", "",
+      "<dt>고객 질문</dt><dd>" + esc(q) + "</dd>" +
       "<dt>고객이 원하는 것</dt><dd>" + esc(s.customer_ask || "-") + "</dd>" +
       "<dt>문서가 말하는 것</dt><dd>" + esc(s.what_docs_say || "-") + "</dd>" +
       "<dt>사람이 정할 것</dt><dd><b>" + esc(s.human_decides || "-") + "</b></dd>" +
-      ((v.cited_ids || []).length ? "<dt>관련 근거</dt><dd>" + v.cited_ids.map(esc).join(", ") + "</dd>" : "") + "</dl>");
+      ((v.cited_ids || []).length ? "<dt>관련 근거</dt><dd>" + idsShort(v.cited_ids) + "</dd>" : "")));
     var btn = el("button", "confirm", "상담원이 확정");
     btn.type = "button";
     btn.addEventListener("click", function () {
       btn.disabled = true;
-      var t = new Date();
-      card.appendChild(el("div", "confirmed", "✓ 상담원이 확정함 · " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " 기록"));
+      card.appendChild(el("div", "confirmed", "✓ 상담원이 확정함 · " + hhmm(new Date()) + " 기록"));
     });
     card.appendChild(btn);
     pane.appendChild(card);
+    clampBlock(reason, 2);
     $("#agDot").hidden = false;
     showTab("ag");
   }
 
   // ---------- 비교표 ----------
-  function pick(o, keys) { if (!o) return null; for (var i = 0; i < keys.length; i++) { if (o[keys[i]] != null) return o[keys[i]]; } return null; }
-  // 값 모양: 0.83 | 83 | "50/60 (83%)" 모두 받는다.
-  function num(v) {
-    if (v == null || v === "") return null;
-    if (typeof v === "string") { var m = v.match(/\((\d+(?:\.\d+)?)%\)/) || v.match(/^(\d+(?:\.\d+)?)%$/); if (m) return Number(m[1]); }
-    var n = Number(v); if (isNaN(n)) return null; return n <= 1 ? n * 100 : n;
-  }
-  function pct(v) {
-    var n = num(v); if (n == null) return v == null || v === "" ? "-" : esc(v);
-    var frac = typeof v === "string" ? v.match(/^(\d+\/\d+)/) : null;
-    return n.toFixed(0) + "%" + (frac ? '<span class="frac">' + frac[1] + "</span>" : "");
-  }
-  var METRICS = [
-    { lab: "① 정답률", keys: ["accuracy", "answer_accuracy", "acc", "correct", "①", "m1"] },
-    { lab: "② 근거 일치", keys: ["citation", "citation_match", "grounding", "cite", "②", "m2"] },
-    { lab: "③ 넘길 것 넘김", keys: ["handoff_recall", "handoff", "handoff_hit", "③", "m3"] },
-    { lab: "④ 괜히 넘김 ↓", keys: ["false_handoff", "over_handoff", "unneeded_handoff", "④", "m4"], lower: true }
+  var CMP_ROWS = [
+    { key: "basic", label: "기본 검색", sub: "BM25" },
+    { key: "autorag", label: "AutoRAG", sub: "lite retrieve" },
+    { key: "agent", label: "AutoRAG Agent", sub: "search" }
   ];
+  var CMP_COLS = [
+    { k: "acc", lab: "① 정답률", sub: "높을수록 좋음" },
+    { k: "cite", lab: "② 근거 일치", sub: "높을수록 좋음" },
+    { k: "handoff", lab: "③ 넘길 것 넘김", sub: "높을수록 좋음" },
+    { k: "over", lab: "④ 괜히 넘김", sub: "낮을수록 좋음", lower: true }
+  ];
+  function toP(v) {   // 0.78 | 78 | "35/45 (78%)" | "35/45" → 0~1
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v > 1 ? v / 100 : v;
+    var m = String(v).match(/\((\d+(?:\.\d+)?)%\)/) || String(v).match(/^(\d+(?:\.\d+)?)%$/);
+    if (m) return Number(m[1]) / 100;
+    var f = String(v).match(/^(\d+)\s*\/\s*(\d+)/);
+    if (f && Number(f[2])) return Number(f[1]) / Number(f[2]);
+    var n = Number(v); return isNaN(n) ? null : (n > 1 ? n / 100 : n);
+  }
+  function fracOf(v) { var f = String(v == null ? "" : v).match(/^(\d+\s*\/\s*\d+)/); return f ? f[1].replace(/\s/g, "") : ""; }
+  function pickK(o, keys) { if (!o) return null; for (var i = 0; i < keys.length; i++) if (o[keys[i]] != null) return o[keys[i]]; return null; }
+  // 옛 형식({basic:{accuracy..}, agent:{..}})도 rows 로 바꾼다
+  function legacyRows(data) {
+    var src = data.results || data, rows = [];
+    var OLD = { acc: ["accuracy", "answer_accuracy", "acc", "correct", "①", "m1"], cite: ["citation", "citation_match", "grounding", "cite", "②", "m2"],
+      handoff: ["handoff_recall", "handoff", "handoff_hit", "③", "m3"], over: ["false_handoff", "over_handoff", "unneeded_handoff", "over", "④", "m4"] };
+    [["basic", ["basic", "bm25", "기본"]], ["autorag", ["autorag", "AutoRAG"]], ["agent", ["agent"]]].forEach(function (pair) {
+      var o = pickK(src, pair[1]); if (!o) return; if (o.summary) o = o.summary;
+      var r = { key: pair[0] };
+      Object.keys(OLD).forEach(function (k) { var v = pickK(o, OLD[k]); r[k] = v; r[k + "_p"] = toP(v); });
+      r.ms = pickK(o, ["avg_ms", "mean_ms", "ms"]);
+      rows.push(r);
+    });
+    return rows;
+  }
+  function whenText(s) {
+    if (!s) return "";
+    var d = new Date(s); if (isNaN(d)) return esc(s);
+    var now = new Date();
+    var same = d.toDateString() === now.toDateString();
+    return (same ? "오늘 " : (d.getMonth() + 1) + "월 " + d.getDate() + "일 ") + hhmm(d) + " 실행";
+  }
   async function loadCompare() {
     var pane = $("#p-cp");
-    pane.innerHTML = '<p class="hint">불러오는 중…</p>';
+    if (!pane.dataset.loaded) pane.innerHTML = '<p class="hint">불러오는 중…</p>';
     var data = {};
     try { var r = await fetch("/api/compare"); if (r.ok) data = await r.json(); } catch (e) {}
-    var src = data.results || data;
-    var b = pick(src, ["basic", "bm25", "기본"]);
-    var a = pick(src, ["agent", "autorag", "AutoRAG"]);
-    if (b && b.summary) b = b.summary;
-    if (a && a.summary) a = a.summary;
-    if (!b && !a) { pane.innerHTML = '<div class="sec">같은 60문항 · 기본 검색 vs AutoRAG Agent</div><p class="hint" style="font-size:18px">아직 실행 안 함</p><p class="note">숫자는 <code>logs/compare.json</code> 에서만 읽습니다.</p>'; return; }
-    var head = "<tr><th>" + esc(data.n ? "같은 " + data.n + "문항" : "같은 문항") + "</th>" + METRICS.map(function (m) { return "<th>" + m.lab + "</th>"; }).join("") + "<th>평균 시간</th></tr>";
-    function row(label, o, other, strong) {
-      var cells = METRICS.map(function (m) {
-        var v = pick(o, m.keys), w = pick(other, m.keys), cls = "";
-        if (strong && num(v) != null && num(w) != null && num(v) !== num(w)) {
-          var better = m.lower ? num(v) < num(w) : num(v) > num(w);
-          cls = better ? "up" : "down";
-        }
-        var p2 = pct(v), arrow = cls === "up" ? " ▲" : cls === "down" ? " ▼" : "";
-        var cut = p2.indexOf("<span"); p2 = cut >= 0 ? p2.slice(0, cut) + arrow + p2.slice(cut) : p2 + arrow;
-        return '<td class="' + cls + '">' + p2 + "</td>";
-      }).join("");
-      return "<tr><td>" + (strong ? "<b>" + label + "</b>" : label) + "</td>" + cells + "<td>" + fmtMs(pick(o, ["avg_ms", "mean_ms", "평균 ms", "ms"])) + "</td></tr>";
+    var rows = Array.isArray(data.rows) ? data.rows : legacyRows(data || {});
+    var byKey = {}; rows.forEach(function (x) { byKey[x.key] = x; });
+    var n = data.n;
+    var html = '<div class="sec">같은 ' + (n ? n + "문항" : "평가셋") + " · 세 가지 검색 비교</div>";
+    if (!rows.length) {
+      pane.innerHTML = html + '<div class="cmpwrap" style="padding:22px"><p class="hint" style="font-size:19px;margin:0">아직 실행 안 함</p></div><p class="srcline">숫자는 <code>logs/compare.json</code> 에서만 읽습니다.</p>';
+      pane.dataset.loaded = "1"; return;
     }
-    var html = '<div class="sec">기본 검색 vs AutoRAG Agent</div><table class="cmp">' + head + row("기본 검색", b, a, false) + row("AutoRAG Agent", a, b, true) + "</table>";
-    var extra = [];
-    if (data.created_at || data.generated_at) extra.push("실행 시각 " + esc(data.created_at || data.generated_at));
-    if (data.note) extra.push(esc(data.note));
-    if (data.logs) extra.push("로그 " + esc([].concat(data.logs).join(", ")));
-    html += '<p class="note">④는 낮을수록 좋습니다. 숫자 출처: <code>logs/compare.json</code>' + (extra.length ? " · " + extra.join(" · ") : "") + "</p>";
+    // 열마다 가장 좋은 값
+    var best = {};
+    CMP_COLS.forEach(function (c) {
+      var vals = CMP_ROWS.map(function (rw) { var x = byKey[rw.key]; return x ? (x[c.k + "_p"] != null ? Number(x[c.k + "_p"]) : toP(x[c.k])) : null; }).filter(function (v) { return v != null; });
+      if (vals.length >= 2) best[c.k] = c.lower ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    });
+    // Agent 줄은 검색까지 합친 응답 시간(ms_total)을 보인다
+    function rowMs(x) { return Number(x.ms_total != null ? x.ms_total : x.ms) || 0; }
+    function minSec(ms) { var t = Math.round(ms / 1000), m = Math.floor(t / 60), sx = t % 60; return m ? m + "분" + (sx ? " " + sx + "초" : "") : sx + "초"; }
+    function rangeText(rg) { if (!Array.isArray(rg) || rg.length < 2 || rg[0] == null) return ""; var a = Math.round(toP(rg[0]) * 100), b = Math.round(toP(rg[1]) * 100); return a === b ? "" : a + "~" + b + "%"; }
+    var maxMs = Math.max.apply(null, rows.map(rowMs).concat([1]));
+    html += '<div class="cmpwrap"><table class="cmp"><tr><th>검색 방식</th>' +
+      CMP_COLS.map(function (c) { return "<th>" + c.lab + "<small>" + c.sub + "</small></th>"; }).join("") + "<th>평균 시간<small>문항당</small></th></tr>";
+    CMP_ROWS.forEach(function (rw) {
+      var x = byKey[rw.key];
+      var lab = '<td class="rl">' + esc(x && x.label ? x.label : rw.label) + (x && x.label ? "" : "<small>" + rw.sub + "</small>") + "</td>";
+      if (!x) { html += "<tr>" + lab + '<td class="pending" colspan="5"><span class="spin" style="display:inline-block;vertical-align:-2px;margin-right:8px"></span>실행 중</td></tr>'; return; }
+      html += "<tr>" + lab + CMP_COLS.map(function (c) {
+        var p = x[c.k + "_p"] != null ? Number(x[c.k + "_p"]) : toP(x[c.k]);
+        if (p == null) return '<td class="pending">-</td>';
+        var isBest = best[c.k] != null && Math.abs(p - best[c.k]) < 1e-9;
+        var rg = rangeText(x[c.k + "_range"]);
+        return '<td class="' + (isBest ? "best" : "") + '"><div class="v">' + (p > 0 && p < 0.1 ? (p * 100).toFixed(1) : Math.round(p * 100)) + '%</div><div class="fr">' + esc(fracOf(x[c.k])) + (rg ? '<span class="rg">' + rg + "</span>" : "") + '</div><div class="mbar"><i data-w="' + (p * 100).toFixed(1) + '"></i></div></td>';
+      }).join("") +
+      '<td><div class="v">' + fmtMs(rowMs(x)) + '</div><div class="fr">' + (x.search_ms != null ? "검색 약 " + minSec(Number(x.search_ms)) + " 포함" : "&nbsp;") + '</div><div class="mbar"><i data-w="' + (rowMs(x) / maxMs * 100).toFixed(1) + '"></i></div></td></tr>';
+    });
+    html += "</table></div>";
+    var logs = [];
+    rows.forEach(function (x) { [].concat(x.logs || x.log || []).forEach(function (l) { if (l && logs.indexOf(l) < 0) logs.push(l); }); });
+    var runs = rows.map(function (x) { return x.n_runs; }).filter(function (v) { return v != null; });
+    var runsTxt = !runs.length ? "" : runs.every(function (v) { return v === runs[0]; }) ? " · 방식마다 " + runs[0] + "회 반복 합산"
+      : " · 반복 " + rows.filter(function (x) { return x.n_runs != null; }).map(function (x) { return (x.label || x.key) + " " + x.n_runs + "회"; }).join(", ") + " 합산";
+    var notes = rows.map(function (x) { return x.search_note ? (x.label || x.key) + ": " + x.search_note : ""; }).filter(Boolean);
+    html += '<p class="srcline">' + (n ? n + "문항" : "") + runsTxt + (data.generated_at || data.created_at ? " · " + whenText(data.generated_at || data.created_at) : "") +
+      (notes.length ? "<br>" + esc(notes.join(" · ")) : "") +
+      " · 초록 = 열마다 가장 좋은 값 · 숫자 출처 <code>logs/compare.json</code>" + (data.note ? "<br>" + esc(data.note) : "") +
+      (logs.length ? "<br>로그 파일 " + logs.map(function (l) { return "<code>" + esc(l) + "</code>"; }).join(" ") : "") + "</p>";
     pane.innerHTML = html;
+    pane.dataset.loaded = "1";
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      pane.querySelectorAll(".mbar i").forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+    }); });
   }
 
   // ---------- 대화 ----------
   function setBadge(b, kind, text) {
     b.className = "badge " + kind + " flip";
-    b.innerHTML = (kind === "b-wait" ? '<span class="spin"></span>' : "") + esc(text);
+    var ic = kind === "b-wait" ? '<span class="spin"></span>' : kind === "b-ok" ? '<span class="ic">✓</span>' : kind === "b-warn" ? '<span class="ic">⇄</span>' : kind === "b-hand" ? '<span class="ic">☎</span>' : "";
+    b.innerHTML = ic + esc(text);
   }
-  function swapText(t, newText, slow) {
+  function setSteps(s, stage) {
+    var names = ["초안", "검증", "확정"];
+    s.innerHTML = names.map(function (n, i) { return "<i class=\"" + (i < stage ? "done" : i === stage ? "on" : "") + "\">" + (i < stage ? "✓ " : "") + n + "</i>"; }).join("<s>›</s>");
+  }
+  function swapText(t, newText) {
     return new Promise(function (res) {
       if (t.textContent === newText) return res();
       t.classList.add("out");
@@ -375,37 +712,83 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
         t.textContent = newText;
         t.classList.remove("out"); t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
         res();
-      }, slow ? 650 : 450);
+      }, 230);
     });
   }
+  function finishTurn(my) { busy = false; $("#sendBtn").disabled = false; setTimeout(function () { if (my === turnSeq) document.body.dataset.done = String(my); }, 700); }
   var busy = false;
-  async function ask(q) {
+
+  // Agent: SSE 로 search → draft → verify 를 받아 같은 두 단계 화면으로 넘긴다
+  function agentFlow(q, qid, bot, my) {
+    var panel = AgentPanel(q);
+    showTab("lg");
+    bot.innerHTML = '<div class="running"><span class="spin"></span><div>AutoRAG Agent 가 정책 문서를 찾는 중 · <span class="clock">0초</span><small class="lastp">실제 실행 줄은 오른쪽 호출 기록에 그대로 나옵니다</small></div></div>';
+    var clk = bot.querySelector(".clock"), t0 = performance.now();
+    var tmr = setInterval(function () { clk.textContent = Math.floor((performance.now() - t0) / 1000) + "초"; }, 250);
+    var resD, rejD, resV, rejV;
+    var pD = new Promise(function (a, b) { resD = a; rejD = b; });
+    var pV = new Promise(function (a, b) { resV = a; rejV = b; });
+    var gotD = false, gotV = false;
+    var st = agentStream(q, qid)
+      .on("start", function (e) { if (my !== turnSeq) return; panel.start(e); if (e.mode === "cached") { clearInterval(tmr); bot.querySelector(".running div").innerHTML = 'AutoRAG Agent 기록 재생 중<small>오늘 ' + esc(e.recorded_at || "?") + " 실행 기록 · 원래 " + fmtMs(e.recorded_ms) + "</small>"; } })
+      .on("progress", function (e) { if (my !== turnSeq) return; panel.progress(e); var lp = bot.querySelector(".lastp"); if (lp && e.text) lp.textContent = "진행: " + e.text; })
+      .on("tick", function (e) { if (my === turnSeq) panel.tick(e); })
+      .on("search", function (e) {
+        if (my !== turnSeq) return;
+        clearInterval(tmr);
+        panel.found(e);
+        var rn = bot.querySelector(".running div");
+        if (rn) rn.innerHTML = "문단 " + (e.ids || []).length + "개 찾음 · Qwen 으로 초안 쓰는 중<small>AutoRAG Agent " + fmtMs(e.ms) + (e.mode === "cached" ? " (기록)" : "") + "</small>";
+      })
+      .on("draft", function (e) { gotD = true; resD(e); })
+      .on("verify", function (e) { gotV = true; resV(e); })
+      .on("error", function (e) {
+        clearInterval(tmr);
+        if (!gotD && e.stage !== "verify") panel.fail((e.stage || "") + " · " + (e.detail || ""));
+        var err = new Error((e.stage ? e.stage + ": " : "") + (e.detail || "오류"));
+        if (!gotD) rejD(err); if (!gotV) rejV(err);
+      })
+      .on("closed", function () { clearInterval(tmr); panel.stop(); var err = new Error("연결이 끊겼습니다"); if (!gotD) rejD(err); if (!gotV) rejV(err); });
+    agentAbort = function () { clearInterval(tmr); panel.stop(); st.abort(); };
+    pV.catch(function () {});
+    return { draft: pD, verify: pV };
+  }
+
+  async function ask(q, qid) {
     q = (q || "").trim();
     if (!q || busy) return;
     busy = true; $("#sendBtn").disabled = true;
     var my = ++turnSeq;
+    delete document.body.dataset.done;
     $("#empty") && $("#empty").remove();
     var chat = $("#chat");
     chat.appendChild(el("div", "me", esc(q)));
     var bot = el("div", "bot", '<div class="dots"><span></span><span></span><span></span></div>');
     chat.appendChild(bot);
     chat.scrollTop = chat.scrollHeight;
+    var isAgent = retr === "agent" && !DEMO;
+    var flow = isAgent ? agentFlow(q, qid, bot, my) : null;
     var t0 = performance.now();
     var d;
-    try { d = await apiDraft(q); } catch (e) {
+    try { d = isAgent ? await flow.draft : await apiDraft(q); } catch (e) {
       if (my !== turnSeq) return;
-      bot.innerHTML = '<span class="badge b-err">연결 안 됨</span><div class="txt">답을 만들지 못했습니다: ' + esc(e.message) + "</div>";
-      busy = false; $("#sendBtn").disabled = false; document.body.dataset.done = "err"; return;
+      bot.innerHTML = '<div class="bhead"><span class="badge b-err">연결 안 됨</span></div><div class="txt">답을 만들지 못했습니다: ' + esc(e.message) + "</div>";
+      finishTurn(my); document.body.dataset.done = "err"; return;
     }
     if (my !== turnSeq) return;
     var tDraft = performance.now() - t0;
-    logRetrieval(d.retrieval); logQwen(d.qwen_calls);
+    if (!isAgent) logRetrieval(d.retrieval);
+    logQwen(d.qwen_calls);
     bot.innerHTML = "";
+    var head = el("div", "bhead");
     var badge = el("span", "badge"); setBadge(badge, "b-wait", "검증 중…");
+    var steps = el("span", "steps"); setSteps(steps, 1);
+    head.append(badge, steps);
     var txt = el("div", "txt", ""); txt.textContent = d.answer || "";
     var chips = el("div", "chips");
-    var meta = el("div", "meta", "빠른 답 " + fmtMs((d.timings && (d.timings.total_ms || d.timings.total)) || tDraft));
-    bot.append(badge, el("br"), txt, chips, meta);
+    var draftMs = isAgent ? (d.timings && d.timings.total_ms) : ((d.timings && (d.timings.total_ms || d.timings.total)) || tDraft);
+    var meta = el("div", "meta", (isAgent ? "AutoRAG Agent " + fmtMs(d.retrieval && d.retrieval.ms) + " · " : "") + "빠른 답 " + fmtMs(draftMs));
+    bot.append(head, txt, chips, meta);
     var turn = { cited: d.cited_ids || [], conflict: null };
     renderChips(chips, d.cited_ids, turn);
     if ((d.cited_ids || []).length) showEvidence(d.cited_ids, d.cited_ids[0], turn);
@@ -413,53 +796,57 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
 
     var t1 = performance.now();
     var v;
-    try { v = await apiVerify(q, d); } catch (e) {
+    try { v = isAgent ? await flow.verify : await apiVerify(q, d); } catch (e) {
       if (my !== turnSeq) return;
       setBadge(badge, "b-err", "검증 실패 · " + e.message);
-      busy = false; $("#sendBtn").disabled = false; document.body.dataset.done = "err"; return;
+      finishTurn(my); document.body.dataset.done = "err"; return;
     }
     if (my !== turnSeq) return;
     var tVer = performance.now() - t1;
-    var vCited = v.cited_ids || d.cited_ids || [];
     logQwen(v.qwen_calls);
-    var cited = vCited;
+    var cited = v.cited_ids || d.cited_ids || [];
     turn = { cited: cited, conflict: v.conflict || null };
     var conflictPolicy = v.conflict && v.conflict.found && !v.handoff;
+    setSteps(steps, 3);
     if (v.handoff) {
-      setBadge(badge, "b-hand", "상담원 연결 · 판단이 필요해요");
+      setBadge(badge, "b-hand", "상담원 연결 · 사람이 판단해요");
       bot.classList.add("hand");
       var msg = v.final_answer || "이 건은 제가 바로 답드리면 틀릴 수 있어서 상담원에게 연결해 드릴게요. 지금까지 말씀하신 내용은 그대로 전달돼요.";
-      await swapText(txt, msg, true);
-      bot.insertBefore(el("span", "handbtn", "상담원 연결 중…"), chips);
+      await swapText(txt, msg);
+      bot.insertBefore(el("span", "handbtn", '<span class="spin w"></span>상담원 연결 중…'), chips);
       showAgentCard(v, q);
     } else if (conflictPolicy) {
       var n = Math.max(1, (v.conflict.ids || []).length - 1);
       setBadge(badge, "b-warn", "문서끼리 어긋남 " + n + "건 → 정책을 따름");
-      if (v.final_answer) await swapText(txt, v.final_answer, false);
+      bot.classList.add("warn");
+      if (v.final_answer) await swapText(txt, v.final_answer);
     } else {
       setBadge(badge, "b-ok", "검증 끝 · 근거 확인");
-      if (v.final_answer) await swapText(txt, v.final_answer, false);
+      bot.classList.add("ok");
+      if (v.final_answer) await swapText(txt, v.final_answer);
     }
     if (v.changed_from_draft) badge.insertAdjacentHTML("afterend", '<span class="changed">· 처음 답에서 바뀜</span>');
     renderChips(chips, cited, turn);
-    meta.textContent = "빠른 답 " + fmtMs((d.timings && (d.timings.total_ms || d.timings.total)) || tDraft) + " · 검증 " + fmtMs((v.timings && (v.timings.total_ms || v.timings.total)) || tVer);
-    if (!v.handoff) { showTab("ev"); showEvidence(cited, cited[0], turn); }
+    var verMs = (v.timings && (v.timings.total_ms || v.timings.total)) || tVer;
+    meta.textContent = (isAgent ? "AutoRAG Agent " + fmtMs(d.retrieval && d.retrieval.ms) + (d.retrieval && d.retrieval.mode === "cached" ? "(기록)" : "") + " · " : "") + "빠른 답 " + fmtMs(draftMs) + " · 검증 " + fmtMs(verMs);
+    if (!v.handoff) { if (!isAgent) showTab("ev"); showEvidence(cited, cited[0], turn); }
     else { showEvidence(cited, null, turn); }
     chat.scrollTop = chat.scrollHeight;
-    busy = false; $("#sendBtn").disabled = false;
-    setTimeout(function () { document.body.dataset.done = String(my); }, 900);
+    finishTurn(my);
   }
 
   $("#askForm").addEventListener("submit", function (e) { e.preventDefault(); var q = $("#q").value; $("#q").value = ""; ask(q); });
-  document.querySelectorAll(".ex").forEach(function (b) { b.addEventListener("click", function () { ask(b.dataset.q); }); });
+  document.querySelectorAll(".ex").forEach(function (b) { b.addEventListener("click", function () { ask(b.dataset.q, b.dataset.k); }); });
   $("#resetBtn").addEventListener("click", function () {
     turnSeq++; busy = false; $("#sendBtn").disabled = false;
+    if (agentAbort) { agentAbort(); agentAbort = null; }
     fetch("/api/reset", { method: "POST" }).catch(function () {});
     $("#chat").innerHTML = '<div class="empty" id="empty"><b>무엇이든 물어보세요</b>답마다 어느 정책 문단을 근거로 했는지 함께 보여 드려요.</div>';
     $("#p-ev").innerHTML = '<p class="hint">답 아래 근거 칩(예: PD-02)을 누르면 그 문단 원문이 여기 열립니다.</p>';
     $("#p-ag").innerHTML = '<p class="hint">상담원에게 넘긴 건이 생기면 카드가 자동으로 열립니다.</p>';
     $("#lgList").innerHTML = ""; $("#lgHint").hidden = false; callCount = 0; $("#lgCnt").textContent = "0";
     $("#agDot").hidden = true;
+    delete document.body.dataset.done;
     showTab("ev");
   });
 
@@ -486,7 +873,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
   async function demoDraft(q) {
     await sleep(900);
     var s = DEMO_SET[demoKey(q)];
-    var arName = retr === "autorag";
+    var arName = retr !== "basic";
     var base = s ? s.draft : { answer: "(예시 데이터에는 이 질문의 답이 없습니다)", cited_ids: [], confidence: 0 };
     return Object.assign({}, base, {
       timings: { total_ms: 1450 },
@@ -504,16 +891,13 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;bor
     });
   }
 
-  // ---------- 자동 질문 (캡처·시연용: ?ask=C04|C05|H01) ----------
-  var AUTO = { C04: 0, C05: 1, H01: 2 };
-  var autoKey = qs.get("ask");
-  // ?r=basic|autorag|agent : AutoRAG 쪽 버튼이 보낼 검색 이름을 바꾼다(기본 autorag).
+  // ---------- 녹화·시연용 주소 ----------
+  // ?ask=C04|C05|H01  &r=basic|autorag|agent  &agent=live|cached  &size=1080  &tab=ev|ag|lg|cp
   var rq = qs.get("r");
-  if (rq && rq !== "basic") { document.querySelector("#seg button:last-child").dataset.r = rq; retr = rq; }
-  if (rq === "basic") document.querySelector('#seg button[data-r="basic"]').click();
-  if (autoKey && AUTO[autoKey] != null) {
-    setTimeout(function () { document.querySelectorAll(".ex")[AUTO[autoKey]].click(); }, 300);
-  }
+  if (rq && /^(basic|autorag|agent)$/.test(rq)) setRetr(rq);
+  var autoKey = (qs.get("ask") || "").toUpperCase();
+  var exBtn = document.querySelector('.ex[data-k="' + autoKey + '"]');
+  if (exBtn) setTimeout(function () { exBtn.click(); }, 400);
   if (qs.get("tab")) showTab(qs.get("tab"));
 })();
 </script>
