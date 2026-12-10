@@ -14,10 +14,10 @@ QWEN_FAST_MODEL = os.getenv("QWEN_FAST_MODEL", "qwen3.8-flash")
 # 검증 단계에서 생각 모드를 켤지(느리지만 어긋남 판단이 나을 수 있음)
 QWEN_VERIFY_THINKING = os.getenv("QWEN_VERIFY_THINKING", "0") == "1"
 
-_TRIAL = "/Users/eteho/Projects/에테호랩스/career/hackathon/Qwen_AutoRAG_2026/_trial_mac"
-AUTORAG_BIN = os.getenv("AUTORAG_BIN", f"{_TRIAL}/pkg217/node_modules/.bin/autorag")
-AUTORAG_HOME_DIR = os.getenv("AUTORAG_HOME_DIR", f"{_TRIAL}/home_qwen3_217")
-AUTORAG_PATH_PREFIX = os.getenv("AUTORAG_PATH_PREFIX", f"{_TRIAL}/workspace/.autorag/bin")
+# AutoRAG CLI 위치. 설치한 곳이 다르면 .env에 적는다(README 실행 절 참고).
+AUTORAG_BIN = os.getenv("AUTORAG_BIN", "autorag")
+AUTORAG_HOME_DIR = os.getenv("AUTORAG_HOME_DIR", str(ROOT / "autorag_home"))
+AUTORAG_PATH_PREFIX = os.getenv("AUTORAG_PATH_PREFIX", "")
 
 DOCS_DIR = ROOT / "data" / "policy_docs"
 QUESTIONS_CSV = ROOT / "data" / "test_questions.csv"

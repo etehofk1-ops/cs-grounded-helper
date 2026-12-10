@@ -9,3 +9,5 @@ node_modules/
 autorag_home/
 logs/raw/
 .DS_Store
+.jikji*
+logs/tmp_*
