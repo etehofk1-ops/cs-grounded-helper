@@ -227,6 +227,26 @@ def _hhmm(ts: float) -> str:
     return time.strftime("%H:%M", time.localtime(ts))
 
 
+def _stamp_hhmm(stem: str) -> str | None:
+    """'H01_20261210_132812' -> '13:28' (파일을 나중에 고쳐도 실행 시각은 이름에 남는다)."""
+    m = re.search(r"_(\d{8})_(\d{2})(\d{2})\d{2}$", stem)
+    return f"{m.group(2)}:{m.group(3)}" if m else None
+
+
+def _runlog_hhmm(qid: str) -> str | None:
+    """logs/agent_raw/_run.log 의 그 문항 실행 끝 시각(파일 mtime 은 뒤에 다시 쓰면 바뀐다)."""
+    log = ROOT / "logs" / "agent_raw" / "_run.log"
+    try:
+        hit = None
+        for line in log.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(\d{2}):(\d{2}):\d{2} (\S+) exit=", line)
+            if m and m.group(3) == qid:
+                hit = f"{m.group(1)}:{m.group(2)}"
+        return hit
+    except Exception:
+        return None
+
+
 def _cached_record(qid: str | None) -> dict | None:
     """기록 재생할 것: 화면 live 실행 기록(진행 줄 있음)을 먼저, 없으면 60문항 미리 돌린 logs/agent_raw.
     돌려주는 sr 은 retrieve_agent 결과와 같은 모양."""
@@ -243,7 +263,7 @@ def _cached_record(qid: str | None) -> dict | None:
             sr["passages"] = [x for x in (corpus.get(i) for i in sr.get("ids", [])) if x]
             return {"sr": sr, "progress": r.get("progress") or [], "command": r.get("command", ""),
                     "ms": sr.get("ms"), "source": f"logs/agent_stream/{f.name}",
-                    "recorded_at": _hhmm(f.stat().st_mtime)}
+                    "recorded_at": _stamp_hhmm(f.stem) or _hhmm(f.stat().st_mtime)}
         except Exception:
             continue
     raw = ROOT / "logs" / "agent_raw" / f"{qid}.json"
@@ -259,7 +279,7 @@ def _cached_record(qid: str | None) -> dict | None:
         cmd = "autorag search " + shlex.quote(r.get("question", "")) + " --json " + " ".join(r.get("flags") or [])
         sr["command"] = cmd
         return {"sr": sr, "progress": [], "progress_lines": r.get("progress_lines"), "command": cmd,
-                "ms": sr.get("ms"), "source": f"logs/agent_raw/{qid}.json", "recorded_at": _hhmm(raw.stat().st_mtime)}
+                "ms": sr.get("ms"), "source": f"logs/agent_raw/{qid}.json", "recorded_at": _runlog_hhmm(qid) or _hhmm(raw.stat().st_mtime)}
     return None
 
 
