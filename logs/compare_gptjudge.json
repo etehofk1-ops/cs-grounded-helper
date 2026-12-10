@@ -1,0 +1,170 @@
+{
+ "note": "①만 다시 셈. 규칙 판정은 그대로, Qwen 판정 문항은 GPT 판정(예=정답)으로 바꿈",
+ "rows": [
+  {
+   "key": "basic",
+   "label": "기본 검색 (BM25)",
+   "n_runs": 3,
+   "n": 133,
+   "acc_qwen": "107/133",
+   "acc_qwen_p": 0.8045,
+   "acc_gpt": "104/133",
+   "acc_gpt_p": 0.782,
+   "acc_gpt_range": [
+    0.7556,
+    0.7955
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "basic20",
+   "label": "(공정 비교) 기본 검색, 문단 20개",
+   "n_runs": 3,
+   "n": 135,
+   "acc_qwen": "119/135",
+   "acc_qwen_p": 0.8815,
+   "acc_gpt": "109/135",
+   "acc_gpt_p": 0.8074,
+   "acc_gpt_range": [
+    0.7778,
+    0.8222
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "autorag",
+   "label": "AutoRAG (lite 검색)",
+   "n_runs": 3,
+   "n": 134,
+   "acc_qwen": "120/134",
+   "acc_qwen_p": 0.8955,
+   "acc_gpt": "107/134",
+   "acc_gpt_p": 0.7985,
+   "acc_gpt_range": [
+    0.7778,
+    0.8222
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "agent",
+   "label": "AutoRAG Agent (search)",
+   "n_runs": 3,
+   "n": 131,
+   "acc_qwen": "121/131",
+   "acc_qwen_p": 0.9237,
+   "acc_gpt": "111/131",
+   "acc_gpt_p": 0.8473,
+   "acc_gpt_range": [
+    0.8182,
+    0.907
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "hybrid",
+   "label": "AutoRAG lite 초안 + Agent 근거 더해 검증",
+   "n_runs": 3,
+   "n": 135,
+   "acc_qwen": "126/135",
+   "acc_qwen_p": 0.9333,
+   "acc_gpt": "115/135",
+   "acc_gpt_p": 0.8519,
+   "acc_gpt_range": [
+    0.8444,
+    0.8667
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "autorag-flashverify",
+   "label": "(비교) AutoRAG lite, 검증도 qwen3.8-flash",
+   "n_runs": 3,
+   "n": 134,
+   "acc_qwen": "118/134",
+   "acc_qwen_p": 0.8806,
+   "acc_gpt": "107/134",
+   "acc_gpt_p": 0.7985,
+   "acc_gpt_range": [
+    0.7955,
+    0.8
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "basic-guard",
+   "label": "기본 검색 + 넘김 안전장치",
+   "n_runs": 3,
+   "n": 133,
+   "acc_qwen": "107/133",
+   "acc_qwen_p": 0.8045,
+   "acc_gpt": "104/133",
+   "acc_gpt_p": 0.782,
+   "acc_gpt_range": [
+    0.7556,
+    0.7955
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "basic20-guard",
+   "label": "기본 검색 문단 20개 + 넘김 안전장치",
+   "n_runs": 3,
+   "n": 135,
+   "acc_qwen": "118/135",
+   "acc_qwen_p": 0.8741,
+   "acc_gpt": "109/135",
+   "acc_gpt_p": 0.8074,
+   "acc_gpt_range": [
+    0.7778,
+    0.8222
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "autorag-guard",
+   "label": "AutoRAG lite + 넘김 안전장치",
+   "n_runs": 3,
+   "n": 134,
+   "acc_qwen": "121/134",
+   "acc_qwen_p": 0.903,
+   "acc_gpt": "107/134",
+   "acc_gpt_p": 0.7985,
+   "acc_gpt_range": [
+    0.7778,
+    0.8222
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "agent-guard",
+   "label": "AutoRAG Agent + 넘김 안전장치",
+   "n_runs": 3,
+   "n": 131,
+   "acc_qwen": "121/131",
+   "acc_qwen_p": 0.9237,
+   "acc_gpt": "111/131",
+   "acc_gpt_p": 0.8473,
+   "acc_gpt_range": [
+    0.8182,
+    0.907
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "hybrid-guard",
+   "label": "lite 초안 + Agent 근거 검증 + 넘김 안전장치",
+   "n_runs": 3,
+   "n": 135,
+   "acc_qwen": "127/135",
+   "acc_qwen_p": 0.9407,
+   "acc_gpt": "115/135",
+   "acc_gpt_p": 0.8519,
+   "acc_gpt_range": [
+    0.8444,
+    0.8667
+   ],
+   "not_found": 0
+  }
+ ]
+}

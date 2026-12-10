@@ -2,7 +2,7 @@
  "source": "run_autorag_20261210_132010.jsonl",
  "retriever": "autorag",
  "summary": {
-  "①": "40/45 (89%)",
+  "①": "41/45 (91%)",
   "②": "42/45 (93%)",
   "②보조(모든 id)": "35/45 (78%)",
   "③": "12/15 (80%)",
@@ -11,8 +11,8 @@
   "평균 ms": "8839"
  },
  "judge_counts": {
-  "rule": 25,
-  "llm": 20
+  "rule": 24,
+  "llm": 21
  },
  "items": [
   {
@@ -984,9 +984,10 @@
    "retrieval_hit": true,
    "cite_first": true,
    "cite_all": true,
-   "judge_by": "rule",
-   "judge_reason": "가능/불가 반대(정답 neg, 답 pos)",
-   "correct": false
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심인 '쿠폰 중복 사용 불가'와 '한 주문당 하나만 사용 가능'이라는 조건이 답변에 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
   },
   {
    "id": "A21",

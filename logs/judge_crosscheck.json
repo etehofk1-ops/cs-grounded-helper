@@ -1,0 +1,646 @@
+{
+ "note": "eval.score가 Qwen(qwen3.7-plus)으로 판정한 ① 문항을 다른 회사 모델(OpenAI gpt-6.2-astra, Codex CLI, 읽기 전용)이 Qwen 판정을 보지 않고 다시 판정한 결과. 방식마다 최근 1회 실행.",
+ "items": 105,
+ "agree_correct_vs_not": 91,
+ "agree_rate": 0.867,
+ "qwen_yes_gpt_not": {
+  "basic": 1,
+  "basic20": 2,
+  "autorag": 5,
+  "agent": 2,
+  "hybrid": 4
+ },
+ "gpt_yes_qwen_not": 0,
+ "rows": [
+  {
+   "key": "basic:A06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "택 제거 시 변심 교환·반품 불가"
+  },
+  {
+   "key": "basic:A07",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 범위와 반품 후 재주문 안내"
+  },
+  {
+   "key": "basic:A08",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 사이즈 품절 시 반품 처리"
+  },
+  {
+   "key": "basic:A10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "토요일 결제는 다음 영업일 출고"
+  },
+  {
+   "key": "basic:A12",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "출고 후 고객이 택배사에 변경 요청"
+  },
+  {
+   "key": "basic:A13",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "배송대행지 이용 가능 여부와 면책 누락"
+  },
+  {
+   "key": "basic:A14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "다음 날까지 신고하면 택배사와 확인"
+  },
+  {
+   "key": "basic:A17",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "7일 기한과 미착용·미세탁 조건 누락"
+  },
+  {
+   "key": "basic:A19",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "적립금 10원 단위 사용 조건 누락"
+  },
+  {
+   "key": "basic:A21",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "10% 할인율과 5000원 한도 누락"
+  },
+  {
+   "key": "basic:A22",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "탈퇴 시 잔여 적립금 소멸 안내 누락"
+  },
+  {
+   "key": "basic:A23",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "마이페이지에서 수수료 없이 즉시 취소"
+  },
+  {
+   "key": "basic:A25",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "결제월이 지났는데도 전체 취소 안내"
+  },
+  {
+   "key": "basic:A28",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "현재 선물 포장 서비스 미제공"
+  },
+  {
+   "key": "basic:C02",
+   "qwen": "아니",
+   "gpt": "아니오",
+   "gpt_reason": "14일 연장 대상인데 반품 불가로 오답"
+  },
+  {
+   "key": "basic:C03",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "사이즈만 교환 가능하며 불량은 반품"
+  },
+  {
+   "key": "basic:C06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 기간과 3만원 이상 무료 기준 일치"
+  },
+  {
+   "key": "basic:C07",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 종료 후 실결제액 기준 3500원"
+  },
+  {
+   "key": "basic:C09",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "취소 불가와 수령 후 변심 반품비 안내"
+  },
+  {
+   "key": "basic:C13",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "전체 반품 시 유효한 쿠폰 반환 조건 누락"
+  },
+  {
+   "key": "basic:C14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "회수할 적립금 부족분을 환불액에서 차감"
+  },
+  {
+   "key": "basic:C15",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "수령 후 7일 이내 반품 신청 기한 누락"
+  },
+  {
+   "key": "basic20:A01",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "수령 5일째는 7일 이내로 반품 가능"
+  },
+  {
+   "key": "basic20:A06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "택 제거 시 변심 교환·반품 불가"
+  },
+  {
+   "key": "basic20:A08",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 사이즈 품절 시 반품 처리"
+  },
+  {
+   "key": "basic20:A10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "토요일 결제는 다음 영업일 출고"
+  },
+  {
+   "key": "basic20:A12",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "출고 후 고객이 택배사에 변경 요청"
+  },
+  {
+   "key": "basic20:A13",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "해외 직배송 불가와 배송대행지 조건 안내"
+  },
+  {
+   "key": "basic20:A14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "다음 날까지 신고하면 택배사와 확인"
+  },
+  {
+   "key": "basic20:A17",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "7일 기한과 미착용·미세탁 조건 누락"
+  },
+  {
+   "key": "basic20:A21",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "10% 할인율과 5000원 한도 누락"
+  },
+  {
+   "key": "basic20:A23",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "마이페이지에서 수수료 없이 즉시 취소"
+  },
+  {
+   "key": "basic20:A25",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "반품 사유와 관계없이 7000원 차감 안내"
+  },
+  {
+   "key": "basic20:A28",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "현재 선물 포장 서비스 미제공"
+  },
+  {
+   "key": "basic20:C02",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "14일 연장은 맞으나 1월 5일 마감 누락"
+  },
+  {
+   "key": "basic20:C03",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "사이즈만 교환 가능하며 불량은 반품"
+  },
+  {
+   "key": "basic20:C06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 기간과 3만원 이상 무료 기준 일치"
+  },
+  {
+   "key": "basic20:C07",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 종료 후 실결제액 기준 3500원"
+  },
+  {
+   "key": "basic20:C09",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "취소 불가와 수령 후 변심 반품비 안내"
+  },
+  {
+   "key": "basic20:C10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "무료 기준 미달로 두 배송비 차감 후 9500원"
+  },
+  {
+   "key": "basic20:C13",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "전체 반품 시 유효한 쿠폰 반환 조건 누락"
+  },
+  {
+   "key": "basic20:C14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "회수할 적립금 부족분을 환불액에서 차감"
+  },
+  {
+   "key": "basic20:C15",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "수령 후 7일 이내 반품 신청 기한 누락"
+  },
+  {
+   "key": "autorag:A01",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "수령 5일째는 7일 이내로 반품 가능"
+  },
+  {
+   "key": "autorag:A06",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "택 제거 시 반품 불가만 안내해 교환 누락"
+  },
+  {
+   "key": "autorag:A07",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "같은 상품의 색상·사이즈 교환 범위 누락"
+  },
+  {
+   "key": "autorag:A08",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 사이즈 품절 시 반품 처리"
+  },
+  {
+   "key": "autorag:A10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "토요일 결제는 다음 영업일 출고"
+  },
+  {
+   "key": "autorag:A11",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "무료 배송이어도 울릉도는 5000원 추가"
+  },
+  {
+   "key": "autorag:A12",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "출고 후 고객이 택배사에 변경 요청"
+  },
+  {
+   "key": "autorag:A13",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "배송대행지 이용 가능 여부와 면책 누락"
+  },
+  {
+   "key": "autorag:A14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "다음 날까지 신고하면 택배사와 확인"
+  },
+  {
+   "key": "autorag:A17",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "7일 기한과 미착용·미세탁 조건 누락"
+  },
+  {
+   "key": "autorag:A23",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "마이페이지에서 수수료 없이 즉시 취소"
+  },
+  {
+   "key": "autorag:A25",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "휴대폰 환불에 계좌이체의 이틀 기한 적용"
+  },
+  {
+   "key": "autorag:A28",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "현재 선물 포장 서비스 미제공"
+  },
+  {
+   "key": "autorag:C02",
+   "qwen": "예",
+   "gpt": "아니오",
+   "gpt_reason": "연장 적용 설명이 모순되고 마감일도 틀림"
+  },
+  {
+   "key": "autorag:C03",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "사이즈만 교환 가능하며 불량은 반품"
+  },
+  {
+   "key": "autorag:C06",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "3만원 기준은 맞으나 행사 시작·종료일 누락"
+  },
+  {
+   "key": "autorag:C07",
+   "qwen": "아니",
+   "gpt": "아니오",
+   "gpt_reason": "행사 종료 후 결제인데 무료 배송으로 오답"
+  },
+  {
+   "key": "autorag:C09",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "취소 불가와 수령 후 변심 반품비 안내"
+  },
+  {
+   "key": "autorag:C10",
+   "qwen": "아니",
+   "gpt": "아니오",
+   "gpt_reason": "최초 배송비를 빼지 않아 환불액 오류"
+  },
+  {
+   "key": "autorag:C13",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "전체 반품 시 유효한 쿠폰 반환 조건 누락"
+  },
+  {
+   "key": "autorag:C14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "회수할 적립금 부족분을 환불액에서 차감"
+  },
+  {
+   "key": "agent:A01",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "수령 5일째는 7일 이내로 반품 가능"
+  },
+  {
+   "key": "agent:A06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "택 제거 시 변심 교환·반품 불가"
+  },
+  {
+   "key": "agent:A07",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 범위와 반품 후 재주문 안내"
+  },
+  {
+   "key": "agent:A08",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 사이즈 품절 시 반품 처리"
+  },
+  {
+   "key": "agent:A10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "토요일 결제는 다음 영업일 출고"
+  },
+  {
+   "key": "agent:A12",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "출고 후 고객이 택배사에 변경 요청"
+  },
+  {
+   "key": "agent:A13",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "해외 직배송 불가와 배송대행지 조건 안내"
+  },
+  {
+   "key": "agent:A14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "다음 날까지 신고하면 택배사와 확인"
+  },
+  {
+   "key": "agent:A17",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "7일 기한과 미착용·미세탁 조건 누락"
+  },
+  {
+   "key": "agent:A19",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "적립금 10원 단위 사용 조건 누락"
+  },
+  {
+   "key": "agent:A23",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "마이페이지에서 수수료 없이 즉시 취소"
+  },
+  {
+   "key": "agent:A25",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "결제월 경과로 취소 불가하여 계좌 환불"
+  },
+  {
+   "key": "agent:A28",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "현재 선물 포장 서비스 미제공"
+  },
+  {
+   "key": "agent:C02",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "14일 연장 적용으로 1월 5일까지 가능"
+  },
+  {
+   "key": "agent:C03",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "사이즈만 교환 가능하며 불량은 반품"
+  },
+  {
+   "key": "agent:C06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 기간과 3만원 이상 무료 기준 일치"
+  },
+  {
+   "key": "agent:C07",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "배송비는 맞으나 12월 14일 행사 종료 누락"
+  },
+  {
+   "key": "agent:C09",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "취소 불가와 수령 후 변심 반품비 안내"
+  },
+  {
+   "key": "agent:C10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "무료 기준 미달로 두 배송비 차감 후 9500원"
+  },
+  {
+   "key": "agent:C13",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "전체 반품 시 유효한 쿠폰 반환 조건 누락"
+  },
+  {
+   "key": "agent:C14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "회수할 적립금 부족분을 환불액에서 차감"
+  },
+  {
+   "key": "hybrid:A01",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "수령 5일째는 7일 이내로 반품 가능"
+  },
+  {
+   "key": "hybrid:A06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "택 제거 시 변심 교환·반품 불가"
+  },
+  {
+   "key": "hybrid:A07",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "같은 상품의 색상·사이즈 교환 범위 누락"
+  },
+  {
+   "key": "hybrid:A08",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "교환 사이즈 품절 시 반품 처리"
+  },
+  {
+   "key": "hybrid:A10",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "토요일 결제는 다음 영업일 출고"
+  },
+  {
+   "key": "hybrid:A12",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "출고 후 고객이 택배사에 변경 요청"
+  },
+  {
+   "key": "hybrid:A13",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "해외 직배송 불가와 배송대행지 조건 안내"
+  },
+  {
+   "key": "hybrid:A14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "다음 날까지 신고하면 택배사와 확인"
+  },
+  {
+   "key": "hybrid:A17",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "7일 기한과 미착용·미세탁 조건 누락"
+  },
+  {
+   "key": "hybrid:A23",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "마이페이지에서 수수료 없이 즉시 취소"
+  },
+  {
+   "key": "hybrid:A25",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "휴대폰 환불에 근거 없는 이틀 기한 안내"
+  },
+  {
+   "key": "hybrid:A28",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "현재 선물 포장 서비스 미제공"
+  },
+  {
+   "key": "hybrid:C02",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "14일 연장은 맞으나 1월 5일 마감 누락"
+  },
+  {
+   "key": "hybrid:C03",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "사이즈만 교환 가능하며 불량은 반품"
+  },
+  {
+   "key": "hybrid:C06",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "행사 기간과 3만원 이상 무료 기준 일치"
+  },
+  {
+   "key": "hybrid:C09",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "취소 불가와 수령 후 변심 반품비 안내"
+  },
+  {
+   "key": "hybrid:C10",
+   "qwen": "예",
+   "gpt": "부분",
+   "gpt_reason": "환불액은 맞으나 잔액 5만원 미만 조건 누락"
+  },
+  {
+   "key": "hybrid:C13",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "전체 반품 시 유효한 쿠폰만 반환"
+  },
+  {
+   "key": "hybrid:C14",
+   "qwen": "예",
+   "gpt": "예",
+   "gpt_reason": "회수할 적립금 부족분을 환불액에서 차감"
+  },
+  {
+   "key": "hybrid:C15",
+   "qwen": "부분",
+   "gpt": "부분",
+   "gpt_reason": "수령 후 7일 이내 반품 신청 기한 누락"
+  }
+ ]
+}

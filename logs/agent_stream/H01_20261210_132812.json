@@ -1,0 +1,147 @@
+{
+ "id": "H01",
+ "question": "데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?",
+ "command": "autorag search '데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?' --json --mode local --fast-thinking off --final-thinking off --top-k 5",
+ "progress": [
+  {
+   "t": 1.0,
+   "text": "Reviewing the query.",
+   "raw": "{\"type\":\"progress\",\"text\":\"Reviewing the query.\"}"
+  },
+  {
+   "t": 29.3,
+   "text": "Find exchange/ref",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find exchange/ref\"}"
+  },
+  {
+   "t": 29.3,
+   "text": "Find exchange/refund or shrinkage policies relevant",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find exchange/refund or shrinkage policies relevant\"}"
+  },
+  {
+   "t": 29.5,
+   "text": "Find exchange/refund or shrinkage policies relevant to linen shirt",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find exchange/refund or shrinkage policies relevant to linen shirt\"}"
+  },
+  {
+   "t": 30.6,
+   "text": "Find mentions",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find mentions\"}"
+  },
+  {
+   "t": 30.6,
+   "text": "Find mentions of daily linen shirt",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find mentions of daily linen shirt\"}"
+  },
+  {
+   "t": 30.6,
+   "text": "Find mentions of daily linen shirt product",
+   "raw": "{\"type\":\"progress\",\"text\":\"Find mentions of daily linen shirt product\"}"
+  }
+ ],
+ "sr": {
+  "retriever": "agent",
+  "ids": [
+   "PD-03",
+   "PD-04",
+   "PD-05",
+   "PD-06",
+   "RT-01",
+   "RT-02",
+   "RT-03",
+   "NT-01",
+   "NT-02",
+   "NT-03",
+   "NT-04",
+   "NT-05",
+   "SZ-01",
+   "SZ-02",
+   "SZ-03",
+   "SZ-04",
+   "SZ-05"
+  ],
+  "results": [
+   {
+    "number": 1,
+    "source": "06_상품별_특약.md",
+    "title": "06_상품별_특약.md",
+    "summary": "세탁한 뒤에는 교환·반품을 받지 않는다**\"고 명시되어 있습니다",
+    "lines": [
+     [
+      9,
+      15
+     ]
+    ],
+    "ids": [
+     "PD-03",
+     "PD-04",
+     "PD-05",
+     "PD-06"
+    ]
+   },
+   {
+    "number": 2,
+    "source": "01_교환반품.md",
+    "title": "01_교환반품.md",
+    "summary": "특약이 일반 정책보다 우선합니다.** 결마켓 정책은 \"상품 상세 페이지에 '특약'으로 따로 적힌 조건이 있으면 그 상품은 특약을 먼저 따른다\"고 규정하고 있습니다",
+    "lines": [
+     [
+      1,
+      9
+     ]
+    ],
+    "ids": [
+     "RT-01",
+     "RT-02",
+     "RT-03"
+    ]
+   },
+   {
+    "number": 3,
+    "source": "08_공지_정책변경.md",
+    "title": "08_공지_정책변경.md",
+    "summary": "특약이 일반 정책보다 우선합니다.** 결마켓 정책은 \"상품 상세 페이지에 '특약'으로 따로 적힌 조건이 있으면 그 상품은 특약을 먼저 따른다\"고 규정하고 있습니다",
+    "lines": [
+     [
+      1,
+      16
+     ]
+    ],
+    "ids": [
+     "NT-01",
+     "NT-02",
+     "NT-03",
+     "NT-04",
+     "NT-05"
+    ]
+   },
+   {
+    "number": 4,
+    "source": "03_사이즈.md",
+    "title": "03_사이즈.md",
+    "summary": "일반 사이즈 정책(SZ-05)에는 \"리넨 소재 상품은 첫 세탁 후 수축률이 상세 기재 수축률을 초과하면 1회에 한해 사이즈 교환을 받는다\"**는 조항이 있지만",
+    "lines": [
+     [
+      1,
+      13
+     ]
+    ],
+    "ids": [
+     "SZ-01",
+     "SZ-02",
+     "SZ-03",
+     "SZ-04",
+     "SZ-05"
+    ]
+   }
+  ],
+  "agent_answer": "**결론: 데일리 리넨 셔츠(LN-1150)는 세탁 후 수축으로는 교환이 되지 않습니다.**\n\n이유는 다음과 같습니다.\n\n1. **상품별 특약이 우선 적용됩니다.** 데일리 리넨 셔츠(LN-1150)의 상품 상세 특약(PD-03)에 \"리넨 100% 상품이라 세탁하면 줄어들 수 있다. **세탁한 뒤에는 교환·반품을 받지 않는다**\"고 명시되어 있습니다 [1].\n\n2. **특약이 일반 정책보다 우선합니다.** 결마켓 정책은 \"상품 상세 페이지에 '특약'으로 따로 적힌 조건이 있으면 그 상품은 특약을 먼저 따른다\"고 규정하고 있습니다 [2][3].\n\n3. **일반 사이즈 정책(SZ-05)에는 \"리넨 소재 상품은 첫 세탁 후 수축률이 상세 기재 수축률을 초과하면 1회에 한해 사이즈 교환을 받는다\"**는 조항이 있지만 [4], 이 상품은 상품별 특약(PD-03)이 우선하여 세탁 후 교환·반품 자체를 받지 않는 것으로 처리됩니다.\n\n따라서 5% 수축이 일반 리넨 수축률(2~3%)을 크게 넘더라도, 이 상품에 한해 적용되는 특약에 따라 세탁 후에는 교환이 불가합니다.",
+  "progress": [
+   "Reviewing the query.",
+   "Find exchange/refund or shrinkage policies relevant to linen shirt",
+   "Find mentions of daily linen shirt product"
+  ],
+  "ms": 102076.1,
+  "command": "autorag search '데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?' --json --mode local --fast-thinking off --final-thinking off --top-k 5"
+ }
+}

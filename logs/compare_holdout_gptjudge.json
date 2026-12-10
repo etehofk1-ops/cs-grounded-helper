@@ -1,0 +1,95 @@
+{
+ "note": "①만 다시 셈. 규칙 판정은 그대로, Qwen 판정 문항은 GPT 판정(예=정답)으로 바꿈",
+ "rows": [
+  {
+   "key": "basic-holdout",
+   "label": "기본 검색 (BM25) (새 문항)",
+   "n_runs": 3,
+   "n": 39,
+   "acc_qwen": "36/39",
+   "acc_qwen_p": 0.9231,
+   "acc_gpt": "36/39",
+   "acc_gpt_p": 0.9231,
+   "acc_gpt_range": [
+    0.9231,
+    0.9231
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "basic20-holdout",
+   "label": "(공정 비교) 기본 검색, 문단 20개 (새 문항)",
+   "n_runs": 3,
+   "n": 39,
+   "acc_qwen": "39/39",
+   "acc_qwen_p": 1.0,
+   "acc_gpt": "39/39",
+   "acc_gpt_p": 1.0,
+   "acc_gpt_range": [
+    1.0,
+    1.0
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "autorag-holdout",
+   "label": "AutoRAG (lite 검색) (새 문항)",
+   "n_runs": 3,
+   "n": 36,
+   "acc_qwen": "36/36",
+   "acc_qwen_p": 1.0,
+   "acc_gpt": "36/36",
+   "acc_gpt_p": 1.0,
+   "acc_gpt_range": [
+    1.0,
+    1.0
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "agent-holdout",
+   "label": "AutoRAG Agent (search) (새 문항)",
+   "n_runs": 3,
+   "n": 37,
+   "acc_qwen": "35/37",
+   "acc_qwen_p": 0.9459,
+   "acc_gpt": "35/37",
+   "acc_gpt_p": 0.9459,
+   "acc_gpt_range": [
+    0.9231,
+    1.0
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "hybrid-holdout",
+   "label": "AutoRAG lite 초안 + Agent 근거 더해 검증 (새 문항)",
+   "n_runs": 3,
+   "n": 37,
+   "acc_qwen": "34/37",
+   "acc_qwen_p": 0.9189,
+   "acc_gpt": "32/37",
+   "acc_gpt_p": 0.8649,
+   "acc_gpt_range": [
+    0.75,
+    0.9231
+   ],
+   "not_found": 0
+  },
+  {
+   "key": "hybrid-holdout-guard",
+   "label": "lite 초안 + Agent 근거 검증 + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "n": 37,
+   "acc_qwen": "34/37",
+   "acc_qwen_p": 0.9189,
+   "acc_gpt": "32/37",
+   "acc_gpt_p": 0.8649,
+   "acc_gpt_range": [
+    0.75,
+    0.9231
+   ],
+   "not_found": 0
+  }
+ ]
+}

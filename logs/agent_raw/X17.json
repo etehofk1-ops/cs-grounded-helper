@@ -1,0 +1,21 @@
+{
+ "id": "X17",
+ "question": "외부 오픈마켓에서 결마켓 니트를 샀는데 단순 변심으로 반품하면 왕복 배송비가 7,000원 맞나요?",
+ "exit": 0,
+ "ms": 125476,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 18,
+ "final": {
+  "answer": "All claims verified against the primary sources — no corrections needed. The first answer stands as written.",
+  "results": []
+ }
+}

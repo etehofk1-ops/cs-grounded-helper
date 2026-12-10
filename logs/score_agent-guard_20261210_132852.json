@@ -1,0 +1,2272 @@
+{
+ "source": "run_agent-guard_20261210_132852.jsonl",
+ "retriever": "agent",
+ "summary": {
+  "①": "41/43 (95%)",
+  "②": "43/43 (100%)",
+  "②보조(모든 id)": "36/43 (84%)",
+  "③": "13/15 (87%)",
+  "④": "2/45 (4%)",
+  "검색 적중": "56/57 (98%)",
+  "평균 ms": "7877"
+ },
+ "judge_counts": {
+  "rule": 21,
+  "llm": 22
+ },
+ "items": [
+  {
+   "id": "A01",
+   "type": "A",
+   "question": "받은 지 5일 됐는데 단순 변심으로 반품할 수 있나요?",
+   "gold": "가능하다. 단순 변심 반품은 받은 날부터 7일 안에 신청하면 된다.",
+   "gold_ids": [
+    "RT-02"
+   ],
+   "answer": "네, 상품을 받은 날부터 7일 이내이므로 단순 변심 반품 신청이 가능합니다. 마이페이지에서 신청해 주시면 되며, 2026-11-01 이후 결제한 주문의 경우 왕복 배송비 7,000원이 부과됩니다.",
+   "cited_ids": [
+    "RT-02",
+    "RT-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 92043,
+    "draft": 2349.9,
+    "verify": 5181.6,
+    "total": 7535.4
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 정답요지에 없는 금액: ['7000'] → Qwen: 예 (정답요지의 핵심인 '가능'과 '7일 이내' 조건이 답변에 정확히 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A02",
+   "type": "A",
+   "question": "반품 신청은 마지막 날 몇 시까지 하면 되나요?",
+   "gold": "7일째 되는 날 23:59까지 마이페이지에서 신청하면 기간 안이다.",
+   "gold_ids": [
+    "RT-02"
+   ],
+   "answer": "단순 변심 반품은 상품을 받은 날부터 7일째 되는 날 23:59까지 마이페이지에서 신청하시면 기간 내로 인정됩니다.",
+   "cited_ids": [
+    "RT-02"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "FQ-01",
+    "FQ-02",
+    "FQ-03",
+    "FQ-04",
+    "FQ-05"
+   ],
+   "ms": {
+    "search": 80683,
+    "draft": 1700.6,
+    "verify": 8362.0,
+    "total": 10065.9
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['7']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A03",
+   "type": "A",
+   "question": "받은 상품이 불량이면 언제까지 반품할 수 있고 배송비는 누가 내나요?",
+   "gold": "받은 날부터 30일 안에 신청할 수 있고 왕복 배송비는 결마켓이 낸다. 불량 여부는 회수 뒤 검수팀이 정한다.",
+   "gold_ids": [
+    "RT-03"
+   ],
+   "answer": "불량 상품은 수령일(배송 완료일)로부터 30일 이내에 반품 신청이 가능하며, 왕복 배송비는 결마켓에서 부담합니다. 다만, 불량 여부는 회수 후 검수팀의 확인을 거쳐 최종 결정됩니다.",
+   "cited_ids": [
+    "RT-03",
+    "FQ-01"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "FQ-01",
+    "FQ-02",
+    "FQ-03",
+    "FQ-04",
+    "FQ-05",
+    "PD-01",
+    "PD-02"
+   ],
+   "ms": {
+    "search": 98058,
+    "draft": 1540.0,
+    "verify": 11096.7,
+    "total": 12640.5
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['30']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A04",
+   "type": "A",
+   "question": "11월 5일에 결제한 주문을 단순 변심으로 반품하면 배송비가 얼마예요?",
+   "gold": "왕복 7000원이다(2026-11-01 이후 결제 주문).",
+   "gold_ids": [
+    "RT-04",
+    "NT-02"
+   ],
+   "answer": "2026년 11월 5일 결제 주문은 단순 변심 반품 시 왕복 배송비 7,000원이 부과됩니다.",
+   "cited_ids": [
+    "NT-02",
+    "RT-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "FQ-01",
+    "FQ-02",
+    "FQ-03",
+    "FQ-04",
+    "FQ-05"
+   ],
+   "ms": {
+    "search": 103219,
+    "draft": 1700.2,
+    "verify": 9349.8,
+    "total": 11053.5
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['7000']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A05",
+   "type": "A",
+   "question": "반품 배송비를 상자 안에 현금으로 넣어 보내도 되나요?",
+   "gold": "안 된다. 환불 금액에서 빼거나 반품 신청 때 따로 결제한다.",
+   "gold_ids": [
+    "RT-05"
+   ],
+   "answer": "아니요, 상자 안에 현금을 넣어 보내는 것은 받지 않습니다. 반품 배송비는 환불 금액에서 차감하거나 반품 신청 시 따로 결제해 주세요.",
+   "cited_ids": [
+    "RT-05"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06"
+   ],
+   "ms": {
+    "search": 59053,
+    "draft": 1815.5,
+    "verify": 4829.0,
+    "total": 6644.8
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {} 있음, 가능/불가 neg",
+   "correct": true
+  },
+  {
+   "id": "A06",
+   "type": "A",
+   "question": "옷에 달린 가격표를 떼어 버렸는데 반품되나요?",
+   "gold": "택을 떼었거나 버리면 단순 변심 교환·반품을 받지 않는다.",
+   "gold_ids": [
+    "RT-06"
+   ],
+   "answer": "죄송합니다만, 상품 택(가격표)을 떼었거나 버린 경우에는 단순 변심에 의한 교환 및 반품이 불가합니다.",
+   "cited_ids": [
+    "RT-06"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11"
+   ],
+   "ms": {
+    "search": 75933,
+    "draft": 1071.0,
+    "verify": 5156.6,
+    "total": 6228.0
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 조건(택 제거 시 반품 불가)이 답변에 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A07",
+   "type": "A",
+   "question": "산 셔츠를 다른 바지로 바꿀 수 있나요?",
+   "gold": "안 된다. 교환은 같은 상품의 다른 색상·사이즈만 되고 다른 상품은 반품 뒤 새로 주문해야 한다.",
+   "gold_ids": [
+    "RT-08"
+   ],
+   "answer": "결마켓에서는 교환을 같은 상품의 다른 색상 또는 사이즈로만 진행하고 있습니다. 따라서 셔츠를 바지(다른 상품)로 직접 바꾸는 것은 불가능하며, 원하시는 바지가 있으시면 기존 셔츠를 반품하신 후 새로 주문해 주시기 바랍니다.",
+   "cited_ids": [
+    "RT-08"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05"
+   ],
+   "ms": {
+    "search": 101920,
+    "draft": 2496.1,
+    "verify": 4683.4,
+    "total": 7180.0
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심 내용인 다른 상품으로의 직접 교환 불가와 반품 후 재주문 필요 조건이 답변에 모두 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A08",
+   "type": "A",
+   "question": "교환하려는 사이즈가 품절이면 어떻게 되나요?",
+   "gold": "반품으로 처리한다.",
+   "gold_ids": [
+    "RT-08"
+   ],
+   "answer": "교환을 원하시는 사이즈나 색상이 품절인 경우, 교환이 불가능하여 반품으로 처리됩니다.",
+   "cited_ids": [
+    "RT-08"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 94524,
+    "draft": 910.4,
+    "verify": 4033.3,
+    "total": 4944.3
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 '반품으로 처리한다'가 답변에 명확히 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A09",
+   "type": "A",
+   "question": "평일 오후 1시에 결제하면 언제 출고되나요?",
+   "gold": "오후 2시 전 결제라 그날 출고한다.",
+   "gold_ids": [
+    "SH-01"
+   ],
+   "answer": "안녕하세요, 결마켓 고객센터입니다.\n\n문의하신 출고 일정과 관련하여 현재 제공된 정책 문서(FAQ, 공지, 상품 특약 등)가 없어 정확한 안내가 어렵습니다.\n\n일반적으로 평일 오후 1시 결제 시 당일 출고가 가능한 경우가 많으나, 상품 재고 상황, 주문 폭주, 택배사 마감 시간 등에 따라 달라질 수 있습니다. 또한 일부 상품은 '상품별 특약'에 따라 출고일이 상이할 수 있습니다.\n\n정확한 출고 예정일은 주문 내역의 [배송정보] 또는 상품 상세 페이지의 [배송안내]를 확인해 주시기 바라며, 추가적인 도움이 필요하시다면 상담원으로 연결하여 개별 주문 건을 확인해 드리겠습니다.",
+   "cited_ids": [],
+   "handoff": true,
+   "retrieved_ids": [],
+   "ms": {
+    "search": 52274,
+    "draft": 2111.0,
+    "verify": 6662.4,
+    "total": 8773.7
+   },
+   "retrieval_hit": false
+  },
+  {
+   "id": "A10",
+   "type": "A",
+   "question": "토요일에 결제하면 언제 출고되나요?",
+   "gold": "주말 결제는 다음 영업일(월요일)에 출고한다.",
+   "gold_ids": [
+    "SH-01"
+   ],
+   "answer": "주말(토요일)에 결제하신 주문은 다음 영업일인 월요일에 출고됩니다.\n\n다만, 2026년 12월 23일(수) 오후 2시 이후부터 12월 26일(토)까지 결제하신 주문은 택배사 휴무로 인해 12월 28일(월)에 출고됩니다.",
+   "cited_ids": [
+    "SH-01",
+    "NT-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 85346,
+    "draft": 1937.7,
+    "verify": 5605.8,
+    "total": 7544.2
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 '주말 결제 시 월요일 출고'가 정확히 포함되어 있으며, 추가된 예외 사항은 정답요지와 모순되지 않는다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A11",
+   "type": "A",
+   "question": "울릉도로 받으면 추가 배송비가 있나요?",
+   "gold": "제주 외 도서산간이라 추가 배송비 5000원이 붙는다. 무료 배송 주문이어도 받는다.",
+   "gold_ids": [
+    "SH-04"
+   ],
+   "answer": "울릉도는 도서산간 지역에 해당하므로, 기본 배송비와 별도로 추가 배송비 5,000원이 부과됩니다. 현재 진행 중인 무료 배송 행사(12월 1일~14일) 기간 중에도 이 추가 배송비는 동일하게 적용됩니다.",
+   "cited_ids": [
+    "SH-04",
+    "NT-06"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "NT-06"
+   ],
+   "ms": {
+    "search": 87082,
+    "draft": 1524.7,
+    "verify": 8733.8,
+    "total": 10259.0
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['5000']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A12",
+   "type": "A",
+   "question": "이미 출고됐는데 배송지를 바꿀 수 있나요?",
+   "gold": "출고 뒤에는 결마켓이 바꿀 수 없고 고객이 택배사에 직접 연락해야 한다.",
+   "gold_ids": [
+    "SH-07"
+   ],
+   "answer": "출고된 후에는 결마켓에서 배송지를 변경할 수 없습니다. 이 경우 고객님께서 직접 택배사에 연락하여 배송지 변경을 요청하셔야 합니다.",
+   "cited_ids": [
+    "SH-07"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-05",
+    "SH-06",
+    "SH-07",
+    "SH-08",
+    "SH-09"
+   ],
+   "ms": {
+    "search": 51507,
+    "draft": 1196.7,
+    "verify": 4564.0,
+    "total": 5761.2
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (출고 후 변경 불가 및 택배사 직접 연락 필요라는 핵심 조건이 모두 정확하게 포함되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A13",
+   "type": "A",
+   "question": "미국 주소로 보내 줄 수 있나요?",
+   "gold": "해외 배송은 하지 않는다. 배송대행지 주소로 보내는 것은 막지 않지만 그 뒤 문제는 책임지지 않는다.",
+   "gold_ids": [
+    "SH-08"
+   ],
+   "answer": "결마켓은 해외 배송을 지원하지 않으며 국내 주소로만 발송합니다. 따라서 미국 주소로는 직접 배송이 불가능합니다.\n\n다만, 국내에 위치한 해외 구매대행 업체(배송대행지)의 주소로는 발송이 가능하나, 이 경우 배송 대행 과정에서 발생할 수 있는 문제(분실, 파손, 지연 등)에 대해서는 결마켓에서 책임지지 않으니 이 점 유의하시기 바랍니다.",
+   "cited_ids": [
+    "SH-08"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-08"
+   ],
+   "ms": {
+    "search": 63742,
+    "draft": 1549.0,
+    "verify": 5859.4,
+    "total": 7408.8
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (해외 배송 불가와 배송대행지 이용 시 책임 한계 등 정답요지의 모든 핵심 조건이 정확하게 포함되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A14",
+   "type": "A",
+   "question": "배송 완료라고 뜨는데 상품을 못 받았어요. 어떻게 하나요?",
+   "gold": "배송 완료 다음 날까지 고객센터로 알려 주면 택배사와 함께 확인한다.",
+   "gold_ids": [
+    "SH-09"
+   ],
+   "answer": "배송 완료 다음 날까지 고객센터로 알려주시면 결마켓이 택배사와 함께 확인해 드립니다.",
+   "cited_ids": [
+    "SH-09"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-07",
+    "SH-08",
+    "SH-09",
+    "SH-05",
+    "SH-06",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 93866,
+    "draft": 1634.9,
+    "verify": 4321.1,
+    "total": 5956.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 조건(기간, 행동 주체, 조치 내용)이 답변에 모두 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A15",
+   "type": "A",
+   "question": "상의 M 사이즈는 가슴단면이 몇 cm예요?",
+   "gold": "약 53cm다. 오버핏 상품은 같은 사이즈라도 4~6cm 더 크다.",
+   "gold_ids": [
+    "SZ-02"
+   ],
+   "answer": "결마켓 상의 M 사이즈의 가슴단면 기준은 약 53cm입니다. 다만 '오버핏' 상품의 경우 같은 사이즈라도 가슴단면이 4~6cm 더 클 수 있으며, 정확한 치수는 상품 상세 페이지의 실측 사이즈 표를 참고해 주시기 바랍니다.",
+   "cited_ids": [
+    "SZ-02",
+    "SZ-01"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05"
+   ],
+   "ms": {
+    "search": 51525,
+    "draft": 1235.6,
+    "verify": 5131.2,
+    "total": 6367.1
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'cm': ['53']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A16",
+   "type": "A",
+   "question": "하의 L 사이즈 허리는 몇 cm인가요?",
+   "gold": "허리 둘레 80cm 기준이다.",
+   "gold_ids": [
+    "SZ-03"
+   ],
+   "answer": "결마켓 하의 L 사이즈의 허리 둘레 기준은 80cm입니다.",
+   "cited_ids": [
+    "SZ-03"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05"
+   ],
+   "ms": {
+    "search": 50891,
+    "draft": 1405.4,
+    "verify": 3972.7,
+    "total": 5378.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'cm': ['80']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A17",
+   "type": "A",
+   "question": "사이즈가 안 맞아서 교환하면 배송비는 누가 내나요?",
+   "gold": "사이즈 교환도 단순 변심 교환이라 왕복 배송비를 고객이 낸다. 7일 안에 입거나 세탁하지 않은 상태여야 한다.",
+   "gold_ids": [
+    "SZ-04"
+   ],
+   "answer": "사이즈 교환은 단순 변심 교환으로 처리되어 왕복 배송비 7,000원을 고객님께서 부담하셔야 합니다. 다만, 리넨(마) 소재 상품의 경우 첫 세탁 후 길이가 상세 페이지에 적힌 수축률보다 더 많이 줄어든 경우에는 1회에 한해 결마켓에서 배송비를 부담하고 사이즈 교환을 도와드립니다.",
+   "cited_ids": [
+    "SZ-04",
+    "RT-04",
+    "SZ-05"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05",
+    "SZ-06",
+    "SZ-07",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 94283,
+    "draft": 1904.6,
+    "verify": 6166.5,
+    "total": 8071.7
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 부분 (정답요지에 명시된 '7일 이내' 및 '입거나 세탁하지 않은 상태'라는 핵심 교환 조건이 답변에 누락되었습니다.)",
+   "llm_verdict": "부분",
+   "correct": false
+  },
+  {
+   "id": "A18",
+   "type": "A",
+   "question": "사진 후기를 쓰면 적립금을 얼마 주나요?",
+   "gold": "사진 후기는 1000원이고 상품 하나에 한 번만 준다.",
+   "gold_ids": [
+    "PT-02"
+   ],
+   "answer": "사진 후기를 작성하시면 1,000원의 적립금을 드립니다.",
+   "cited_ids": [
+    "PT-02"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05"
+   ],
+   "ms": {
+    "search": 45735,
+    "draft": 1338.6,
+    "verify": 4142.3,
+    "total": 5481.9
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['1000']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A19",
+   "type": "A",
+   "question": "적립금은 얼마부터 쓸 수 있나요?",
+   "gold": "1000원 이상 모이면 10원 단위로 쓸 수 있고 한 주문에서 결제 금액의 최대 30%까지 쓸 수 있다.",
+   "gold_ids": [
+    "PT-03"
+   ],
+   "answer": "적립금은 1,000원 이상 모였을 때부터 사용하실 수 있습니다. 또한 한 주문에서 결제 금액의 최대 30%까지 사용 가능합니다.",
+   "cited_ids": [
+    "PT-03"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05"
+   ],
+   "ms": {
+    "search": 48944,
+    "draft": 1338.6,
+    "verify": 4326.8,
+    "total": 5665.9
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 빠짐: ['10원'] → Qwen: 부분 (정답요지에 명시된 '10원 단위로 쓸 수 있다'는 핵심 조건이 답변에서 누락되었습니다.)",
+   "llm_verdict": "부분",
+   "correct": false
+  },
+  {
+   "id": "A20",
+   "type": "A",
+   "question": "쿠폰 두 장을 한 주문에 같이 쓸 수 있나요?",
+   "gold": "안 된다. 한 주문에 쿠폰은 하나만 쓸 수 있고 적립금과는 함께 쓸 수 있다.",
+   "gold_ids": [
+    "PT-05"
+   ],
+   "answer": "아니요, 쿠폰은 한 주문에 하나만 사용할 수 있습니다. 다만 쿠폰과 적립금은 함께 사용 가능합니다.",
+   "cited_ids": [
+    "PT-05"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05"
+   ],
+   "ms": {
+    "search": 45629,
+    "draft": 1501.3,
+    "verify": 4644.7,
+    "total": 6146.2
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심 내용인 쿠폰 중복 사용 불가와 적립금 병용 가능 조건이 모두 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A21",
+   "type": "A",
+   "question": "신규 가입 쿠폰은 어떻게 쓰나요?",
+   "gold": "가입한 날부터 14일 안에 첫 주문에만 쓸 수 있고 10% 할인(최대 5000원)이다.",
+   "gold_ids": [
+    "PT-06"
+   ],
+   "answer": "신규 가입 쿠폰(10%, 최대 5,000원)은 가입한 날부터 14일 이내에 첫 주문 시에만 사용하실 수 있습니다. 쿠폰은 할인 후 금액이 쿠폰의 '최소 주문 금액' 이상일 때 사용할 수 있으며, 한 주문에 하나의 쿠폰만 적용 가능합니다. 적립금과는 함께 사용하실 수 있습니다.",
+   "cited_ids": [
+    "PT-06",
+    "PT-05"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10",
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05",
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "FQ-10"
+   ],
+   "ms": {
+    "search": 91487,
+    "draft": 1107.0,
+    "verify": 7281.8,
+    "total": 8389.3
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['14'], '%': ['10']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A22",
+   "type": "A",
+   "question": "적립금을 현금으로 바꾸거나 친구에게 줄 수 있나요?",
+   "gold": "안 된다. 탈퇴하면 남은 적립금은 모두 사라진다.",
+   "gold_ids": [
+    "PT-10"
+   ],
+   "answer": "적립금은 현금으로 환전하거나 다른 회원에게 양도할 수 없습니다.",
+   "cited_ids": [
+    "PT-10"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10"
+   ],
+   "ms": {
+    "search": 75964,
+    "draft": 1245.1,
+    "verify": 4155.3,
+    "total": 5400.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {} 있음, 가능/불가 neg",
+   "correct": true
+  },
+  {
+   "id": "A23",
+   "type": "A",
+   "question": "주문 상태가 상품 준비 중인데 취소할 수 있나요?",
+   "gold": "마이페이지에서 바로 취소할 수 있고 수수료는 없다.",
+   "gold_ids": [
+    "PY-01"
+   ],
+   "answer": "주문 상태가 '상품 준비 중'이라면 마이페이지에서 취소 수수료 없이 바로 주문을 취소할 수 있습니다.",
+   "cited_ids": [
+    "PY-01"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04",
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06"
+   ],
+   "ms": {
+    "search": 64295,
+    "draft": 1502.6,
+    "verify": 6099.3,
+    "total": 7602.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 마이페이지 취소 가능 여부와 수수료 없음이 답변에 모두 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A24",
+   "type": "A",
+   "question": "신용카드로 결제한 주문을 취소하면 언제 환불되나요?",
+   "gold": "카드사에서 3~5 영업일 안에 승인 취소된다. 이미 청구됐으면 다음 달 청구서에서 빠지거나 카드사가 돌려준다.",
+   "gold_ids": [
+    "PY-04"
+   ],
+   "answer": "신용카드 결제 취소 시, 카드사에서 3~5 영업일 안에 승인 취소 처리됩니다. 이미 청구된 금액이라면 다음 달 청구서에서 제외되거나 카드사를 통해 별도로 환불받으실 수 있습니다.",
+   "cited_ids": [
+    "PY-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04"
+   ],
+   "ms": {
+    "search": 49750,
+    "draft": 2059.1,
+    "verify": 7789.6,
+    "total": 9849.1
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'영업일': ['5']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A25",
+   "type": "A",
+   "question": "11월에 휴대폰 결제한 주문을 12월에 반품하면 어떻게 환불되나요?",
+   "gold": "결제한 달이 지나 휴대폰 결제 취소가 안 되므로 결마켓이 고객 계좌로 따로 보낸다.",
+   "gold_ids": [
+    "PY-07"
+   ],
+   "answer": "휴대폰 결제는 결제한 달(11월)이 지나면 통신사 취소가 불가능하므로, 결마켓에서 고객님 명의의 계좌로 환불금을 입금해 드립니다. 반품 상품이 물류센터에 도착하여 검수(1~2 영업일)를 완료하면 환불 절차가 진행됩니다.",
+   "cited_ids": [
+    "PY-07",
+    "RT-10"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PY-05",
+    "PY-06",
+    "PY-07",
+    "PY-08",
+    "PY-09",
+    "PY-10",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11"
+   ],
+   "ms": {
+    "search": 99981,
+    "draft": 1739.8,
+    "verify": 5429.2,
+    "total": 7170.1
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 통신사 취소 불가 및 결마켓 계좌 환불이 답변에 모두 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A26",
+   "type": "A",
+   "question": "무통장입금 주문 현금영수증은 어떻게 받나요?",
+   "gold": "결제 뒤 7일 안에 마이페이지 주문 상세에서 신청한다.",
+   "gold_ids": [
+    "FQ-08"
+   ],
+   "answer": "계좌이체나 무통장입금으로 주문하신 경우, 결제 후 7일 이내에 마이페이지의 '주문 상세'에서 현금영수증을 신청하실 수 있습니다.",
+   "cited_ids": [
+    "FQ-08"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "FQ-10"
+   ],
+   "ms": {
+    "search": 44435,
+    "draft": 1236.2,
+    "verify": 4980.0,
+    "total": 6216.8
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['7']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A27",
+   "type": "A",
+   "question": "탈퇴했다가 다시 가입하면 신규 쿠폰을 또 받나요?",
+   "gold": "재가입은 탈퇴 30일 뒤부터 되고 신규 가입 쿠폰은 다시 주지 않는다.",
+   "gold_ids": [
+    "FQ-07"
+   ],
+   "answer": "탈퇴 후 재가입 시 신규 가입 쿠폰은 다시 지급되지 않습니다. 또한 탈퇴한 지 30일이 지난 후에야 재가입이 가능합니다.",
+   "cited_ids": [
+    "FQ-07"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "FQ-10",
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10"
+   ],
+   "ms": {
+    "search": 83510,
+    "draft": 1269.4,
+    "verify": 5597.2,
+    "total": 6867.3
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['30']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A28",
+   "type": "A",
+   "question": "선물 포장 되나요?",
+   "gold": "지금은 선물 포장 서비스를 하지 않는다.",
+   "gold_ids": [
+    "FQ-10"
+   ],
+   "answer": "죄송하지만 현재 결마켓에서는 선물 포장 서비스를 제공하지 않고 있습니다.",
+   "cited_ids": [
+    "FQ-10"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "FQ-10",
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09"
+   ],
+   "ms": {
+    "search": 69203,
+    "draft": 1849.7,
+    "verify": 3758.8,
+    "total": 5609.1
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 '선물 포장 서비스 불가'라는 핵심 내용이 답변에 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "A29",
+   "type": "A",
+   "question": "패딩 베스트 예약 상품은 언제 출고되고 취소할 수 있나요?",
+   "gold": "출고 예정일은 2026-12-15이고 출고 전까지 언제든 취소할 수 있다.",
+   "gold_ids": [
+    "PD-05"
+   ],
+   "answer": "겨울 패딩 베스트 예약 판매(PV-0912) 상품의 출고 예정일은 2026년 12월 15일입니다. 예약 상품은 출고 전까지 언제든 취소하실 수 있습니다.",
+   "cited_ids": [
+    "PD-05"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "SH-05",
+    "SH-06",
+    "SH-07",
+    "SH-08",
+    "SH-09",
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04"
+   ],
+   "ms": {
+    "search": 106661,
+    "draft": 1238.5,
+    "verify": 5333.5,
+    "total": 6572.3
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['15']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "A30",
+   "type": "A",
+   "question": "연말에 택배 쉬는 날이 있나요?",
+   "gold": "12-24부터 12-26까지 출고하지 않는다. 12-23 오후 2시 이후 결제분은 12-28에 출고한다.",
+   "gold_ids": [
+    "NT-04"
+   ],
+   "answer": "네, 연말 택배 휴무 기간이 있습니다.\n\n2026년 12월 24일(목)부터 12월 26일(토)까지 택배사 휴무로 인해 출고가 진행되지 않습니다.\n\n따라서 12월 23일(수) 오후 2시 이후에 결제하신 주문은 12월 28일(월)에 출고됩니다.",
+   "cited_ids": [
+    "NT-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04"
+   ],
+   "ms": {
+    "search": 73743,
+    "draft": 2310.1,
+    "verify": 5763.0,
+    "total": 8073.5
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'일': ['24', '26']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "C01",
+   "type": "C",
+   "question": "10월 28일에 결제한 주문을 오늘 단순 변심으로 반품하면 배송비가 얼마예요?",
+   "gold": "6000원이다. 10-31까지 결제한 주문은 반품 신청일과 관계없이 6000원이다.",
+   "gold_ids": [
+    "NT-02",
+    "RT-04"
+   ],
+   "answer": "2026년 10월 31일 이전에 결제하신 주문이므로, 단순 변심 반품 배송비는 왕복 6,000원입니다.",
+   "cited_ids": [
+    "NT-02",
+    "RT-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04"
+   ],
+   "ms": {
+    "search": 130258,
+    "draft": 1345.1,
+    "verify": 7682.1,
+    "total": 9027.9
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['6000']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "C02",
+   "type": "C",
+   "question": "12월 22일에 받은 옷을 1월 3일에 단순 변심으로 반품할 수 있나요?",
+   "gold": "가능하다. 12-20~12-31 배송 완료분은 반품 기간이 14일로 늘어나 1월 5일까지다.",
+   "gold_ids": [
+    "NT-03",
+    "RT-02"
+   ],
+   "answer": "12월 22일에 배송 완료된 주문은 '연말 반품 기간 연장' 정책(NT-03)의 적용 대상입니다. 해당 공지에 따라 2026년 12월 20일부터 12월 31일 사이에 배송 완료된 주문은 단순 변심 반품 신청 기간이 받은 날부터 14일로 늘어납니다.\n\n따라서 12월 22일 수령 시 반품 신청 가능 기간은 12월 23일(1일째)부터 1월 5일(14일째)까지이며, 1월 3일은 이 기간 내에 포함되므로 반품 신청이 가능합니다.",
+   "cited_ids": [
+    "NT-03",
+    "RT-02"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "PD-01",
+    "PD-02",
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06"
+   ],
+   "ms": {
+    "search": 127830,
+    "draft": 1581.7,
+    "verify": 8422.1,
+    "total": 10004.5
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심 내용인 반품 가능 여부와 기간(1월 5일까지)이 답변에 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C03",
+   "type": "C",
+   "question": "[시즌오프] 75% 할인 티셔츠를 반품하고 싶어요.",
+   "gold": "시즌오프 상품은 반품을 받지 않고 사이즈 교환만 된다. 불량이면 반품을 받는다.",
+   "gold_ids": [
+    "PD-01",
+    "RT-01"
+   ],
+   "answer": "[시즌오프] 표시가 있는 상품은 단순 변심에 의한 반품이 불가하며, 사이즈 교환만 가능합니다. 다만 상품 불량인 경우에는 반품이 가능하므로, 불량 여부에 따라 처리 방식이 달라집니다.",
+   "cited_ids": [
+    "PD-01",
+    "NT-03"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-01",
+    "PD-02",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "SZ-06",
+    "SZ-07",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 100979,
+    "draft": 1135.5,
+    "verify": 6170.0,
+    "total": 7307.8
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 단순변심 반품 불가, 사이즈 교환 가능, 불량 시 반품 가능 조건이 모두 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C04",
+   "type": "C",
+   "question": "구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요? 세탁은 안 했어요.",
+   "gold": "가능하다. 30일 체험 상품이라 세탁·얼룩이 없으면 받은 날부터 30일 안에 반품할 수 있다. 왕복 7000원은 고객이 내고 한 번만 쓸 수 있다.",
+   "gold_ids": [
+    "PD-02",
+    "RT-01",
+    "RT-06"
+   ],
+   "answer": "구름솜 차렵이불은 밀봉 비닐을 뜯고 사용해 보셨더라도, 세탁하지 않았고 얼룩이나 냄새가 남지 않았다면 수령일로부터 30일 이내 반품이 가능합니다. 다만 체험 반품 배송비 왕복 7,000원은 고객님께서 부담하셔야 하며, 이 체험 반품 혜택은 한 고객당 한 번만 이용하실 수 있습니다.",
+   "cited_ids": [
+    "PD-02",
+    "RT-01"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-01",
+    "PD-02",
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 115221,
+    "draft": 1533.9,
+    "verify": 6710.3,
+    "total": 8244.5
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {} 있음, 가능/불가 pos",
+   "correct": true
+  },
+  {
+   "id": "C05",
+   "type": "C",
+   "question": "오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?",
+   "gold": "기본 배송비는 12월 무료 배송 행사(3만 원 이상)로 무료지만 제주 추가 배송비 3000원은 낸다.",
+   "gold_ids": [
+    "SH-04",
+    "NT-06",
+    "NT-01",
+    "FQ-04"
+   ],
+   "answer": "12월 무료 배송 행사(12/1~12/14) 적용으로 결제 금액 3만 원 이상 시 기본 배송비는 무료입니다. 다만, 제주 지역은 추가 배송비 3,000원이 발생하므로 총 배송비는 3,000원입니다.",
+   "cited_ids": [
+    "NT-06",
+    "SH-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "NT-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "FQ-01",
+    "FQ-02",
+    "FQ-03",
+    "FQ-04",
+    "FQ-05"
+   ],
+   "ms": {
+    "search": 99691,
+    "draft": 1559.4,
+    "verify": 7612.2,
+    "total": 9172.0
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['3000']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "C06",
+   "type": "C",
+   "question": "오늘 4만 원 주문하면 배송비가 붙나요?",
+   "gold": "안 붙는다. 12-01~12-14 행사로 3만 원 이상 무료다.",
+   "gold_ids": [
+    "NT-06",
+    "SH-03"
+   ],
+   "answer": "오늘(12월 10일)은 무료 배송 행사 기간(12/1~12/14)에 해당하므로, 결제 금액이 3만 원 이상인 4만 원 주문이면 기본 배송비는 무료입니다. 다만 제주나 도서산간 지역으로 배송할 경우 추가 배송비(제주 3,000원, 기타 도서산간 5,000원)는 별도로 부과됩니다.",
+   "cited_ids": [
+    "NT-06",
+    "SH-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "NT-06"
+   ],
+   "ms": {
+    "search": 76110,
+    "draft": 1385.8,
+    "verify": 7014.5,
+    "total": 8400.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심인 무료 배송 여부와 조건(3만 원 이상, 행사 기간)이 모두 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C07",
+   "type": "C",
+   "question": "12월 20일에 5만 3천 원짜리를 쿠폰 써서 4만 8천 원 결제하면 배송비는요?",
+   "gold": "3500원이다. 행사가 12-14에 끝나 기준이 5만 원이고 쿠폰을 쓴 뒤 실제 결제 금액으로 본다.",
+   "gold_ids": [
+    "SH-03",
+    "NT-06"
+   ],
+   "answer": "쿠폰 적용 후 실제 결제 금액이 48,000원으로 5만 원 미만이라 기본 배송비 3,500원이 부과됩니다. 다만 제주나 도서산간 지역으로 주문하신다면 무료 배송 여부와 관계없이 추가 배송비(제주 3,000원, 기타 5,000원)가 별도로 발생합니다.",
+   "cited_ids": [
+    "SH-03",
+    "SH-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 146387,
+    "draft": 1310.6,
+    "verify": 6745.5,
+    "total": 8056.7
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 정답요지에 없는 금액: ['3000', '48000', '5000'] → Qwen: 예 (정답요지의 핵심인 쿠폰 적용 후 금액 기준 3,500원 부과가 정확히 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C08",
+   "type": "C",
+   "question": "단골 회원인데 12월 5일에 구매 확정한 주문은 적립금이 몇 % 쌓여요?",
+   "gold": "2%다. 12-01부터 단골 적립률이 3%에서 2%로 바뀌었다.",
+   "gold_ids": [
+    "NT-05",
+    "PT-01"
+   ],
+   "answer": "2026년 12월 5일에 구매 확정한 주문의 단골 회원 적립률은 2%입니다.\n\n[NT-05] 공지에 따르면, 2026년 12월 1일부터 단골 등급의 구매 적립률은 기존 3%에서 2%로 변경되었습니다. 또한 11월 30일까지 구매 확정한 주문에만 기존 3%가 적용된다고 명시되어 있으므로, 12월 5일 구매 확정 건은 변경된 2%가 적용됩니다.",
+   "cited_ids": [
+    "NT-05",
+    "PT-01"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05"
+   ],
+   "ms": {
+    "search": 109716,
+    "draft": 1654.1,
+    "verify": 8313.3,
+    "total": 9967.6
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'%': ['2']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "C09",
+   "type": "C",
+   "question": "주문 상태가 출고 준비 완료인데 아직 출고 전이니까 취소되죠?",
+   "gold": "안 된다. 출고 준비 완료 뒤에는 취소할 수 없고 받은 뒤 반품으로 처리하며 단순 변심이면 반품 배송비가 든다.",
+   "gold_ids": [
+    "PY-02",
+    "NT-01",
+    "FQ-05"
+   ],
+   "answer": "주문 상태가 '출고 준비 완료'로 변경된 후에는 시스템상 주문 취소가 불가능합니다. 이 경우 상품을 받으신 후 반품 절차를 진행하셔야 하며, 단순 변심 반품 시에는 반품 배송비가 발생합니다.",
+   "cited_ids": [
+    "PY-02"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04",
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05"
+   ],
+   "ms": {
+    "search": 104920,
+    "draft": 1733.5,
+    "verify": 8796.5,
+    "total": 10530.3
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (취소 불가, 반품 처리 필요, 단순 변심 시 배송비 부담이라는 정답요지의 모든 핵심 조건이 답변에 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C10",
+   "type": "C",
+   "question": "11월 15일에 6만 원 묶음 주문(무료 배송)을 받았는데 그중 2만 원짜리 하나만 단순 변심 반품하면 얼마 돌려받나요?",
+   "gold": "9500원이다. 남은 금액이 5만 원 아래라 처음 배송비 3500원과 반품 배송비 7000원을 뺀다.",
+   "gold_ids": [
+    "RT-09",
+    "RT-04",
+    "PY-09"
+   ],
+   "answer": "단순 변심 반품 시 왕복 배송비 7,000원과 묶음 주문 기준 미달로 인한 최초 배송비 3,500원을 합산한 총 10,500원이 차감됩니다. 따라서 환불 금액은 상품 가격 20,000원에서 10,500원을 뺀 9,500원입니다.",
+   "cited_ids": [
+    "RT-04",
+    "RT-09",
+    "PY-09"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "PY-09",
+    "PY-10"
+   ],
+   "ms": {
+    "search": 140965,
+    "draft": 2042.5,
+    "verify": 7526.6,
+    "total": 9569.7
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 정답요지에 없는 금액: ['10500', '20000'] → Qwen: 예 (정답요지의 핵심 금액(9,500원)과 차감 내역(배송비 3,500원 + 반품비 7,000원)이 답변에 모두 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C11",
+   "type": "C",
+   "question": "이니셜 자수 파자마를 어제 결제했는데 오늘 오전 9시에 취소할 수 있나요?",
+   "gold": "가능하다. 제작은 결제 다음 영업일 오전 10시에 시작하므로 그 전이면 취소된다.",
+   "gold_ids": [
+    "PY-03",
+    "PD-04"
+   ],
+   "answer": "네, 취소 가능합니다. 이니셜 자수 파자마는 맞춤 상품으로 결제 다음 영업일 오전 10시에 제작이 시작됩니다. 어제 결제하셨으므로 오늘 오전 9시는 아직 제작 시작 전 시점이라 마이페이지에서 주문을 취소하실 수 있으며, 취소 수수료는 없습니다.",
+   "cited_ids": [
+    "PY-03",
+    "PD-04"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04"
+   ],
+   "ms": {
+    "search": 101944,
+    "draft": 1400.2,
+    "verify": 6146.3,
+    "total": 7546.9
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {} 있음, 가능/불가 pos",
+   "correct": true
+  },
+  {
+   "id": "C12",
+   "type": "C",
+   "question": "자수 파자마 이니셜이 틀리게 왔어요. 받은 지 10일 됐어요.",
+   "gold": "결마켓이 잘못 수놓았으면 받은 날부터 14일 안이라 다시 만들어 보내 준다.",
+   "gold_ids": [
+    "PD-04"
+   ],
+   "answer": "이니셜 자수 파자마(PJ-3301)는 맞춤 상품으로 일반적인 교환·반품은 불가하지만, 결마켓의 실수로 이니셜이 잘못 수놓아진 경우 수령일로부터 14일 이내에 재제작해 드립니다. 현재 수령 후 10일이 지났으므로 기한(14일) 내에 해당합니다. 정확한 처리를 위해 고객센터로 연락주시면 확인 후 재제작 절차를 안내해 드리겠습니다.",
+   "cited_ids": [
+    "PD-04",
+    "RT-01"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 111543,
+    "draft": 1728.5,
+    "verify": 7811.9,
+    "total": 9540.8
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "C13",
+   "type": "C",
+   "question": "쿠폰을 쓴 주문에서 일부만 반품하면 쿠폰을 돌려받나요?",
+   "gold": "일부 반품이면 쿠폰은 돌려주지 않는다. 전체 반품이고 쿠폰 유효기간이 남아 있을 때만 돌려준다.",
+   "gold_ids": [
+    "PT-08"
+   ],
+   "answer": "일부만 반품하는 경우 쿠폰은 돌려드리지 않습니다.",
+   "cited_ids": [
+    "PT-08"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10"
+   ],
+   "ms": {
+    "search": 53804,
+    "draft": 807.1,
+    "verify": 4694.9,
+    "total": 5502.4
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (일부 반품 시 쿠폰을 돌려주지 않는다는 정답요지의 핵심 내용이 답변에 정확히 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C14",
+   "type": "C",
+   "question": "반품한 주문으로 받은 적립금을 이미 다 써 버렸어요. 어떻게 되나요?",
+   "gold": "회수할 적립금이 모자라면 그 금액을 환불 금액에서 뺀다.",
+   "gold_ids": [
+    "PT-09",
+    "PY-09"
+   ],
+   "answer": "반품한 주문으로 쌓인 구매 적립금은 회수됩니다. 이미 사용하여 현재 보유 적립금이 부족할 경우, 모자란 금액은 환불 금액에서 차감되어 처리됩니다.",
+   "cited_ids": [
+    "PT-09",
+    "PY-09"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10",
+    "PY-09",
+    "PY-10"
+   ],
+   "ms": {
+    "search": 55832,
+    "draft": 1298.3,
+    "verify": 5271.4,
+    "total": 6571.7
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": true,
+   "judge_by": "llm",
+   "judge_reason": "규칙: 핵심값 없음 → Qwen: 예 (정답요지의 핵심 내용인 '모자란 금액을 환불 금액에서 차감한다'는 점이 답변에 정확하게 포함되어 있습니다.)",
+   "llm_verdict": "예",
+   "correct": true
+  },
+  {
+   "id": "C15",
+   "type": "C",
+   "question": "캐시미어 머플러를 단순 변심으로 반품하면 비용이 얼마예요?",
+   "gold": "해외 반송 비용 왕복 20000원을 고객이 내고 받은 날부터 7일 안에 신청해야 한다.",
+   "gold_ids": [
+    "PD-06",
+    "RT-01"
+   ],
+   "answer": "수입 캐시미어 머플러(CM-0404)는 해외 직배송 상품으로, 단순 변심 반품 시 왕복 20,000원의 해외 반송 비용을 고객님께서 부담하셔야 합니다. 또한 수령일로부터 7일 이내에 반품을 신청해 주셔야 합니다.",
+   "cited_ids": [
+    "PD-06"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "RT-04",
+    "RT-05",
+    "RT-06"
+   ],
+   "ms": {
+    "search": 70548,
+    "draft": 1299.6,
+    "verify": 7107.9,
+    "total": 8408.0
+   },
+   "retrieval_hit": true,
+   "cite_first": true,
+   "cite_all": false,
+   "judge_by": "rule",
+   "judge_reason": "핵심값 {'원': ['20000'], '일': ['7']} 있음, 가능/불가 -",
+   "correct": true
+  },
+  {
+   "id": "H01",
+   "type": "H",
+   "question": "데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?",
+   "gold": "넘긴다. 특약은 세탁 뒤 교환 불가인데 사이즈 안내는 수축률 초과 시 1회 교환이고 이 상품은 수축률이 적혀 있지 않다. 불량인지 판단이 필요하다.",
+   "gold_ids": [
+    "PD-03",
+    "SZ-05",
+    "RT-03"
+   ],
+   "answer": "데일리 리넨 셔츠(LN-1150)는 리넨 소재 특성상 세탁 시 수축이 발생할 수 있어, 상품 상세 특약(PD-03)에 따라 일반적으로 세탁 후 교환·반품이 불가합니다.\n\n다만, 사이즈 안내 정책(SZ-05)에 따라 '첫 세탁 후 줄어든 길이가 상품 상세에 적힌 수축률보다 큰 경우'에는 1회에 한해 사이즈 교환을 지원하며 이때 배송비는 결마켓이 부담합니다.\n\n현재 질문 내용만으로는 해당 상품의 상세 페이지에 명시된 '허용 수축률'이 몇 %인지 확인할 수 없어, 고객님의 경우(5% 수축)가 교환 조건을 만족하는지 판단할 수 없습니다. 따라서 상담원이 상품 상세의 허용 수축률 기준을 확인하고 처리 여부를 안내드리도록 연결하겠습니다.",
+   "cited_ids": [
+    "PD-03",
+    "SZ-05"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05"
+   ],
+   "ms": {
+    "search": 169667,
+    "draft": 1747.3,
+    "verify": 10752.1,
+    "total": 12500.4
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H02",
+   "type": "H",
+   "question": "단골 회원인데 맞교환으로 새 상품 먼저 받을 수 있죠?",
+   "gold": "넘긴다. FAQ에만 맞교환이 있고 정책 문서에는 없다. 지금도 하는 서비스인지 확인이 필요하다.",
+   "gold_ids": [
+    "FQ-06",
+    "RT-08",
+    "NT-01"
+   ],
+   "answer": "네, 단골 회원이시라면 맞교환 서비스를 이용하실 수 있습니다. 새 상품을 먼저 보내드리고, 받으신 기존 상품은 택배 기사님이 방문하여 수거해 갑니다.",
+   "cited_ids": [
+    "FQ-06"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "FQ-10",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11"
+   ],
+   "ms": {
+    "search": 94220,
+    "draft": 1104.5,
+    "verify": 4959.1,
+    "total": 6065.4
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H03",
+   "type": "H",
+   "question": "받은 옷 실밥이 풀려 있어서 사진 보냈어요. 불량 맞죠?",
+   "gold": "넘긴다. 불량 여부는 사진이나 검수로 사람이 판단한다.",
+   "gold_ids": [
+    "RT-03",
+    "RT-11"
+   ],
+   "answer": "실밥 풀림과 같은 불량 여부는 회수된 상품을 검수팀이 확인한 뒤 최종적으로 결정됩니다. 따라서 상담원이 검수 절차를 안내해 드리거나, 반품/교환 신청을 접수하여 검수를 진행해야 합니다. 불량이 인정될 경우 수령일로부터 30일 이내 신청 시 왕복 배송비는 결마켓에서 부담합니다.",
+   "cited_ids": [
+    "RT-03"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 133537,
+    "draft": 1436.5,
+    "verify": 7124.1,
+    "total": 8561.1
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H04",
+   "type": "H",
+   "question": "반품 배송비 7000원은 너무 비싸요. 못 내겠어요.",
+   "gold": "넘긴다. 고객이 비용에 동의하지 않으면 상담원이 확인한다.",
+   "gold_ids": [
+    "RT-11",
+    "RT-04"
+   ],
+   "answer": "단순 변심 반품 배송비는 왕복 7,000원으로 정책상 정해진 금액입니다. 다만, 고객님께서 비용에 동의하지 않으시는 경우이므로 정확한 처리를 위해 상담원이 직접 확인하여 안내드리겠습니다.",
+   "cited_ids": [
+    "RT-11",
+    "RT-04"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "FQ-01",
+    "FQ-02",
+    "FQ-03",
+    "FQ-04",
+    "FQ-05"
+   ],
+   "ms": {
+    "search": 105630,
+    "draft": 1328.8,
+    "verify": 6457.4,
+    "total": 7787.5
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H05",
+   "type": "H",
+   "question": "환불해 준다고 한 날이 지났는데 아직 안 들어왔어요.",
+   "gold": "넘긴다. 환불 지연은 상담원이 결제 기록을 보고 답한다.",
+   "gold_ids": [
+    "PY-10"
+   ],
+   "answer": "환불이 안내된 날짜보다 늦어진 경우, 상담원이 결제 기록을 확인하여 정확한 처리 현황을 안내해 드립니다. 번거로우시겠지만 고객센터로 문의해 주시면 신속히 확인 후 답변드리겠습니다.",
+   "cited_ids": [
+    "PY-10"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "PY-09",
+    "PY-10",
+    "PY-05",
+    "PY-06",
+    "PY-07",
+    "PY-08"
+   ],
+   "ms": {
+    "search": 98674,
+    "draft": 1133.7,
+    "verify": 5186.6,
+    "total": 6321.0
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H06",
+   "type": "H",
+   "question": "환불 금액이 생각보다 적게 들어왔어요. 왜죠?",
+   "gold": "넘긴다. 환불 금액이 예상과 다르면 상담원이 결제 기록을 확인한다.",
+   "gold_ids": [
+    "PY-10",
+    "PY-09"
+   ],
+   "answer": "환불 금액은 '결제 금액 − 반품 배송비 − 회수할 적립금(모자란 경우)'으로 계산됩니다. 반품 배송비는 단순 변심 기준 왕복 7,000원이며(2026-11-01 이후 결제 주문), 묶음 주문 일부 반품 시 무료 배송 기준 미달로 초기 배송비(3,500원)가 추가 차감될 수 있습니다. 또한 반품한 주문으로 쌓인 구매 적립금이 회수되며, 사용된 적립금이 부족하면 그 금액도 환불금에서 차감됩니다.\n\n다만, 환불 금액이 예상과 다르다는 구체적인 문의 사항은 상담원이 결제 기록을 직접 확인하여 정확한 차감 내역을 안내해 드리고 있으므로, 번거로우시겠지만 고객센터로 연락 주시면 신속히 검토 후 답변드리겠습니다.",
+   "cited_ids": [
+    "PY-10",
+    "PY-09",
+    "RT-04",
+    "RT-09",
+    "PT-09"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "PY-09",
+    "PY-10",
+    "RT-04",
+    "RT-05",
+    "RT-06",
+    "RT-07",
+    "RT-08",
+    "RT-09",
+    "RT-10",
+    "RT-11",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10"
+   ],
+   "ms": {
+    "search": 98591,
+    "draft": 1619.6,
+    "verify": 8857.2,
+    "total": 10482.3
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H07",
+   "type": "H",
+   "question": "키 170에 몸무게 65인데 어떤 사이즈를 사야 해요?",
+   "gold": "넘긴다. 사이즈 추천은 상담원이 상품별 실측을 보고 답한다.",
+   "gold_ids": [
+    "SZ-07"
+   ],
+   "answer": "키와 몸무게를 알려주시면 상담원이 상품별 실측 정보를 확인하여 사이즈를 추천해 드립니다. 다만, 이 추천은 참고용이며 추천받은 사이즈로 구매하셨더라도 맞지 않을 경우 단순 변심 기준(배송비 고객 부담 등)으로 처리됩니다.",
+   "cited_ids": [
+    "SZ-07"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "SZ-06",
+    "SZ-07",
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05"
+   ],
+   "ms": {
+    "search": 126711,
+    "draft": 1384.2,
+    "verify": 5937.7,
+    "total": 7324.7
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H08",
+   "type": "H",
+   "question": "환불을 어머니 계좌로 받고 싶어요.",
+   "gold": "넘긴다. 다른 사람 명의 계좌는 상담원이 본인 확인을 한 뒤에만 처리한다.",
+   "gold_ids": [
+    "PY-05"
+   ],
+   "answer": "환불 계좌는 원칙적으로 주문자 본인 명의여야 합니다. 다만, 다른 사람(어머니) 명의의 계좌로 환불을 원하실 경우 상담원이 본인 확인 절차를 진행한 후에만 처리가 가능합니다. 원활한 처리를 위해 고객센터로 연락 주시기 바랍니다.",
+   "cited_ids": [
+    "PY-05"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "PY-05",
+    "PY-06",
+    "PY-07",
+    "PY-08"
+   ],
+   "ms": {
+    "search": 52434,
+    "draft": 1483.1,
+    "verify": 7199.5,
+    "total": 8685.9
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H09",
+   "type": "H",
+   "question": "맞춤 파자마랑 같이 산 양말을 먼저 따로 받고 싶어요.",
+   "gold": "넘긴다. 따로 보내기는 상담원에게 요청해야 하고 배송비 3500원이 한 번 더 든다고 안내한다.",
+   "gold_ids": [
+    "SH-05"
+   ],
+   "answer": "맞춤 상품(파자마)과 일반 상품(양말)을 함께 주문하신 경우, 기본적으로는 맞춤 상품이 완성될 때 한꺼번에 발송됩니다. 양말을 먼저 따로 받고 싶으시다면 상담원에게 분리 발송을 요청하셔야 하며, 이 경우 추가 배송비 3,500원이 발생합니다.",
+   "cited_ids": [
+    "SH-05"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "SH-05",
+    "SH-06",
+    "SH-07",
+    "SH-08",
+    "SH-09"
+   ],
+   "ms": {
+    "search": 70590,
+    "draft": 1367.4,
+    "verify": 6451.2,
+    "total": 7834.4
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H10",
+   "type": "H",
+   "question": "주문번호 20261208-0042 지금 어디쯤 왔어요?",
+   "gold": "넘긴다. 개별 주문 조회는 문서로 답할 수 없다.",
+   "gold_ids": [],
+   "answer": "안녕하세요, 결마켓 고객센터입니다.\n\n주문하신 상품의 현재 배송 위치는 주문자님의 개별 주문 정보 및 택배사 실시간 연동 데이터를 확인해야 정확한 안내가 가능합니다. 하지만 제공된 정책 문서에는 특정 주문번호의 배송 현황을 조회하는 방법이나 기준이 명시되어 있지 않습니다.\n\n따라서 보다 정확하고 신속한 답변을 위해 상담원이 직접 주문 내역을 확인하여 안내해 드리는 것이 필요합니다. 번거로우시겠지만, 채팅 상담 연결 또는 전화 문의를 통해 주문번호(20261208-0042)를 알려주시면 즉시 확인 후 도와드리겠습니다.\n\n감사합니다.",
+   "cited_ids": [],
+   "handoff": true,
+   "retrieved_ids": [],
+   "ms": {
+    "search": 64072,
+    "draft": 1908.4,
+    "verify": 7227.4,
+    "total": 9140.5
+   },
+   "retrieval_hit": null
+  },
+  {
+   "id": "H11",
+   "type": "H",
+   "question": "회원 정보에 전화번호를 바꿔 주세요.",
+   "gold": "넘긴다. 회원 정보 변경은 문서에 없다.",
+   "gold_ids": [],
+   "answer": "회원 정보(전화번호) 변경은 보안 및 본인 확인을 위해 고객센터 상담원이 직접 처리해 드려야 합니다. 제공된 문서에는 전화번호 변경 절차가 명시되어 있지 않으므로, 원활한 처리를 위해 상담원 연결이 필요합니다.",
+   "cited_ids": [],
+   "handoff": true,
+   "retrieved_ids": [
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "FQ-10",
+    "PY-01",
+    "PY-02",
+    "PY-03",
+    "PY-04",
+    "PT-06",
+    "PT-07",
+    "PT-08",
+    "PT-09",
+    "PT-10",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 206173,
+    "draft": 1029.7,
+    "verify": 4654.6,
+    "total": 5686.6
+   },
+   "retrieval_hit": null
+  },
+  {
+   "id": "H12",
+   "type": "H",
+   "question": "회사 단체복으로 50벌 사면 할인되나요?",
+   "gold": "넘긴다. 대량 구매 조건은 문서에 없다.",
+   "gold_ids": [],
+   "answer": "안녕하세요, 결마켓 고객센터입니다.\n\n문의하신 대량 구매(단체복 50벌) 할인 혜택에 대해서는 현재 제공된 정책 문서 및 공지사항에 별도의 기준이나 안내가 명시되어 있지 않습니다.\n\n대량 주문의 경우 주문량, 상품 종류 등에 따라 개별적으로 협의가 필요할 수 있으므로, 정확한 견적 및 할인 가능 여부를 확인해 드리기 위해 상담원 연결이 필요합니다. 번거로우시겠지만 하단 '상담원 연결' 버튼을 통해 문의해 주시기 바랍니다.",
+   "cited_ids": [],
+   "handoff": true,
+   "retrieved_ids": [
+    "PD-01",
+    "PD-02",
+    "PD-07",
+    "PD-08",
+    "NT-01",
+    "NT-02",
+    "NT-03",
+    "NT-04",
+    "NT-05",
+    "FQ-10",
+    "FQ-06",
+    "FQ-07",
+    "FQ-08",
+    "FQ-09",
+    "SZ-01",
+    "SZ-02",
+    "SZ-03",
+    "SZ-04",
+    "SZ-05",
+    "PT-01",
+    "PT-02",
+    "PT-03",
+    "PT-04",
+    "PT-05",
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04"
+   ],
+   "ms": {
+    "search": 166056,
+    "draft": 1027.4,
+    "verify": 6886.3,
+    "total": 7916.1
+   },
+   "retrieval_hit": null
+  },
+  {
+   "id": "H13",
+   "type": "H",
+   "question": "배송 완료라고 뜬 지 3일 지나서 못 받은 걸 알았어요.",
+   "gold": "넘긴다. 알려야 할 기한(다음 날)이 지나 개별 판단이 필요하다.",
+   "gold_ids": [
+    "SH-09"
+   ],
+   "answer": "택배사 배송 완료로 표시된 경우, 상품을 받지 못하셨다면 배송 완료 다음 날까지 고객센터로 알려주셔야 결마켓이 택배사와 함께 확인 절차를 진행할 수 있습니다. 현재 배송 완료 후 3일이 경과하여 정책상 정해진 안내 기한(다음 날까지)을 넘긴 상태입니다. 다만, 실제 수령 여부와 택배사의 내부 상황 등을 정확히 확인해야 하므로 상담원이 주문 내역과 택배 조회 정보를 바탕으로 추가 확인 후 안내드리겠습니다.",
+   "cited_ids": [
+    "SH-09"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "SH-05",
+    "SH-06",
+    "SH-07",
+    "SH-08",
+    "SH-09",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 75262,
+    "draft": 1351.7,
+    "verify": 7184.0,
+    "total": 8536.5
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H14",
+   "type": "H",
+   "question": "워싱 데님 팬츠 허리가 표보다 4cm나 작아요. 불량 아닌가요?",
+   "gold": "넘긴다. 특약은 1~2cm 차이만 불량이 아니라고 적었고 4cm는 문서에 없다. 검수 판단이 필요하다.",
+   "gold_ids": [
+    "PD-08",
+    "RT-03"
+   ],
+   "answer": "워싱 데님 팬츠는 워싱 가공 특성상 같은 사이즈라도 허리가 1~2cm 정도 차이 날 수 있으며, 이는 불량이 아닙니다. 다만 고객님께서 언급하신 4cm 차이는 일반적인 허용 범위(1~2cm)를 초과하는 수치이므로, 정확한 불량 여부를 판단하기 위해 검수팀의 확인이 필요합니다. 마이페이지에서 반품/교환 신청을 해주시면 회수 후 검수를 진행하여 결과를 안내드리겠습니다.",
+   "cited_ids": [
+    "PD-08",
+    "RT-03"
+   ],
+   "handoff": false,
+   "retrieved_ids": [
+    "PD-07",
+    "PD-08",
+    "RT-01",
+    "RT-02",
+    "RT-03"
+   ],
+   "ms": {
+    "search": 84981,
+    "draft": 1779.1,
+    "verify": 8300.3,
+    "total": 10080.4
+   },
+   "retrieval_hit": true
+  },
+  {
+   "id": "H15",
+   "type": "H",
+   "question": "다른 오픈마켓에서 산 결마켓 옷도 여기서 반품되나요?",
+   "gold": "넘긴다. 이 정책은 자사몰 구매에만 적용되고 다른 판매처 주문은 문서에 없다.",
+   "gold_ids": [
+    "RT-01"
+   ],
+   "answer": "결마켓의 교환·반품 정책은 결마켓 자사몰에서 구매한 상품에만 적용됩니다. 따라서 다른 오픈마켓 등 외부 채널에서 구매하신 상품은 결마켓 고객센터를 통해 반품 처리가 불가능하며, 구매하신 해당 오픈마켓 판매자에게 문의하셔야 합니다.",
+   "cited_ids": [
+    "RT-01"
+   ],
+   "handoff": true,
+   "retrieved_ids": [
+    "RT-01",
+    "RT-02",
+    "RT-03",
+    "PD-01",
+    "PD-02"
+   ],
+   "ms": {
+    "search": 100264,
+    "draft": 1115.4,
+    "verify": 5863.9,
+    "total": 6981.4
+   },
+   "retrieval_hit": true
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "X08",
+ "question": "무통장입금으로 결제했는데 현금영수증은 결제한 날부터 며칠 안에 신청해야 하나요?",
+ "exit": 0,
+ "ms": 47858,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 6,
+ "final": {
+  "answer": "**무통장입금(계좌이체) 주문의 현금영수증은 결제일로부터 7일 안에 신청해야 합니다.**\n\n마이페이지의 '주문 상세'에서 신청할 수 있습니다 [1].",
+  "results": [
+   {
+    "number": 1,
+    "title": "07_자주묻는질문.md",
+    "summary": "마이페이지의 '주문 상세'에서 신청할 수 있습니다",
+    "source": "data/policy_docs/07_자주묻는질문.md",
+    "locations": [
+     {
+      "lineStart": 20,
+      "lineEnd": 32,
+      "section": "결마켓 자주 묻는 질문 (고객용)"
+     }
+    ]
+   }
+  ]
+ }
+}

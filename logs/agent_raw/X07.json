@@ -1,0 +1,35 @@
+{
+ "id": "X07",
+ "question": "무통장입금으로 낸 주문을 취소하고 제 명의 환불 계좌를 알려 드리면 며칠 안에 입금되나요?",
+ "exit": 0,
+ "ms": 51189,
+ "flags": [
+  "--mode",
+  "local",
+  "--fast-thinking",
+  "off",
+  "--final-thinking",
+  "off",
+  "--top-k",
+  "5"
+ ],
+ "progress_lines": 6,
+ "final": {
+  "answer": "무통장입금(계좌이체) 주문을 취소하고 **주문자 본인 명의**의 환불 계좌를 알려 주시면, **환불 계좌를 받은 뒤 2 영업일 안에** 입금됩니다 [1].",
+  "results": [
+   {
+    "number": 1,
+    "title": "05_결제취소_환불.md",
+    "summary": "무통장입금(계좌이체) 주문을 취소하고 **주문자 본인 명의**의 환불 계좌를 알려 주시면, **환불 계좌를 받은 뒤 2 영업일 안에** 입금됩니다",
+    "source": "data/policy_docs/05_결제취소_환불.md",
+    "locations": [
+     {
+      "lineStart": 13,
+      "lineEnd": 19,
+      "section": "결마켓 결제 취소·환불 정책"
+     }
+    ]
+   }
+  ]
+ }
+}

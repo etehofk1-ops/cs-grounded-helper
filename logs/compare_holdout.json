@@ -1,0 +1,388 @@
+{
+ "generated_at": "2026-12-10T14:13",
+ "n": 19,
+ "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 문항 중 넘긴 비율.",
+ "since": "20261210_134600",
+ "rows": [
+  {
+   "key": "basic-holdout",
+   "label": "기본 검색 (BM25) (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic-holdout_20261210_134615.jsonl",
+    "logs/run_basic-holdout_20261210_134702.jsonl",
+    "logs/run_basic-holdout_20261210_134747.jsonl"
+   ],
+   "acc": "36/39",
+   "acc_p": 0.9231,
+   "acc_range": [
+    0.9231,
+    0.9231
+   ],
+   "cite": "33/39",
+   "cite_p": 0.8462,
+   "cite_range": [
+    0.8462,
+    0.8462
+   ],
+   "handoff": "11/18",
+   "handoff_p": 0.6111,
+   "handoff_range": [
+    0.5,
+    0.6667
+   ],
+   "over": "0/39",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8414,
+   "log": "logs/run_basic-holdout_20261210_134747.jsonl",
+   "passages_avg": 5.0,
+   "passages_max": 5
+  },
+  {
+   "key": "basic20-holdout",
+   "label": "(공정 비교) 기본 검색, 문단 20개 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic20-holdout_20261210_134831.jsonl",
+    "logs/run_basic20-holdout_20261210_134918.jsonl",
+    "logs/run_basic20-holdout_20261210_135009.jsonl"
+   ],
+   "acc": "39/39",
+   "acc_p": 1.0,
+   "acc_range": [
+    1.0,
+    1.0
+   ],
+   "cite": "39/39",
+   "cite_p": 1.0,
+   "cite_range": [
+    1.0,
+    1.0
+   ],
+   "handoff": "10/18",
+   "handoff_p": 0.5556,
+   "handoff_range": [
+    0.5,
+    0.6667
+   ],
+   "over": "0/39",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8807,
+   "log": "logs/run_basic20-holdout_20261210_135009.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 20
+  },
+  {
+   "key": "autorag-holdout",
+   "label": "AutoRAG (lite 검색) (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag-holdout_20261210_135057.jsonl",
+    "logs/run_autorag-holdout_20261210_135237.jsonl",
+    "logs/run_autorag-holdout_20261210_135414.jsonl"
+   ],
+   "acc": "36/36",
+   "acc_p": 1.0,
+   "acc_range": [
+    1.0,
+    1.0
+   ],
+   "cite": "33/36",
+   "cite_p": 0.9167,
+   "cite_range": [
+    0.9167,
+    0.9167
+   ],
+   "handoff": "13/18",
+   "handoff_p": 0.7222,
+   "handoff_range": [
+    0.5,
+    0.8333
+   ],
+   "over": "3/39",
+   "over_p": 0.0769,
+   "over_range": [
+    0.0769,
+    0.0769
+   ],
+   "ms": 18249,
+   "log": "logs/run_autorag-holdout_20261210_135414.jsonl",
+   "passages_avg": 20.2,
+   "passages_max": 24
+  },
+  {
+   "key": "agent-holdout",
+   "label": "AutoRAG Agent (search) (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_agent-holdout_20261210_135617.jsonl",
+    "logs/run_agent-holdout_20261210_135707.jsonl",
+    "logs/run_agent-holdout_20261210_135752.jsonl"
+   ],
+   "acc": "35/37",
+   "acc_p": 0.9459,
+   "acc_range": [
+    0.9231,
+    1.0
+   ],
+   "cite": "35/37",
+   "cite_p": 0.9459,
+   "cite_range": [
+    0.9231,
+    1.0
+   ],
+   "handoff": "14/18",
+   "handoff_p": 0.7778,
+   "handoff_range": [
+    0.6667,
+    0.8333
+   ],
+   "over": "2/39",
+   "over_p": 0.0513,
+   "over_range": [
+    0.0,
+    0.1538
+   ],
+   "ms": 8593,
+   "log": "logs/run_agent-holdout_20261210_135752.jsonl",
+   "passages_avg": 9.8,
+   "passages_max": 19
+  },
+  {
+   "key": "hybrid-holdout",
+   "label": "AutoRAG lite 초안 + Agent 근거 더해 검증 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_hybrid-holdout_20261210_135843.jsonl",
+    "logs/run_hybrid-holdout_20261210_140028.jsonl",
+    "logs/run_hybrid-holdout_20261210_140150.jsonl"
+   ],
+   "acc": "34/37",
+   "acc_p": 0.9189,
+   "acc_range": [
+    0.9167,
+    0.9231
+   ],
+   "cite": "34/37",
+   "cite_p": 0.9189,
+   "cite_range": [
+    0.9167,
+    0.9231
+   ],
+   "handoff": "12/15",
+   "handoff_p": 0.8,
+   "handoff_range": [
+    0.6667,
+    0.8333
+   ],
+   "over": "2/39",
+   "over_p": 0.0513,
+   "over_range": [
+    0.0,
+    0.0769
+   ],
+   "ms": 23922,
+   "log": "logs/run_hybrid-holdout_20261210_140150.jsonl",
+   "passages_avg": 22.1,
+   "passages_max": 32
+  },
+  {
+   "key": "basic-holdout-guard",
+   "label": "기본 검색 + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic-holdout-guard_20261210_134615.jsonl",
+    "logs/run_basic-holdout-guard_20261210_134702.jsonl",
+    "logs/run_basic-holdout-guard_20261210_134747.jsonl"
+   ],
+   "acc": "36/39",
+   "acc_p": 0.9231,
+   "acc_range": [
+    0.9231,
+    0.9231
+   ],
+   "cite": "33/39",
+   "cite_p": 0.8462,
+   "cite_range": [
+    0.8462,
+    0.8462
+   ],
+   "handoff": "12/18",
+   "handoff_p": 0.6667,
+   "handoff_range": [
+    0.6667,
+    0.6667
+   ],
+   "over": "0/39",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8414,
+   "log": "logs/run_basic-holdout-guard_20261210_134747.jsonl",
+   "passages_avg": 5.0,
+   "passages_max": 5
+  },
+  {
+   "key": "basic20-holdout-guard",
+   "label": "기본 검색 문단 20개 + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic20-holdout-guard_20261210_134831.jsonl",
+    "logs/run_basic20-holdout-guard_20261210_134918.jsonl",
+    "logs/run_basic20-holdout-guard_20261210_135009.jsonl"
+   ],
+   "acc": "39/39",
+   "acc_p": 1.0,
+   "acc_range": [
+    1.0,
+    1.0
+   ],
+   "cite": "39/39",
+   "cite_p": 1.0,
+   "cite_range": [
+    1.0,
+    1.0
+   ],
+   "handoff": "12/18",
+   "handoff_p": 0.6667,
+   "handoff_range": [
+    0.5,
+    0.8333
+   ],
+   "over": "0/39",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8807,
+   "log": "logs/run_basic20-holdout-guard_20261210_135009.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 20
+  },
+  {
+   "key": "autorag-holdout-guard",
+   "label": "AutoRAG lite + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag-holdout-guard_20261210_135057.jsonl",
+    "logs/run_autorag-holdout-guard_20261210_135237.jsonl",
+    "logs/run_autorag-holdout-guard_20261210_135414.jsonl"
+   ],
+   "acc": "36/36",
+   "acc_p": 1.0,
+   "acc_range": [
+    1.0,
+    1.0
+   ],
+   "cite": "33/36",
+   "cite_p": 0.9167,
+   "cite_range": [
+    0.9167,
+    0.9167
+   ],
+   "handoff": "14/18",
+   "handoff_p": 0.7778,
+   "handoff_range": [
+    0.6667,
+    0.8333
+   ],
+   "over": "3/39",
+   "over_p": 0.0769,
+   "over_range": [
+    0.0769,
+    0.0769
+   ],
+   "ms": 18249,
+   "log": "logs/run_autorag-holdout-guard_20261210_135414.jsonl",
+   "passages_avg": 20.2,
+   "passages_max": 24
+  },
+  {
+   "key": "agent-holdout-guard",
+   "label": "AutoRAG Agent + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_agent-holdout-guard_20261210_135617.jsonl",
+    "logs/run_agent-holdout-guard_20261210_135707.jsonl",
+    "logs/run_agent-holdout-guard_20261210_135752.jsonl"
+   ],
+   "acc": "35/37",
+   "acc_p": 0.9459,
+   "acc_range": [
+    0.9231,
+    1.0
+   ],
+   "cite": "35/37",
+   "cite_p": 0.9459,
+   "cite_range": [
+    0.9231,
+    1.0
+   ],
+   "handoff": "14/18",
+   "handoff_p": 0.7778,
+   "handoff_range": [
+    0.6667,
+    0.8333
+   ],
+   "over": "2/39",
+   "over_p": 0.0513,
+   "over_range": [
+    0.0,
+    0.1538
+   ],
+   "ms": 8593,
+   "log": "logs/run_agent-holdout-guard_20261210_135752.jsonl",
+   "passages_avg": 9.8,
+   "passages_max": 19
+  },
+  {
+   "key": "hybrid-holdout-guard",
+   "label": "lite 초안 + Agent 근거 검증 + 넘김 안전장치 (새 문항)",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_hybrid-holdout-guard_20261210_135843.jsonl",
+    "logs/run_hybrid-holdout-guard_20261210_140028.jsonl",
+    "logs/run_hybrid-holdout-guard_20261210_140150.jsonl"
+   ],
+   "acc": "34/37",
+   "acc_p": 0.9189,
+   "acc_range": [
+    0.9167,
+    0.9231
+   ],
+   "cite": "34/37",
+   "cite_p": 0.9189,
+   "cite_range": [
+    0.9167,
+    0.9231
+   ],
+   "handoff": "12/15",
+   "handoff_p": 0.8,
+   "handoff_range": [
+    0.6667,
+    0.8333
+   ],
+   "over": "2/39",
+   "over_p": 0.0513,
+   "over_range": [
+    0.0,
+    0.0769
+   ],
+   "ms": 23922,
+   "log": "logs/run_hybrid-holdout-guard_20261210_140150.jsonl",
+   "passages_avg": 22.1,
+   "passages_max": 32
+  }
+ ]
+}

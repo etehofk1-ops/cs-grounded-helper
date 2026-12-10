@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T13:32",
+ "generated_at": "2026-12-10T14:00",
  "n": 60,
  "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 45문항 중 넘긴 비율.",
  "since": "20261210_131200",
@@ -13,11 +13,11 @@
     "logs/run_basic_20261210_131800.jsonl",
     "logs/run_basic_20261210_132228.jsonl"
    ],
-   "acc": "104/133",
-   "acc_p": 0.782,
+   "acc": "107/133",
+   "acc_p": 0.8045,
    "acc_range": [
-    0.7727,
-    0.7955
+    0.7955,
+    0.8182
    ],
    "cite": "126/133",
    "cite_p": 0.9474,
@@ -38,7 +38,47 @@
     0.0222
    ],
    "ms": 7843,
-   "log": "logs/run_basic_20261210_132228.jsonl"
+   "log": "logs/run_basic_20261210_132228.jsonl",
+   "passages_avg": 5.0,
+   "passages_max": 5
+  },
+  {
+   "key": "basic20",
+   "label": "(공정 비교) 기본 검색, 문단 20개",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic20_20261210_134204.jsonl",
+    "logs/run_basic20_20261210_134407.jsonl",
+    "logs/run_basic20_20261210_134615.jsonl"
+   ],
+   "acc": "119/135",
+   "acc_p": 0.8815,
+   "acc_range": [
+    0.8667,
+    0.8889
+   ],
+   "cite": "134/135",
+   "cite_p": 0.9926,
+   "cite_range": [
+    0.9778,
+    1.0
+   ],
+   "handoff": "34/45",
+   "handoff_p": 0.7556,
+   "handoff_range": [
+    0.6667,
+    0.8
+   ],
+   "over": "0/135",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8116,
+   "log": "logs/run_basic20_20261210_134615.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 20
   },
   {
    "key": "autorag",
@@ -49,11 +89,11 @@
     "logs/run_autorag_20261210_132010.jsonl",
     "logs/run_autorag_20261210_132421.jsonl"
    ],
-   "acc": "117/134",
-   "acc_p": 0.8731,
+   "acc": "120/134",
+   "acc_p": 0.8955,
    "acc_range": [
-    0.8636,
-    0.8889
+    0.8864,
+    0.9111
    ],
    "cite": "125/134",
    "cite_p": 0.9328,
@@ -74,7 +114,9 @@
     0.0222
    ],
    "ms": 9199,
-   "log": "logs/run_autorag_20261210_132421.jsonl"
+   "log": "logs/run_autorag_20261210_132421.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 24
   },
   {
    "key": "agent",
@@ -85,11 +127,11 @@
     "logs/run_agent_20261210_132649.jsonl",
     "logs/run_agent_20261210_132852.jsonl"
    ],
-   "acc": "118/131",
-   "acc_p": 0.9008,
+   "acc": "121/131",
+   "acc_p": 0.9237,
    "acc_range": [
-    0.8636,
-    0.9302
+    0.8864,
+    0.9535
    ],
    "cite": "131/131",
    "cite_p": 1.0,
@@ -111,9 +153,280 @@
    ],
    "ms": 7866,
    "log": "logs/run_agent_20261210_132852.jsonl",
+   "passages_avg": 9.9,
+   "passages_max": 31,
    "search_ms": 90465,
    "ms_total": 98331,
    "search_note": "Agent 검색 60문항 원본 실행 평균(3~6개 동시 실행)"
+  },
+  {
+   "key": "hybrid",
+   "label": "AutoRAG lite 초안 + Agent 근거 더해 검증",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_hybrid_20261210_133610.jsonl",
+    "logs/run_hybrid_20261210_133841.jsonl",
+    "logs/run_hybrid_20261210_134106.jsonl"
+   ],
+   "acc": "126/135",
+   "acc_p": 0.9333,
+   "acc_range": [
+    0.9111,
+    0.9556
+   ],
+   "cite": "134/135",
+   "cite_p": 0.9926,
+   "cite_range": [
+    0.9778,
+    1.0
+   ],
+   "handoff": "34/45",
+   "handoff_p": 0.7556,
+   "handoff_range": [
+    0.7333,
+    0.8
+   ],
+   "over": "0/135",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 10822,
+   "log": "logs/run_hybrid_20261210_134106.jsonl",
+   "passages_avg": 21.9,
+   "passages_max": 33,
+   "search_ms": 90465,
+   "ms_total": 101287,
+   "search_note": "Agent 검색 60문항 원본 실행 평균(3~6개 동시 실행)"
+  },
+  {
+   "key": "autorag-flashverify",
+   "label": "(비교) AutoRAG lite, 검증도 qwen3.8-flash",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag-flashverify_20261210_133610.jsonl",
+    "logs/run_autorag-flashverify_20261210_133749.jsonl",
+    "logs/run_autorag-flashverify_20261210_133926.jsonl"
+   ],
+   "acc": "118/134",
+   "acc_p": 0.8806,
+   "acc_range": [
+    0.8667,
+    0.8889
+   ],
+   "cite": "128/134",
+   "cite_p": 0.9552,
+   "cite_range": [
+    0.9545,
+    0.9556
+   ],
+   "handoff": "33/45",
+   "handoff_p": 0.7333,
+   "handoff_range": [
+    0.6667,
+    0.8
+   ],
+   "over": "1/135",
+   "over_p": 0.0074,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 6359,
+   "log": "logs/run_autorag-flashverify_20261210_133926.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 24
+  },
+  {
+   "key": "basic-guard",
+   "label": "기본 검색 + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic-guard_20261210_131217.jsonl",
+    "logs/run_basic-guard_20261210_131800.jsonl",
+    "logs/run_basic-guard_20261210_132228.jsonl"
+   ],
+   "acc": "107/133",
+   "acc_p": 0.8045,
+   "acc_range": [
+    0.7955,
+    0.8182
+   ],
+   "cite": "126/133",
+   "cite_p": 0.9474,
+   "cite_range": [
+    0.9333,
+    0.9545
+   ],
+   "handoff": "39/45",
+   "handoff_p": 0.8667,
+   "handoff_range": [
+    0.8,
+    0.9333
+   ],
+   "over": "2/135",
+   "over_p": 0.0148,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 7843,
+   "log": "logs/run_basic-guard_20261210_132228.jsonl",
+   "passages_avg": 5.0,
+   "passages_max": 5
+  },
+  {
+   "key": "basic20-guard",
+   "label": "기본 검색 문단 20개 + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_basic20-guard_20261210_134204.jsonl",
+    "logs/run_basic20-guard_20261210_134407.jsonl",
+    "logs/run_basic20-guard_20261210_134615.jsonl"
+   ],
+   "acc": "118/135",
+   "acc_p": 0.8741,
+   "acc_range": [
+    0.8444,
+    0.8889
+   ],
+   "cite": "134/135",
+   "cite_p": 0.9926,
+   "cite_range": [
+    0.9778,
+    1.0
+   ],
+   "handoff": "38/45",
+   "handoff_p": 0.8444,
+   "handoff_range": [
+    0.7333,
+    0.9333
+   ],
+   "over": "0/135",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 8116,
+   "log": "logs/run_basic20-guard_20261210_134615.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 20
+  },
+  {
+   "key": "autorag-guard",
+   "label": "AutoRAG lite + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag-guard_20261210_131449.jsonl",
+    "logs/run_autorag-guard_20261210_132010.jsonl",
+    "logs/run_autorag-guard_20261210_132421.jsonl"
+   ],
+   "acc": "121/134",
+   "acc_p": 0.903,
+   "acc_range": [
+    0.8864,
+    0.9111
+   ],
+   "cite": "125/134",
+   "cite_p": 0.9328,
+   "cite_range": [
+    0.9318,
+    0.9333
+   ],
+   "handoff": "41/45",
+   "handoff_p": 0.9111,
+   "handoff_range": [
+    0.8667,
+    0.9333
+   ],
+   "over": "1/135",
+   "over_p": 0.0074,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 9199,
+   "log": "logs/run_autorag-guard_20261210_132421.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 24
+  },
+  {
+   "key": "agent-guard",
+   "label": "AutoRAG Agent + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_agent-guard_20261210_132450.jsonl",
+    "logs/run_agent-guard_20261210_132649.jsonl",
+    "logs/run_agent-guard_20261210_132852.jsonl"
+   ],
+   "acc": "121/131",
+   "acc_p": 0.9237,
+   "acc_range": [
+    0.8864,
+    0.9535
+   ],
+   "cite": "131/131",
+   "cite_p": 1.0,
+   "cite_range": [
+    1.0,
+    1.0
+   ],
+   "handoff": "40/45",
+   "handoff_p": 0.8889,
+   "handoff_range": [
+    0.8667,
+    0.9333
+   ],
+   "over": "4/135",
+   "over_p": 0.0296,
+   "over_range": [
+    0.0222,
+    0.0444
+   ],
+   "ms": 7866,
+   "log": "logs/run_agent-guard_20261210_132852.jsonl",
+   "passages_avg": 9.9,
+   "passages_max": 31
+  },
+  {
+   "key": "hybrid-guard",
+   "label": "lite 초안 + Agent 근거 검증 + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_hybrid-guard_20261210_133610.jsonl",
+    "logs/run_hybrid-guard_20261210_133841.jsonl",
+    "logs/run_hybrid-guard_20261210_134106.jsonl"
+   ],
+   "acc": "127/135",
+   "acc_p": 0.9407,
+   "acc_range": [
+    0.9333,
+    0.9556
+   ],
+   "cite": "134/135",
+   "cite_p": 0.9926,
+   "cite_range": [
+    0.9778,
+    1.0
+   ],
+   "handoff": "39/45",
+   "handoff_p": 0.8667,
+   "handoff_range": [
+    0.8,
+    0.9333
+   ],
+   "over": "0/135",
+   "over_p": 0.0,
+   "over_range": [
+    0.0,
+    0.0
+   ],
+   "ms": 10822,
+   "log": "logs/run_hybrid-guard_20261210_134106.jsonl",
+   "passages_avg": 21.9,
+   "passages_max": 33
   }
  ]
 }

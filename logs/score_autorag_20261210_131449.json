@@ -2,7 +2,7 @@
  "source": "run_autorag_20261210_131449.jsonl",
  "retriever": "autorag",
  "summary": {
-  "①": "38/44 (86%)",
+  "①": "39/44 (89%)",
   "②": "41/44 (93%)",
   "②보조(모든 id)": "34/44 (77%)",
   "③": "12/15 (80%)",
@@ -11,8 +11,8 @@
   "평균 ms": "9282"
  },
  "judge_counts": {
-  "rule": 22,
-  "llm": 22
+  "rule": 21,
+  "llm": 23
  },
  "items": [
   {
@@ -987,9 +987,10 @@
    "retrieval_hit": true,
    "cite_first": true,
    "cite_all": true,
-   "judge_by": "rule",
-   "judge_reason": "가능/불가 반대(정답 neg, 답 pos)",
-   "correct": false
+   "judge_by": "llm",
+   "judge_reason": "규칙: 가능/불가 표현을 못 찾음 → Qwen: 예 (정답요지의 핵심 내용인 쿠폰 중복 사용 불가와 적립금 병용 가능 조건이 모두 정확하게 반영되었습니다.)",
+   "llm_verdict": "예",
+   "correct": true
   },
   {
    "id": "A21",

@@ -136,6 +136,9 @@ def verify(question: str, draft_out: dict, passages: list[dict], agent_answer: s
         },
         "changed_from_draft": bool(data.get("changed_from_draft", False)),
     }
+    # 화면(/api/verify·Agent 스트림)과 평가(answer)가 같은 길을 타도록 안전장치는 검증 안에서 건다
+    if config.HANDOFF_GUARD:
+        out = handoff_guard(out)
     return out, rec
 
 
@@ -159,6 +162,13 @@ def handoff_guard(final: dict) -> dict:
     out["handoff"] = True
     out["handoff_reason"] = f"넘김 안전장치: 답 문장이 사람 확인을 안내함(\"{m.group(0)}\")"
     out["guarded"] = True
+    # 상담원 카드가 비지 않게: 검증이 넘기지 않아 요약이 비었으면 답 문장과 남은 판단을 채운다
+    summ = dict(out.get("agent_summary") or {})
+    if not summ.get("what_docs_say"):
+        summ["what_docs_say"] = out.get("final_answer", "")
+    if not summ.get("human_decides"):
+        summ["human_decides"] = "답 문장이 상담원 확인을 안내함. 문서로 확정할 수 없는 부분을 상담원이 판단"
+    out["agent_summary"] = summ
     return out
 
 
@@ -170,9 +180,7 @@ def answer(question: str, retriever_name: str = "basic", qid: str | None = None)
     d, d_rec = draft(question, search_res.get("draft_passages", passages))
     # 검색 방식만 바꿔 비교하려고 Agent가 낸 답은 검증에 넣지 않는다(화면·로그에만 남김).
     # H01에서 Agent의 단정("세탁 후 교환 불가")이 검증을 끌고 가 넘김을 놓친 것을 보고 정함.
-    v, v_rec = verify(question, d, passages)
-    if config.HANDOFF_GUARD:
-        v = handoff_guard(v)
+    v, v_rec = verify(question, d, passages)  # 넘김 안전장치는 verify 안에서(HANDOFF_GUARD)
     total_ms = round((time.perf_counter() - t0) * 1000, 1)
     return {
         "question": question,
