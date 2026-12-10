@@ -2,6 +2,8 @@
 
 Build with Qwen AutoRAG 해커톤(2026-12-10) 자유 아이디어 트랙 출품작입니다.
 
+**한 줄로:** 근거 상담 도우미는 쇼핑몰의 교환·반품·배송 문서끼리 말이 다를 때 어느 문서를 따를지 따져서 근거 문단과 함께 답하고, 문서로 정할 수 없는 질문은 요약을 붙여 상담원에게 넘기는 고객 상담 AI입니다. 검색은 AutoRAG, 답과 검증은 Qwen(qwen3.8-flash 초안, qwen3.7-plus 검증)이 맡습니다. 같은 60문항 시험에서 넘겨야 할 질문을 넘긴 비율이 기본 RAG 16%에서 91%로 올랐고, 괜히 넘긴 답은 135개 중 1개였습니다.
+
 ![상담 화면](docs/screens/hero.png)
 
 ## 문제
@@ -27,6 +29,21 @@ Build with Qwen AutoRAG 해커톤(2026-12-10) 자유 아이디어 트랙 출품�
 - 넘겨야 할 질문을 넘긴 비율(화면 기본값인 AutoRAG lite 검색): 기본 RAG(작은 모델 qwen3.8-flash가 넘김 규칙 없이 한 번에 답, 넘김 칸이 없어 답 문장의 사람 안내만 셈) 16% → 같은 flash에 검증 단계(안전장치 없음) 73% → 같은 flash 검증 + 안전장치 87% → 이 도우미(qwen3.7-plus 검증 + 안전장치) 91%. 늘어난 몫은 안전장치(+6건)가 큰 모델(+2건)보다 큽니다. 괜히 넘긴 답은 135개 중 1개.
 - 문서끼리 말이 다른 조건 문항 정답률(GPT 판정): BM25 문단 20개 78%(35/45), AutoRAG Agent는 평균 12.3개 문단으로 80%(35/44, 맞힌 수 같음), lite와 합친 검색(평가용) 84%(38/45).
 - 처음 보는 19문항에서는 넘김이 67~80%(lite 78%)로 내려갑니다. 약점과 원인은 아래 "처음 보는 19문항"에 적었습니다.
+
+## 누구에게, 얼마나 필요한가
+
+- 전 세계에서 살아 있는 온라인 상점은 약 1,436만 곳입니다(14,364,903곳, 100개 쇼핑몰 플랫폼 집계, [Store Leads](https://storeleads.app/reports) 2026-12-04 갱신). 상점마다 교환·반품·배송 안내와 상품별 특약, 공지가 따로 있고, 같은 질문이 날마다 들어옵니다.
+- 한국 온라인쇼핑 거래액은 2025년 272조 398억 원으로 역대 가장 컸습니다(국가데이터처 「2025년 12월 및 연간 온라인쇼핑 동향」, 2026-02-02 발표, [보도](https://biz.newdaily.co.kr/site/data/html/2026/02/02/2026020200320.amp.html)).
+- Gartner는 2029년까지 흔한 고객 상담 문제의 80%를 에이전트형 AI가 사람 없이 해결할 것으로 내다봤습니다([2025-03-05 발표](https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290)). AI가 혼자 답하는 몫이 커질수록, 틀린 문서를 집었을 때 회사가 지는 책임도 커집니다(위 에어캐나다 사례).
+
+이 도우미를 쓰면 달라지는 점입니다. 숫자는 이 저장소의 60문항 × 3회 시험 기준이고, 실제 쇼핑몰 운영에서 비용이 얼마나 줄어드는지는 재지 않았습니다.
+
+| 쓰는 사람 | 지금 흔한 상담 AI | 근거 상담 도우미 |
+|---|---|---|
+| 고객 | 그럴듯한 답을 받지만 어느 문서에서 왔는지 모름 | 답마다 근거 문단 id, 누르면 원문 |
+| 쇼핑몰 | 특약·공지·옛 FAQ가 다르면 아무 쪽이나 고를 수 있음 | 문서에 적힌 우선순위로 풀고 무엇을 따랐는지 밝힘 |
+| 상담원 | 넘겨야 할 질문도 AI가 답해 버림(기본 RAG는 16%만 사람 안내) | 넘겨야 할 질문 91%를 요약과 함께 넘김, 괜히 넘긴 답은 135개 중 1개 |
+| 운영자 | 문서를 고쳐도 반영이 늦음 | 상담원 판단을 문서에 한 줄 더하면 색인을 새로 고쳐(녹화에서 4.8초) 같은 질문에 바로 답 |
 
 ## 세 장면
 
@@ -215,6 +232,27 @@ DEMO_LIVE=1 PORT=8767 .venv/bin/python -m app.server   # H01 상담원 카드의
 - 넘김 판단을 더 단단하게: 처음 보는 문항에서 ③이 67~80%입니다. 특약과 공지처럼 문서가 우선순위를 정하지 않은 충돌을 따로 찾아내는 점검이 필요합니다.
 - 여러 번 주고받는 상담(되묻기 포함)과 실제 상담 기록으로 넘김 기준 다시 맞추기. 기록이 300문항쯤 쌓이면 AutoRAG의 Learning-to-RAG를 붙일 수 있습니다.
 - Agent 검색 시간(평균 90초): 실시간 상담에는 lite와 안전장치를, 어려운 건 검수에는 합친 검색을 쓰는 식으로 나누는 것을 생각합니다. 지금 합친 검색은 Agent가 끝난 뒤 초안을 만듭니다. lite 초안을 먼저 보여 주는 것은 다음 판에 합니다.
+
+## 자주 묻는 질문
+
+**쇼핑몰 상담 AI는 왜 틀리나요?**
+상품 특약, 옛 FAQ, 시행일이 있는 공지처럼 문서끼리 말이 다를 때 엉뚱한 문단을 잡고도 자신 있게 답하기 때문입니다. 2024년 에어캐나다 챗봇이 정책 페이지와 다른 안내를 했다가 회사가 배상한 사례가 같은 모양입니다.
+
+**기본 RAG와 무엇이 다른가요?**
+검색해서 한 번에 답하는 대신, 작은 모델 초안을 큰 모델이 근거 문단과 맞춰 검증하고, 문서 우선순위로 충돌을 풀고, 풀 수 없으면 넘깁니다. 넘겨야 할 질문을 넘긴 비율이 16%에서 91%가 됐습니다.
+
+**언제 상담원에게 넘기나요?**
+문서 우선순위로도 풀 수 없는 충돌(예: 특약과 공지 사이), 판단에 필요한 값이 문서에 없는 질문, 답 문장이 스스로 사람 확인을 안내하는 경우입니다.
+
+**어떤 모델과 검색을 쓰나요?**
+초안은 qwen3.8-flash, 검증은 qwen3.7-plus, 검색은 AutoRAG lite(기본)와 AutoRAG Agent(복잡한 건), 임베딩은 Qwen3-Embedding-0.6B입니다. 자세한 용도는 "쓴 모델과 용도"에 있습니다.
+
+**실제 회사 자료인가요?**
+아닙니다. 정책 문서 8개와 질문 60개는 공개된 교환·반품 안내와 표준약관 형식을 참고해 새로 쓴 가상 쇼핑몰 자료입니다.
+
+## In English
+
+cs-grounded-helper (근거 상담 도우미, "grounded CS helper") is an open-source customer-support assistant for online stores, built at the Build with Qwen AutoRAG Hackathon (2026-12-10). When store policies conflict (product-specific terms, outdated FAQs, dated notices), it resolves the conflict by the priority the documents themselves state, cites the exact passage, and hands the case to a human agent with a summary when the documents cannot decide. Retrieval uses AutoRAG; drafting and verification use Qwen (qwen3.8-flash and qwen3.7-plus). On the same 60-question benchmark (3 runs), the share of must-handoff questions actually handed off rose from 16% (plain RAG) to 91%, with 1 unnecessary handoff out of 135 answers.
 
 ## AI 사용 표시
 
