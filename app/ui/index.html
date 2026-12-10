@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>근거 상담 도우미</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#6b7380;--line:#e3e6eb;--blue:#2f6fed;--blueSoft:#e8f0ff;--amber:#b7791f;--amberSoft:#fff6e0;--red:#c53030;--redSoft:#fdecec;--green:#2f855a;--greenSoft:#e6f6ee;--gray:#5f6773;--graySoft:#eceff3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:17px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.demo-band{background:#fff3c4;color:#7a5b00;text-align:center;font-size:14px;font-weight:700;padding:4px 0;letter-spacing:.02em}
+header.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font-size:24px;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ctrl{display:flex;align-items:center;gap:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;color:var(--ink);padding:8px 16px;font-size:15px;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff}
+.reset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:14px;color:var(--mute)}
+main{flex:1;display:grid;grid-template-columns:1fr 560px;min-height:0}
+/* 채팅 */
+.chatcol{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
+.chat{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+.empty{margin:auto;text-align:center;color:var(--mute);font-size:17px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;padding:12px 16px;border-radius:18px 18px 6px 18px;max-width:78%}
+.bot{align-self:flex-start;background:#f1f3f6;padding:14px 18px;border-radius:18px 18px 18px 6px;max-width:88%;transition:background .5s,box-shadow .5s}
+.bot.hand{background:var(--redSoft);box-shadow:0 0 0 2px #f3b5b5 inset}
+.bot .txt{transition:opacity .45s,filter .45s,transform .45s;white-space:pre-wrap}
+.bot .txt.out{opacity:0;filter:blur(3px);transform:translateY(-4px)}
+.bot .txt.in{animation:popin .6s ease}
+@keyframes popin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:3px 10px;border-radius:7px;margin-bottom:8px;transition:background .4s,color .4s}
+.b-wait{background:var(--graySoft);color:var(--gray)}
+.b-ok{background:var(--greenSoft);color:var(--green)}
+.b-warn{background:var(--amberSoft);color:var(--amber)}
+.b-hand{background:var(--redSoft);color:var(--red);border:1px solid #f3b5b5}
+.b-err{background:#eee;color:#555}
+.badge.flip{animation:flip .5s ease}
+@keyframes flip{0%{transform:scale(.85);opacity:.3}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.spin{width:13px;height:13px;border:2px solid #c3c8cf;border-top-color:var(--gray);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.changed{display:inline-block;font-size:13px;color:var(--mute);margin-left:8px;font-weight:600}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;font-size:14px;padding:3px 11px;border-radius:999px;background:var(--blueSoft);color:var(--blue);font-weight:700}
+.chip.sel{outline:2px solid var(--blue)}
+.meta{margin-top:8px;font-size:13.5px;color:var(--mute)}
+.handbtn{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:9px;background:var(--red);color:#fff;font-size:15px;font-weight:700;animation:popin .6s ease}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aab1bb;margin-right:5px;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.inputwrap{border-top:1px solid var(--line);padding:14px 28px 18px;background:#fbfcfd}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ex{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink);max-width:100%;text-align:left}
+.ex b{color:var(--blue);margin-right:6px}
+.ex:hover{border-color:var(--blue)}
+form.ask{display:flex;gap:10px}
+form.ask input{flex:1;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+form.ask button{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:0 22px;font-weight:700}
+form.ask button:disabled{background:#9db6ef}
+/* 오른쪽 */
+.side{display:flex;flex-direction:column;min-height:0;background:#fbfcfd}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff;padding:0 12px}
+.tab{border:0;background:none;padding:14px 14px 12px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;position:relative}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.tab .dot-red{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:2px}
+.pane{flex:1;overflow-y:auto;padding:18px 20px;display:none}
+.pane.on{display:block}
+.hint{color:var(--mute);font-size:15px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:10px;transition:box-shadow .4s}
+.doc .src{font-size:13.5px;color:var(--mute);margin-bottom:5px;font-weight:600}
+.doc.dim{color:#8f97a3}
+.doc.focus{box-shadow:0 0 0 2px var(--blue)}
+.doc.flash{animation:flash 1.2s ease}
+@keyframes flash{0%{background:#fff7c2}100%{background:#fff}}
+mark{background:#fff1a8;padding:0 2px;border-radius:3px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc.old{border-color:#f1c27d;background:var(--amberSoft)}
+.doc.new{border-color:#9ad0b4;background:var(--greenSoft)}
+.doc.both{border-color:#f3b5b5;background:#fff}
+.why{font-size:15px;background:#fff;border:1px dashed #d8c08a;border-radius:10px;padding:10px 12px;margin:2px 0 14px}
+.sec{font-size:14px;font-weight:700;color:var(--mute);margin:4px 0 8px}
+.agent{border:1px solid #f3b5b5;background:#fff;border-radius:12px;padding:14px 16px;font-size:16px}
+.agent dl{margin:0}.agent dt{font-size:13.5px;color:var(--mute);margin-top:12px;font-weight:700}.agent dd{margin:2px 0 0}
+.confirm{margin-top:16px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px}
+.confirmed{margin-top:12px;color:var(--green);font-weight:700;font-size:15px}
+.log{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:14.5px}
+.log.new{animation:logflash 1.6s ease}
+@keyframes logflash{0%{background:#e3edff;box-shadow:0 0 0 2px var(--blue)}100%{background:#fff;box-shadow:none}}
+.log .hd{display:flex;align-items:center;gap:8px;font-weight:700}
+.tag{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:6px;letter-spacing:.02em}
+.t-qwen{background:#efe8ff;color:#6b3fd1}
+.t-ar{background:#e2f4f1;color:#0f766e}
+.t-bm{background:var(--graySoft);color:var(--gray)}
+.log .ms{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
+.log .sub{color:var(--mute);margin-top:3px;font-size:13.5px}
+.log code{font:12.5px/1.45 ui-monospace,Menlo,monospace;background:#f4f5f7;border-radius:6px;padding:4px 6px;display:block;margin-top:5px;word-break:break-all;color:#333}
+table.cmp{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:14px}
+.cmp th{font-size:13.5px;color:var(--mute);font-weight:700;line-height:1.35}
+.cmp td{white-space:nowrap;font-size:17px}
+.cmp .frac{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+</style></head>
+<body>
+<div class="demo-band" id="demoBand" hidden>예시 데이터 · 화면 확인용 고정 응답 (실제 Qwen·AutoRAG 호출 아님)</div>
+<header class="bar">
+  <div class="brand"><h1>근거 상담 도우미</h1><p>가상 쇼핑몰 정책 문서 · 답마다 근거 · 어긋나면 상담원에게</p></div>
+  <div class="ctrl">
+    <div class="seg" id="seg">
+      <button data-r="basic">기본 검색</button><button data-r="autorag" class="on">AutoRAG Agent</button>
+    </div>
+    <button class="reset" id="resetBtn">처음으로</button>
+  </div>
+</header>
+<main>
+  <section class="chatcol">
+    <div class="chat" id="chat">
+      <div class="empty" id="empty"><b>무엇이든 물어보세요</b>답마다 어느 정책 문단을 근거로 했는지 함께 보여 드려요.</div>
+    </div>
+    <div class="inputwrap">
+      <div class="examples">
+        <button class="ex" data-q="구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요? 세탁은 안 했어요."><b>이불</b>구름솜 차렵이불 비닐을 뜯고 2주 써 봤는데 반품되나요?</button>
+        <button class="ex" data-q="오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?"><b>제주</b>오늘 제주도로 4만 원어치 주문하면 배송비가 얼마예요?</button>
+        <button class="ex" data-q="데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?"><b>리넨</b>데일리 리넨 셔츠를 처음 빨았더니 길이가 5% 줄었어요. 교환되나요?</button>
+      </div>
+      <form class="ask" id="askForm"><input id="q" autocomplete="off" placeholder="고객 질문을 입력하세요"><button id="sendBtn">보내기</button></form>
+    </div>
+  </section>
+  <aside class="side">
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-t="ev">근거</button>
+      <button class="tab" data-t="ag">상담원 카드<span class="dot-red" id="agDot" hidden></span></button>
+      <button class="tab" data-t="lg">호출 기록<span class="cnt" id="lgCnt">0</span></button>
+      <button class="tab" data-t="cp">비교표</button>
+    </nav>
+    <div class="pane on" id="p-ev"><p class="hint">답 아래 근거 칩(예: PD-02)을 누르면 그 문단 원문이 여기 열립니다.</p></div>
+    <div class="pane" id="p-ag"><p class="hint">상담원에게 넘긴 건이 생기면 카드가 자동으로 열립니다.</p></div>
+    <div class="pane" id="p-lg"><p class="hint" id="lgHint">Qwen API 와 AutoRAG Agent 호출이 생길 때마다 위에 쌓입니다.</p><div id="lgList"></div></div>
+    <div class="pane" id="p-cp"></div>
+  </aside>
+</main>
+<script>
+(function () {
+  "use strict";
+  var qs = new URLSearchParams(location.search);
+  var DEMO = qs.get("demo") === "1";
+  var retr = "autorag";
+  var turnSeq = 0;
+  var callCount = 0;
+  var passageCache = {};
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function fmtMs(v) { if (v == null || isNaN(v)) return "-"; v = Number(v); return v >= 1000 ? (v / 1000).toFixed(1) + "초" : Math.round(v) + "ms"; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  if (DEMO) $("#demoBand").hidden = false;
+
+  // ---------- 탭 ----------
+  function showTab(t) {
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
+    document.querySelectorAll(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + t); });
+    if (t === "cp") loadCompare();
+  }
+  $("#tabs").addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) showTab(b.dataset.t); });
+
+  // ---------- 검색 방식 ----------
+  $("#seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    retr = b.dataset.r;
+    document.querySelectorAll("#seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+
+  // ---------- API ----------
+  async function post(url, body) {
+    var r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error((j && (j.detail || j.error)) || ("HTTP " + r.status));
+    return j;
+  }
+  async function apiDraft(q) { return DEMO ? demoDraft(q) : post("/api/draft", { question: q, retriever: retr }); }
+  async function apiVerify(q, d) { return DEMO ? demoVerify(q, d) : post("/api/verify", { question: q, draft: d, retriever: retr }); }
+  async function getPassage(id) {
+    if (passageCache[id]) return passageCache[id];
+    try { var r = await fetch("/api/passage/" + encodeURIComponent(id)); if (r.ok) { passageCache[id] = await r.json(); return passageCache[id]; } } catch (e) {}
+    if (DEMO && DEMO_PASSAGES[id]) return DEMO_PASSAGES[id];
+    return { id: id, doc: "", text: "(문단을 불러오지 못했습니다)" };
+  }
+
+  // ---------- 호출 기록 ----------
+  var PURPOSE = { draft: "빠른 답", fast: "빠른 답", verify: "검증", judge: "채점" };
+  function addLog(html) {
+    $("#lgHint").hidden = true;
+    var box = el("div", "log new", html);
+    $("#lgList").prepend(box);
+    callCount++; $("#lgCnt").textContent = callCount;
+    setTimeout(function () { box.classList.remove("new"); }, 1700);
+  }
+  function logRetrieval(rt) {
+    if (!rt) return;
+    var isAg = /agent/i.test(rt.name || "");
+    var isAr = isAg || /autorag/i.test(rt.name || "");
+    var label = isAg ? "AutoRAG Agent" : isAr ? "AutoRAG 검색 (lite retrieve)" : "기본 검색 · BM25";
+    var ids = (rt.ids || []).join(", ");
+    addLog('<div class="hd"><span class="tag ' + (isAr ? "t-ar" : "t-bm") + '">' + (isAr ? "AutoRAG" : "BM25") + "</span>" + esc(label) +
+      '<span class="ms">' + fmtMs(rt.ms) + "</span></div>" +
+      '<div class="sub">찾은 문단: <b>' + esc(ids || "-") + "</b></div>" +
+      (rt.command ? "<code>" + esc(Array.isArray(rt.command) ? rt.command.join(" ") : rt.command) + "</code>" : ""));
+  }
+  function logQwen(calls) {
+    (calls || []).forEach(function (c) {
+      var tok = (c.prompt_tokens != null || c.completion_tokens != null)
+        ? "토큰 입력 " + (c.prompt_tokens || 0) + " · 출력 " + (c.completion_tokens || 0) : "";
+      addLog('<div class="hd"><span class="tag t-qwen">Qwen API</span>' + esc(c.model || "qwen") +
+        '<span class="ms">' + fmtMs(c.ms) + "</span></div>" +
+        '<div class="sub">용도: <b>' + esc(PURPOSE[c.purpose] || c.purpose || "-") + "</b>" + (tok ? " · " + tok : "") + "</div>");
+    });
+  }
+
+  // ---------- 근거 패널 ----------
+  var evSeq = 0;
+  async function showEvidence(ids, focusId, turn) {
+    var mine = ++evSeq;
+    var pane = el("div");
+    ids = (ids || []).slice();
+    var conflict = turn && turn.conflict, winners = ((turn && turn.cited) || []).slice();
+    if (conflict && conflict.found && (conflict.ids || []).length >= 2) {
+      pane.appendChild(el("div", "sec", "어긋난 문서"));
+      var vs = el("div", "vs");
+      var cids = conflict.ids.slice(0, 4);
+      var anyCited = cids.some(function (x) { return winners.indexOf(x) >= 0; });
+      var hasFaq = cids.some(function (x) { return /^FQ-/.test(x); });
+      var unresolved = conflict.resolution === "handoff";
+      for (var i = 0; i < cids.length; i++) {
+        var cid = cids[i];
+        var p = await getPassage(cid);
+        // 이긴 쪽: 답에 인용된 문단. 인용으로 못 가르면 FAQ(옛 안내)가 진 쪽.
+        var won = hasFaq ? !/^FQ-/.test(cid) : (anyCited ? winners.indexOf(cid) >= 0 : null);
+        var cls = unresolved || won === null ? "both" : (won ? "new" : "old");
+        var lab = unresolved ? " · 사람이 판단" : won === null ? "" : (won ? " · 따른 문서" : " · 따르지 않음");
+        var d = el("div", "doc " + cls,
+          '<div class="src">' + esc(p.doc) + " · " + esc(cid) + lab + "</div>" +
+          (cls === "new" ? "<mark>" + esc(p.text) + "</mark>" : esc(p.text)));
+        vs.appendChild(d);
+      }
+      pane.appendChild(vs);
+      if (conflict.note) pane.appendChild(el("div", "why", (unresolved ? "어긋난 점: " : "따른 규칙: ") + esc(conflict.note)));
+      pane.appendChild(el("div", "sec", "답의 근거 문단"));
+    }
+    var focusEl = null;
+    for (var k = 0; k < ids.length; k++) {
+      var id = ids[k];
+      var ps = await getPassage(id);
+      var on = !focusId || id === focusId;
+      var box = el("div", "doc" + (on ? "" : " dim") + (id === focusId ? " focus flash" : ""),
+        '<div class="src">' + esc(ps.doc) + " · " + esc(id) + "</div>" + (id === focusId ? "<mark>" + esc(ps.text) + "</mark>" : esc(ps.text)));
+      pane.appendChild(box);
+      if (id === focusId) focusEl = box;
+    }
+    if (!ids.length && !(conflict && conflict.found)) pane.appendChild(el("p", "hint", "이 답에는 인용된 근거 문단이 없습니다."));
+    if (mine !== evSeq) return;  // 더 새 요청이 있으면 버림
+    var host = $("#p-ev"); host.innerHTML = ""; while (pane.firstChild) host.appendChild(pane.firstChild);
+    host.scrollTop = 0;
+    if (focusEl) focusEl.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderChips(wrap, ids, turn) {
+    wrap.innerHTML = "";
+    (ids || []).forEach(function (id) {
+      var c = el("button", "chip", esc(id));
+      c.type = "button";
+      c.addEventListener("click", function () {
+        document.querySelectorAll(".chip.sel").forEach(function (x) { x.classList.remove("sel"); });
+        c.classList.add("sel");
+        showTab("ev");
+        showEvidence(ids, id, turn);
+      });
+      wrap.appendChild(c);
+    });
+  }
+
+  // ---------- 상담원 카드 ----------
+  function showAgentCard(v, q) {
+    var s = v.agent_summary || {};
+    var pane = $("#p-ag");
+    pane.innerHTML = "";
+    var card = el("div", "agent",
+      '<span class="badge b-hand">넘긴 이유: ' + esc(v.handoff_reason || "사람 판단 필요") + "</span>" +
+      "<dl><dt>고객 질문</dt><dd>" + esc(q) + "</dd>" +
+      "<dt>고객이 원하는 것</dt><dd>" + esc(s.customer_ask || "-") + "</dd>" +
+      "<dt>문서가 말하는 것</dt><dd>" + esc(s.what_docs_say || "-") + "</dd>" +
+      "<dt>사람이 정할 것</dt><dd><b>" + esc(s.human_decides || "-") + "</b></dd>" +
+      ((v.cited_ids || []).length ? "<dt>관련 근거</dt><dd>" + v.cited_ids.map(esc).join(", ") + "</dd>" : "") + "</dl>");
+    var btn = el("button", "confirm", "상담원이 확정");
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      var t = new Date();
+      card.appendChild(el("div", "confirmed", "✓ 상담원이 확정함 · " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " 기록"));
+    });
+    card.appendChild(btn);
+    pane.appendChild(card);
+    $("#agDot").hidden = false;
+    showTab("ag");
+  }
+
+  // ---------- 비교표 ----------
+  function pick(o, keys) { if (!o) return null; for (var i = 0; i < keys.length; i++) { if (o[keys[i]] != null) return o[keys[i]]; } return null; }
+  // 값 모양: 0.83 | 83 | "50/60 (83%)" 모두 받는다.
+  function num(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "string") { var m = v.match(/\((\d+(?:\.\d+)?)%\)/) || v.match(/^(\d+(?:\.\d+)?)%$/); if (m) return Number(m[1]); }
+    var n = Number(v); if (isNaN(n)) return null; return n <= 1 ? n * 100 : n;
+  }
+  function pct(v) {
+    var n = num(v); if (n == null) return v == null || v === "" ? "-" : esc(v);
+    var frac = typeof v === "string" ? v.match(/^(\d+\/\d+)/) : null;
+    return n.toFixed(0) + "%" + (frac ? '<span class="frac">' + frac[1] + "</span>" : "");
+  }
+  var METRICS = [
+    { lab: "① 정답률", keys: ["accuracy", "answer_accuracy", "acc", "correct", "①", "m1"] },
+    { lab: "② 근거 일치", keys: ["citation", "citation_match", "grounding", "cite", "②", "m2"] },
+    { lab: "③ 넘길 것 넘김", keys: ["handoff_recall", "handoff", "handoff_hit", "③", "m3"] },
+    { lab: "④ 괜히 넘김 ↓", keys: ["false_handoff", "over_handoff", "unneeded_handoff", "④", "m4"], lower: true }
+  ];
+  async function loadCompare() {
+    var pane = $("#p-cp");
+    pane.innerHTML = '<p class="hint">불러오는 중…</p>';
+    var data = {};
+    try { var r = await fetch("/api/compare"); if (r.ok) data = await r.json(); } catch (e) {}
+    var src = data.results || data;
+    var b = pick(src, ["basic", "bm25", "기본"]);
+    var a = pick(src, ["agent", "autorag", "AutoRAG"]);
+    if (b && b.summary) b = b.summary;
+    if (a && a.summary) a = a.summary;
+    if (!b && !a) { pane.innerHTML = '<div class="sec">같은 60문항 · 기본 검색 vs AutoRAG Agent</div><p class="hint" style="font-size:18px">아직 실행 안 함</p><p class="note">숫자는 <code>logs/compare.json</code> 에서만 읽습니다.</p>'; return; }
+    var head = "<tr><th>" + esc(data.n ? "같은 " + data.n + "문항" : "같은 문항") + "</th>" + METRICS.map(function (m) { return "<th>" + m.lab + "</th>"; }).join("") + "<th>평균 시간</th></tr>";
+    function row(label, o, other, strong) {
+      var cells = METRICS.map(function (m) {
+        var v = pick(o, m.keys), w = pick(other, m.keys), cls = "";
+        if (strong && num(v) != null && num(w) != null && num(v) !== num(w)) {
+          var better = m.lower ? num(v) < num(w) : num(v) > num(w);
+          cls = better ? "up" : "down";
+        }
+        var p2 = pct(v), arrow = cls === "up" ? " ▲" : cls === "down" ? " ▼" : "";
+        var cut = p2.indexOf("<span"); p2 = cut >= 0 ? p2.slice(0, cut) + arrow + p2.slice(cut) : p2 + arrow;
+        return '<td class="' + cls + '">' + p2 + "</td>";
+      }).join("");
+      return "<tr><td>" + (strong ? "<b>" + label + "</b>" : label) + "</td>" + cells + "<td>" + fmtMs(pick(o, ["avg_ms", "mean_ms", "평균 ms", "ms"])) + "</td></tr>";
+    }
+    var html = '<div class="sec">기본 검색 vs AutoRAG Agent</div><table class="cmp">' + head + row("기본 검색", b, a, false) + row("AutoRAG Agent", a, b, true) + "</table>";
+    var extra = [];
+    if (data.created_at || data.generated_at) extra.push("실행 시각 " + esc(data.created_at || data.generated_at));
+    if (data.note) extra.push(esc(data.note));
+    if (data.logs) extra.push("로그 " + esc([].concat(data.logs).join(", ")));
+    html += '<p class="note">④는 낮을수록 좋습니다. 숫자 출처: <code>logs/compare.json</code>' + (extra.length ? " · " + extra.join(" · ") : "") + "</p>";
+    pane.innerHTML = html;
+  }
+
+  // ---------- 대화 ----------
+  function setBadge(b, kind, text) {
+    b.className = "badge " + kind + " flip";
+    b.innerHTML = (kind === "b-wait" ? '<span class="spin"></span>' : "") + esc(text);
+  }
+  function swapText(t, newText, slow) {
+    return new Promise(function (res) {
+      if (t.textContent === newText) return res();
+      t.classList.add("out");
+      setTimeout(function () {
+        t.textContent = newText;
+        t.classList.remove("out"); t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
+        res();
+      }, slow ? 650 : 450);
+    });
+  }
+  var busy = false;
+  async function ask(q) {
+    q = (q || "").trim();
+    if (!q || busy) return;
+    busy = true; $("#sendBtn").disabled = true;
+    var my = ++turnSeq;
+    $("#empty") && $("#empty").remove();
+    var chat = $("#chat");
+    chat.appendChild(el("div", "me", esc(q)));
+    var bot = el("div", "bot", '<div class="dots"><span></span><span></span><span></span></div>');
+    chat.appendChild(bot);
+    chat.scrollTop = chat.scrollHeight;
+    var t0 = performance.now();
+    var d;
+    try { d = await apiDraft(q); } catch (e) {
+      if (my !== turnSeq) return;
+      bot.innerHTML = '<span class="badge b-err">연결 안 됨</span><div class="txt">답을 만들지 못했습니다: ' + esc(e.message) + "</div>";
+      busy = false; $("#sendBtn").disabled = false; document.body.dataset.done = "err"; return;
+    }
+    if (my !== turnSeq) return;
+    var tDraft = performance.now() - t0;
+    logRetrieval(d.retrieval); logQwen(d.qwen_calls);
+    bot.innerHTML = "";
+    var badge = el("span", "badge"); setBadge(badge, "b-wait", "검증 중…");
+    var txt = el("div", "txt", ""); txt.textContent = d.answer || "";
+    var chips = el("div", "chips");
+    var meta = el("div", "meta", "빠른 답 " + fmtMs((d.timings && (d.timings.total_ms || d.timings.total)) || tDraft));
+    bot.append(badge, el("br"), txt, chips, meta);
+    var turn = { cited: d.cited_ids || [], conflict: null };
+    renderChips(chips, d.cited_ids, turn);
+    if ((d.cited_ids || []).length) showEvidence(d.cited_ids, d.cited_ids[0], turn);
+    chat.scrollTop = chat.scrollHeight;
+
+    var t1 = performance.now();
+    var v;
+    try { v = await apiVerify(q, d); } catch (e) {
+      if (my !== turnSeq) return;
+      setBadge(badge, "b-err", "검증 실패 · " + e.message);
+      busy = false; $("#sendBtn").disabled = false; document.body.dataset.done = "err"; return;
+    }
+    if (my !== turnSeq) return;
+    var tVer = performance.now() - t1;
+    var vCited = v.cited_ids || d.cited_ids || [];
+    logQwen(v.qwen_calls);
+    var cited = vCited;
+    turn = { cited: cited, conflict: v.conflict || null };
+    var conflictPolicy = v.conflict && v.conflict.found && !v.handoff;
+    if (v.handoff) {
+      setBadge(badge, "b-hand", "상담원 연결 · 판단이 필요해요");
+      bot.classList.add("hand");
+      var msg = v.final_answer || "이 건은 제가 바로 답드리면 틀릴 수 있어서 상담원에게 연결해 드릴게요. 지금까지 말씀하신 내용은 그대로 전달돼요.";
+      await swapText(txt, msg, true);
+      bot.insertBefore(el("span", "handbtn", "상담원 연결 중…"), chips);
+      showAgentCard(v, q);
+    } else if (conflictPolicy) {
+      var n = Math.max(1, (v.conflict.ids || []).length - 1);
+      setBadge(badge, "b-warn", "문서끼리 어긋남 " + n + "건 → 정책을 따름");
+      if (v.final_answer) await swapText(txt, v.final_answer, false);
+    } else {
+      setBadge(badge, "b-ok", "검증 끝 · 근거 확인");
+      if (v.final_answer) await swapText(txt, v.final_answer, false);
+    }
+    if (v.changed_from_draft) badge.insertAdjacentHTML("afterend", '<span class="changed">· 처음 답에서 바뀜</span>');
+    renderChips(chips, cited, turn);
+    meta.textContent = "빠른 답 " + fmtMs((d.timings && (d.timings.total_ms || d.timings.total)) || tDraft) + " · 검증 " + fmtMs((v.timings && (v.timings.total_ms || v.timings.total)) || tVer);
+    if (!v.handoff) { showTab("ev"); showEvidence(cited, cited[0], turn); }
+    else { showEvidence(cited, null, turn); }
+    chat.scrollTop = chat.scrollHeight;
+    busy = false; $("#sendBtn").disabled = false;
+    setTimeout(function () { document.body.dataset.done = String(my); }, 900);
+  }
+
+  $("#askForm").addEventListener("submit", function (e) { e.preventDefault(); var q = $("#q").value; $("#q").value = ""; ask(q); });
+  document.querySelectorAll(".ex").forEach(function (b) { b.addEventListener("click", function () { ask(b.dataset.q); }); });
+  $("#resetBtn").addEventListener("click", function () {
+    turnSeq++; busy = false; $("#sendBtn").disabled = false;
+    fetch("/api/reset", { method: "POST" }).catch(function () {});
+    $("#chat").innerHTML = '<div class="empty" id="empty"><b>무엇이든 물어보세요</b>답마다 어느 정책 문단을 근거로 했는지 함께 보여 드려요.</div>';
+    $("#p-ev").innerHTML = '<p class="hint">답 아래 근거 칩(예: PD-02)을 누르면 그 문단 원문이 여기 열립니다.</p>';
+    $("#p-ag").innerHTML = '<p class="hint">상담원에게 넘긴 건이 생기면 카드가 자동으로 열립니다.</p>';
+    $("#lgList").innerHTML = ""; $("#lgHint").hidden = false; callCount = 0; $("#lgCnt").textContent = "0";
+    $("#agDot").hidden = true;
+    showTab("ev");
+  });
+
+  // ---------- 예시 데이터 (?demo=1 일 때만) ----------
+  var DEMO_PASSAGES = {};
+  var DEMO_SET = {
+    "이불": {
+      draft: { answer: "네, 반품하실 수 있어요. 이 이불은 30일 체험 상품이라 비닐을 뜯고 쓰셨어도 받은 날부터 30일 안이면 됩니다.", cited_ids: ["PD-02"], confidence: 0.8 },
+      verify: { final_answer: "네, 반품하실 수 있어요. 이 이불은 30일 체험 상품이라 비닐을 뜯고 쓰셨어도 받은 날부터 30일 안이면 됩니다. 세탁하지 않았고 얼룩·냄새가 없어야 해요. 체험 반품 배송비 왕복 7,000원은 고객님이 내시고, 한 번만 쓸 수 있어요.", cited_ids: ["PD-02", "RT-01"], handoff: false, conflict: { found: false, ids: [], resolution: "none", note: "" }, changed_from_draft: true },
+      ids: ["PD-02", "RT-06", "RT-01", "RT-02", "NT-02"]
+    },
+    "제주": {
+      draft: { answer: "12월 무료 배송 행사(3만 원 이상) 중이라 배송비는 무료예요.", cited_ids: ["NT-06", "FQ-04"], confidence: 0.6 },
+      verify: { final_answer: "기본 배송비는 12월 무료 배송 행사(3만 원 이상)라 무료예요. 다만 제주 추가 배송비 3,000원은 행사 중에도 내셔야 해요.", cited_ids: ["NT-06", "SH-04"], handoff: false, conflict: { found: true, ids: ["FQ-04", "SH-04"], resolution: "policy", note: "공지 NT-01 “안내문(FAQ)과 정책 문서가 다르면 정책 문서를 따른다.”" }, changed_from_draft: true },
+      ids: ["NT-06", "FQ-04", "SH-04", "SH-01", "NT-01"]
+    },
+    "리넨": {
+      draft: { answer: "세탁 후에는 교환·반품이 어려워요.", cited_ids: ["PD-03"], confidence: 0.5 },
+      verify: { final_answer: "이 건은 제가 바로 답드리면 틀릴 수 있어서 상담원에게 연결해 드릴게요. 지금까지 말씀하신 내용은 그대로 전달돼요.", cited_ids: ["PD-03", "SZ-05"], handoff: true, handoff_reason: "문서끼리 어긋남", conflict: { found: true, ids: ["PD-03", "SZ-05"], resolution: "handoff", note: "" }, agent_summary: { customer_ask: "리넨 셔츠(LN-1150) 첫 세탁 후 길이 5% 수축, 교환 요청", what_docs_say: "특약 PD-03은 세탁 뒤 교환·반품 불가, 사이즈 안내 SZ-05는 수축률이 상세 표기보다 크면 1회 교환. 이 상품은 수축률이 안 적혀 있음", human_decides: "불량(수축률 초과)으로 볼지" }, changed_from_draft: true },
+      ids: ["PD-03", "SZ-05", "RT-03", "RT-01", "SZ-01"]
+    }
+  };
+  function demoKey(q) { return /이불/.test(q) ? "이불" : /제주/.test(q) ? "제주" : /리넨/.test(q) ? "리넨" : null; }
+  async function demoDraft(q) {
+    await sleep(900);
+    var s = DEMO_SET[demoKey(q)];
+    var arName = retr === "autorag";
+    var base = s ? s.draft : { answer: "(예시 데이터에는 이 질문의 답이 없습니다)", cited_ids: [], confidence: 0 };
+    return Object.assign({}, base, {
+      timings: { total_ms: 1450 },
+      qwen_calls: [{ model: "qwen3.8-flash", ms: 980, purpose: "draft", prompt_tokens: 1820, completion_tokens: 96 }],
+      retrieval: { name: arName ? "autorag" : "basic", ms: arName ? 410 : 12, ids: s ? s.ids : [], command: arName ? "autorag lite retrieve \"" + q + "\" --top-k 5 --json" : "" }
+    });
+  }
+  async function demoVerify(q, d) {
+    await sleep(1600);
+    var s = DEMO_SET[demoKey(q)];
+    var base = s ? s.verify : { final_answer: d.answer, cited_ids: [], handoff: false, conflict: { found: false, ids: [] } };
+    return Object.assign({}, base, {
+      timings: { total_ms: 2900 },
+      qwen_calls: [{ model: "qwen3.7-plus", ms: 2650, purpose: "verify", prompt_tokens: 2410, completion_tokens: 210 }]
+    });
+  }
+
+  // ---------- 자동 질문 (캡처·시연용: ?ask=C04|C05|H01) ----------
+  var AUTO = { C04: 0, C05: 1, H01: 2 };
+  var autoKey = qs.get("ask");
+  // ?r=basic|autorag|agent : AutoRAG 쪽 버튼이 보낼 검색 이름을 바꾼다(기본 autorag).
+  var rq = qs.get("r");
+  if (rq && rq !== "basic") { document.querySelector("#seg button:last-child").dataset.r = rq; retr = rq; }
+  if (rq === "basic") document.querySelector('#seg button[data-r="basic"]').click();
+  if (autoKey && AUTO[autoKey] != null) {
+    setTimeout(function () { document.querySelectorAll(".ex")[AUTO[autoKey]].click(); }, 300);
+  }
+  if (qs.get("tab")) showTab(qs.get("tab"));
+})();
+</script>
+</body></html>
