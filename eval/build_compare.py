@@ -25,6 +25,7 @@ LABELS = {
     "basic20": "(공정 비교) 기본 검색, 문단 20개",
     "hybrid": "AutoRAG lite 초안 + Agent 근거 더해 검증",
     "autorag-flashverify": "(비교) AutoRAG lite, 검증도 qwen3.8-flash",
+    "autorag-flashverify-guard": "(비교) AutoRAG lite, 검증도 qwen3.8-flash + 넘김 안전장치",
     "basic-guard": "기본 검색 + 넘김 안전장치",
     "autorag-guard": "AutoRAG lite + 넘김 안전장치",
     "agent-guard": "AutoRAG Agent + 넘김 안전장치",
@@ -83,15 +84,21 @@ def build_row(retriever: str, runs: list[Path]) -> dict | None:
     row["log"] = row["logs"][-1]
     # 공정 비교: 검증 단계에 들어간 근거 문단 수(검색마다 다르다)
     counts = []
+    by_type = {}
     for r in runs:
         for line in r.read_text(encoding="utf-8").splitlines():
             try:
-                counts.append(len(json.loads(line).get("retrieved_ids") or []))
+                rec = json.loads(line)
             except Exception:
-                pass
+                continue
+            n_ids = len(rec.get("retrieved_ids") or [])
+            counts.append(n_ids)
+            by_type.setdefault(rec.get("type") or "?", []).append(n_ids)
     if counts:
         row["passages_avg"] = round(sum(counts) / len(counts), 1)
         row["passages_max"] = max(counts)
+        # 문항 유형(답함·조건·넘김)별 평균 문단 수
+        row["passages_avg_by_type"] = {t: round(sum(v) / len(v), 1) for t, v in sorted(by_type.items())}
     if retriever in ("agent", "hybrid"):
         # cached 실행의 평균 ms에는 Agent 검색 시간이 빠져 있다. 원본 실행(logs/agent_raw)의 시간을 따로 더한다.
         # 이 실행에 든 문항의 원본 실행만(다른 문항 세트의 agent_raw가 섞이지 않게, Codex 검토 12-10)

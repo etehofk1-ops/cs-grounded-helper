@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-10T14:00",
+ "generated_at": "2026-12-10T15:42",
  "n": 60,
- "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 45문항 중 넘긴 비율.",
+ "note": "회차를 모두 합친 비율. *_range는 회차별 최저~최고. ①②는 넘기지 않은 답만, ④는 답할 수 있는 문항 중 넘긴 비율.",
  "since": "20261210_131200",
  "rows": [
   {
@@ -40,7 +40,12 @@
    "ms": 7843,
    "log": "logs/run_basic_20261210_132228.jsonl",
    "passages_avg": 5.0,
-   "passages_max": 5
+   "passages_max": 5,
+   "passages_avg_by_type": {
+    "넘김": 5.0,
+    "답함": 5.0,
+    "조건": 5.0
+   }
   },
   {
    "key": "basic20",
@@ -78,7 +83,12 @@
    "ms": 8116,
    "log": "logs/run_basic20_20261210_134615.jsonl",
    "passages_avg": 20.0,
-   "passages_max": 20
+   "passages_max": 20,
+   "passages_avg_by_type": {
+    "넘김": 20.0,
+    "답함": 20.0,
+    "조건": 20.0
+   }
   },
   {
    "key": "autorag",
@@ -116,7 +126,12 @@
    "ms": 9199,
    "log": "logs/run_autorag_20261210_132421.jsonl",
    "passages_avg": 20.0,
-   "passages_max": 24
+   "passages_max": 24,
+   "passages_avg_by_type": {
+    "넘김": 20.1,
+    "답함": 20.2,
+    "조건": 19.3
+   }
   },
   {
    "key": "agent",
@@ -155,6 +170,11 @@
    "log": "logs/run_agent_20261210_132852.jsonl",
    "passages_avg": 9.9,
    "passages_max": 31,
+   "passages_avg_by_type": {
+    "넘김": 11.5,
+    "답함": 7.9,
+    "조건": 12.3
+   },
    "search_ms": 90465,
    "ms_total": 98331,
    "search_note": "Agent 검색 60문항 원본 실행 평균(3~6개 동시 실행)"
@@ -196,6 +216,11 @@
    "log": "logs/run_hybrid_20261210_134106.jsonl",
    "passages_avg": 21.9,
    "passages_max": 33,
+   "passages_avg_by_type": {
+    "넘김": 23.2,
+    "답함": 20.8,
+    "조건": 22.9
+   },
    "search_ms": 90465,
    "ms_total": 101287,
    "search_note": "Agent 검색 60문항 원본 실행 평균(3~6개 동시 실행)"
@@ -236,7 +261,55 @@
    "ms": 6359,
    "log": "logs/run_autorag-flashverify_20261210_133926.jsonl",
    "passages_avg": 20.0,
-   "passages_max": 24
+   "passages_max": 24,
+   "passages_avg_by_type": {
+    "넘김": 20.1,
+    "답함": 20.2,
+    "조건": 19.3
+   }
+  },
+  {
+   "key": "autorag-flashverify-guard",
+   "label": "(비교) AutoRAG lite, 검증도 qwen3.8-flash + 넘김 안전장치",
+   "n_runs": 3,
+   "logs": [
+    "logs/run_autorag-flashverify-guard_20261210_133610.jsonl",
+    "logs/run_autorag-flashverify-guard_20261210_133749.jsonl",
+    "logs/run_autorag-flashverify-guard_20261210_133926.jsonl"
+   ],
+   "acc": "117/134",
+   "acc_p": 0.8731,
+   "acc_range": [
+    0.8444,
+    0.8889
+   ],
+   "cite": "128/134",
+   "cite_p": 0.9552,
+   "cite_range": [
+    0.9545,
+    0.9556
+   ],
+   "handoff": "39/45",
+   "handoff_p": 0.8667,
+   "handoff_range": [
+    0.8,
+    0.9333
+   ],
+   "over": "1/135",
+   "over_p": 0.0074,
+   "over_range": [
+    0.0,
+    0.0222
+   ],
+   "ms": 6359,
+   "log": "logs/run_autorag-flashverify-guard_20261210_133926.jsonl",
+   "passages_avg": 20.0,
+   "passages_max": 24,
+   "passages_avg_by_type": {
+    "넘김": 20.1,
+    "답함": 20.2,
+    "조건": 19.3
+   }
   },
   {
    "key": "basic-guard",
@@ -274,7 +347,12 @@
    "ms": 7843,
    "log": "logs/run_basic-guard_20261210_132228.jsonl",
    "passages_avg": 5.0,
-   "passages_max": 5
+   "passages_max": 5,
+   "passages_avg_by_type": {
+    "넘김": 5.0,
+    "답함": 5.0,
+    "조건": 5.0
+   }
   },
   {
    "key": "basic20-guard",
@@ -312,7 +390,12 @@
    "ms": 8116,
    "log": "logs/run_basic20-guard_20261210_134615.jsonl",
    "passages_avg": 20.0,
-   "passages_max": 20
+   "passages_max": 20,
+   "passages_avg_by_type": {
+    "넘김": 20.0,
+    "답함": 20.0,
+    "조건": 20.0
+   }
   },
   {
    "key": "autorag-guard",
@@ -350,7 +433,12 @@
    "ms": 9199,
    "log": "logs/run_autorag-guard_20261210_132421.jsonl",
    "passages_avg": 20.0,
-   "passages_max": 24
+   "passages_max": 24,
+   "passages_avg_by_type": {
+    "넘김": 20.1,
+    "답함": 20.2,
+    "조건": 19.3
+   }
   },
   {
    "key": "agent-guard",
@@ -388,7 +476,12 @@
    "ms": 7866,
    "log": "logs/run_agent-guard_20261210_132852.jsonl",
    "passages_avg": 9.9,
-   "passages_max": 31
+   "passages_max": 31,
+   "passages_avg_by_type": {
+    "넘김": 11.5,
+    "답함": 7.9,
+    "조건": 12.3
+   }
   },
   {
    "key": "hybrid-guard",
@@ -426,7 +519,12 @@
    "ms": 10822,
    "log": "logs/run_hybrid-guard_20261210_134106.jsonl",
    "passages_avg": 21.9,
-   "passages_max": 33
+   "passages_max": 33,
+   "passages_avg_by_type": {
+    "넘김": 23.2,
+    "답함": 20.8,
+    "조건": 22.9
+   }
   }
  ]
 }

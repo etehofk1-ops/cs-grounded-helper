@@ -139,12 +139,16 @@ def verify(question: str, draft_out: dict, passages: list[dict], agent_answer: s
     # 화면(/api/verify·Agent 스트림)과 평가(answer)가 같은 길을 타도록 안전장치는 검증 안에서 건다
     if config.HANDOFF_GUARD:
         out = handoff_guard(out)
+        # 안전장치가 넘김으로 바꾼 건은 고객 질문 칸이 비어 있을 수 있어 질문 원문으로 채운다
+        if out.get("guarded") and not out["agent_summary"].get("customer_ask"):
+            out["agent_summary"] = {**out["agent_summary"], "customer_ask": question}
     return out, rec
 
 
 # 넘김 안전장치: 검증 모델이 답 문장에서는 "상담원에게 요청하세요"처럼 사람 확인을 안내하면서
-# handoff 표시를 빠뜨리는 경우가 있다(오늘 실행 로그에서 H09·H15). 문장과 표시가 어긋나면 넘김으로 맞춘다.
-# 특정 문항을 보고 고른 규칙이 아니라 '답이 스스로 사람에게 미룬다'는 일반 신호만 본다.
+# handoff 표시를 빠뜨리는 경우가 있다. 오늘 60문항 실행 로그(H09·H15)에서 이 실패를 보고 만든 규칙이다.
+# 문항 번호나 정답을 보지 않고 '답 문장이 스스로 사람에게 미룬다'는 신호만 보지만, 개발용 문항을 보고 만들었으므로
+# 효과는 처음 보는 19문항 결과(README)로 따로 확인했다.
 # "고객센터로 연락"은 문서가 정상 안내로 쓰는 말이라(C12·A14) 넣지 않았다.
 HANDOFF_PAT = re.compile(
     r"상담원(에게|께|과|이)[^.。]{0,20}(요청|문의|확인|연결|안내|판단)"
