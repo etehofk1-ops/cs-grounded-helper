@@ -26,7 +26,7 @@ Build with Qwen AutoRAG 해커톤(2026-12-10) 자유 아이디어 트랙 출품�
 
 **한눈에 보는 결과** (60문항 × 3회, 자세한 표는 아래)
 
-- 넘겨야 할 질문을 넘긴 비율(화면 기본값인 AutoRAG lite 검색): 기본 RAG(작은 모델 qwen3.8-flash가 넘김 규칙 없이 한 번에 답, 넘김 칸이 없어 답 문장의 사람 안내만 셈) 16% → 같은 flash에 검증 단계(안전장치 없음) 73% → 같은 flash 검증 + 안전장치 87% → 이 도우미(qwen3.7-plus 검증 + 안전장치) 91%. 늘어난 몫은 안전장치(+6건)가 큰 모델(+2건)보다 큽니다. 괜히 넘긴 답은 135개 중 1개.
+- 넘겨야 할 질문을 넘긴 비율(화면 기본값인 AutoRAG lite 검색): 기본 RAG(작은 모델 qwen3.8-flash가 넘김 규칙 없이 한 번에 답, 넘김 칸이 없어 답 문장의 사람 안내만 셈) 16% → 같은 flash에 검증 단계(안전장치 없음) 73% → 같은 flash 검증 + 안전장치(답 문장이 사람 확인을 안내하는데 넘김 표시가 빠지면 넘김으로 맞춤, 영상의 "넘김 누락 보정") 87% → 이 도우미(qwen3.7-plus 검증 + 안전장치) 91%. 늘어난 몫은 안전장치(+6건)가 큰 모델(+2건)보다 큽니다. 괜히 넘긴 답은 135개 중 1개.
 - 문서끼리 말이 다른 조건 문항 정답률(GPT 판정): BM25 문단 20개 78%(35/45), AutoRAG Agent는 평균 12.3개 문단으로 80%(35/44, 맞힌 수 같음), lite와 합친 검색(평가용) 84%(38/45).
 - 처음 보는 19문항에서는 넘김이 67~80%(lite 78%)로 내려갑니다. 약점과 원인은 아래 "처음 보는 19문항"에 적었습니다.
 
@@ -104,7 +104,7 @@ Qwen API는 OpenAI 호환 엔드포인트로 부르고, 모든 호출을 모델�
 
 - ①은 답함·조건 45문항 × 3회 중 넘기지 않은 답만 셉니다. 넘김 15문항은 ①에 들어가지 않아 분모가 거의 같습니다. 초안 답은 GPT로 다시 판정하지 않아서, 이 표의 ①은 양쪽 모두 Qwen 판정으로 견줬습니다.
 - 기본 RAG에는 넘김 칸이 없으니 ③은 구조상 0%입니다. 그래서 답 문장이 "상담원에게 문의" 같은 안내를 한 경우까지 넘김으로 쳐 준 값(16~27%)과 견줬습니다.
-- 같은 flash 모델에 검증 단계(우선순위·넘김 기준)만 더해도 ③이 73%로 오릅니다. 차이는 큰 모델보다 검증 단계와 넘김 기준에서 먼저 나옵니다. lite 검색 기준으로 단계마다 보면 기본 RAG 16% → 같은 flash에 검증 단계와 넘김 기준 73% → 검증을 plus로 78% → 안전장치 91%입니다. 큰 모델로 바꾸는 것(+4.4%p, 45문항 중 2개)보다 검증 단계와 넘김 기준(+57.8%p)이 훨씬 큽니다.
+- 같은 flash 모델에 검증 단계(우선순위·넘김 기준)만 더해도 ③이 73%로 오릅니다. 차이는 큰 모델보다 검증 단계와 넘김 기준에서 먼저 나옵니다. lite 검색 기준으로 단계마다 보면 기본 RAG 16% → 같은 flash에 검증 단계와 넘김 기준 73% → 안전장치 87% → 검증을 plus로 91%입니다(plus를 먼저 바꾸면 73% → 78% → 91%). 큰 모델로 바꾸는 몫은 어느 순서로 봐도 넘겨야 할 답 45개 중 2개(+4.4%p)이고, 검증 단계와 넘김 기준(+57.8%p)과 안전장치(+13.3%p, 6개)가 훨씬 큽니다.
 - 기본 RAG는 넘겨야 할 질문(문서끼리 풀 수 없게 어긋남, 판단에 필요한 값이 문서에 없음)에도 그럴듯한 답을 내보냅니다. 반품·환불처럼 뒤집기 어려운 안내가 여기서 나옵니다.
 - 정답률은 비슷합니다. 차이는 "답할 때"가 아니라 "답하면 안 될 때"에서 납니다. BM25 기준에서는 기본 RAG의 ①(82%)이 이 도우미(80%)보다 조금 높습니다.
 - 이 표의 차이는 우선순위·넘김 기준, 검증 단계, 큰 검증 모델, 안전장치를 함께 넣은 결과입니다. "같은 규칙을 지시문에 넣고 한 번에 답하게 한" 비교는 하지 못해서, 두 단계로 나눈 것만의 효과는 따로 재지 않았습니다(다음 판).
@@ -170,7 +170,7 @@ AutoRAG Agent가 보탠 것은 **문서끼리 말이 다른 조건 문항**에�
 
 ### 정답 판정 교차 확인
 
-①에서 규칙으로 정하지 못한 문항은 Qwen(qwen3.7-plus)이 판정합니다. 이 판정이 Qwen 답에 후할 수 있어서, Qwen이 판정한 답 275개(60문항 전 회차)와 36개(처음 보는 문항)를 GPT가 Qwen 판정을 보지 않고 다시 판정했습니다(`logs/judge_gpt_60.csv`, `logs/judge_gpt_holdout.csv`). 같은 답이 여러 회차에 나오면 한 번만 판정했습니다. 안전장치를 켜기 전 실행에서 Qwen이 판정한 437건(60문항 400, 처음 보는 문항 37)을 견주면 일치율은 86%(85%, 95%)입니다. 어긋난 62건 중 61건은 Qwen이 "맞다", GPT가 "아니다"로 본 쪽이었습니다. 그래서 위 표의 ① 첫 숫자를 GPT 판정으로 적었습니다. 처음 계획한 "사람이 10건을 눈으로 확인"은 마감 전에 하지 못했고, GPT 전수 교차 판정으로 대신했습니다.
+①에서 규칙으로 정하지 못한 문항은 Qwen(qwen3.7-plus)이 판정합니다. 이 판정이 Qwen 답에 후할 수 있어서, Qwen이 판정한 답 275개(60문항 전 회차)와 36개(처음 보는 문항)를 GPT가 Qwen 판정을 보지 않고 다시 판정했습니다(`logs/judge_gpt_60.csv`, `logs/judge_gpt_holdout.csv`). 같은 답이 여러 회차에 나오면 한 번만 판정했습니다. 안전장치를 켜기 전 실행에서 Qwen이 판정한 437건(60문항 400, 처음 보는 문항 37)을 견주면 일치율은 86%(85%, 95%)입니다. 어긋난 62건 중 61건은 Qwen이 "맞다", GPT가 "아니다"로 본 쪽이었습니다. 그래서 위 표의 ① 첫 숫자를 GPT 판정으로 적었습니다. 저장소의 `logs/judge_crosscheck.json`(105건, 일치 87%)은 방식마다 최근 1회만 견준 첫 교차 판정이고, 437건 집계에 쓴 회차별 대조표는 저장소에 넣지 않았습니다. 처음 계획한 "사람이 10건을 눈으로 확인"은 마감 전에 하지 못했고, GPT 전수 교차 판정으로 대신했습니다.
 
 ## 실행
 
@@ -252,7 +252,7 @@ DEMO_LIVE=1 PORT=8767 .venv/bin/python -m app.server   # H01 상담원 카드의
 
 ## In English
 
-cs-grounded-helper (근거 상담 도우미, "grounded CS helper") is an open-source customer-support assistant for online stores, built at the Build with Qwen AutoRAG Hackathon (2026-12-10). When store policies conflict (product-specific terms, outdated FAQs, dated notices), it resolves the conflict by the priority the documents themselves state, cites the exact passage, and hands the case to a human agent with a summary when the documents cannot decide. Retrieval uses AutoRAG; drafting and verification use Qwen (qwen3.8-flash and qwen3.7-plus). On the same 60-question benchmark (3 runs), the share of must-handoff questions actually handed off rose from 16% (plain RAG) to 91%, with 1 unnecessary handoff out of 135 answers.
+cs-grounded-helper (근거 상담 도우미, "grounded CS helper") is a public GitHub project: a customer-support assistant for online stores, built at the Build with Qwen AutoRAG Hackathon (2026-12-10). When store policies conflict (product-specific terms, outdated FAQs, dated notices), it resolves the conflict by the priority the documents themselves state, cites the exact passage, and hands the case to a human agent with a summary when the documents cannot decide. Retrieval uses AutoRAG; drafting and verification use Qwen (qwen3.8-flash and qwen3.7-plus). On the same 60-question benchmark (3 runs), the share of must-handoff questions actually handed off rose from 16% (plain RAG) to 91%, with 1 unnecessary handoff out of 135 answers.
 
 ## AI 사용 표시
 
