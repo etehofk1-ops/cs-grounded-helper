@@ -7,18 +7,22 @@ import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from app import config, pipeline
+from app import config, pipeline, retrieve_agent
 from eval.common import load_questions
 
 
-def run_one(q: dict, retriever: str) -> dict:
+def run_one(q: dict, retriever: str, agent_live: bool = False) -> dict:
     row = {"id": q["id"], "type": q["유형"], "question": q["질문"], "retriever": retriever}
     try:
-        r = pipeline.answer(q["질문"], retriever)
+        if retriever == "agent" and not agent_live and not retrieve_agent.has_cached(q["id"]):
+            raise FileNotFoundError(f"agent 캐시 없음: {retrieve_agent.RAW_DIR.name}/{q['id']}.json (--agent-live 로 직접 호출 가능)")
+        r = pipeline.answer(q["질문"], retriever, qid=q["id"])
         calls = r["qwen_calls"]
         row.update({
             "retrieved_ids": r["search"]["ids"],
             "search_command": r["search"].get("command"),
+            "search_mode": r["search"].get("mode"),
+            "agent_answer": r["search"].get("agent_answer"),
             "draft": r["draft"],
             "final": r["final"],
             "answer": r["answer"],
@@ -42,6 +46,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--ids", help="쉼표 구분 문항 id")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--agent-live", action="store_true", help="agent 캐시가 없으면 autorag search 를 직접 부름(문항당 약 2분)")
     args = ap.parse_args()
 
     qs = load_questions()
@@ -59,7 +64,7 @@ def main():
     t0 = time.perf_counter()
     rows = {}
     with ThreadPoolExecutor(max_workers=min(4, args.workers)) as ex, open(out_path, "w", encoding="utf-8") as f:
-        futs = {ex.submit(run_one, q, args.retriever): q["id"] for q in qs}
+        futs = {ex.submit(run_one, q, args.retriever, args.agent_live): q["id"] for q in qs}
         for fut in as_completed(futs):
             row = fut.result()
             rows[row["id"]] = row

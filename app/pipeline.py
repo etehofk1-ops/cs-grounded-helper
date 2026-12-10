@@ -2,11 +2,13 @@
 import json
 import time
 
-from app import config, qwen, retrieve_autorag, retrieve_basic
+from app import config, qwen, retrieve_agent, retrieve_autorag, retrieve_basic
 
 RETRIEVERS = {
-    "basic": lambda q: retrieve_basic.retrieve(q, top_k=5),
-    "autorag": lambda q: retrieve_autorag.retrieve(q, mode="lite", top_k=5),
+    "basic": lambda q, qid=None: retrieve_basic.retrieve(q, top_k=5),
+    "autorag": lambda q, qid=None: retrieve_autorag.retrieve(q, mode="lite", top_k=5),
+    # agent: qid가 있고 logs/agent_raw/<qid>.json이 있으면 cached, 아니면 live(문항당 약 2분)
+    "agent": lambda q, qid=None: retrieve_agent.retrieve(q, qid=qid, mode="auto"),
 }
 
 DRAFT_SYSTEM = """너는 쇼핑몰 '결마켓' 고객센터 상담 보조다. 아래 [근거 문단]만 보고 고객 질문에 답한다.
@@ -48,8 +50,8 @@ def _norm_ids(ids, valid: set[str]) -> list[str]:
     return out
 
 
-def search(question: str, retriever: str) -> dict:
-    return RETRIEVERS[retriever](question)
+def search(question: str, retriever: str, qid: str | None = None) -> dict:
+    return RETRIEVERS[retriever](question, qid)
 
 
 def draft(question: str, passages: list[dict]) -> tuple[dict, dict]:
@@ -64,10 +66,11 @@ def draft(question: str, passages: list[dict]) -> tuple[dict, dict]:
     return out, rec
 
 
-def verify(question: str, draft_out: dict, passages: list[dict]) -> tuple[dict, dict]:
+def verify(question: str, draft_out: dict, passages: list[dict], agent_answer: str = "") -> tuple[dict, dict]:
+    extra = f"\n\n[에이전트 초안(AutoRAG Agent 답, 참고용)]\n{agent_answer}" if agent_answer else ""
     user = (
         f"[오늘 날짜] {config.today()}\n\n[근거 문단]\n{_passages_text(passages)}\n\n[고객 질문]\n{question}\n\n"
-        f"[초안]\n{json.dumps(draft_out, ensure_ascii=False)}"
+        f"[초안]\n{json.dumps(draft_out, ensure_ascii=False)}{extra}"
     )
     data, rec = qwen.chat_json(VERIFY_SYSTEM, user, config.QWEN_MODEL, "verify", thinking=config.QWEN_VERIFY_THINKING)
     valid = {p["id"] for p in passages}
@@ -94,12 +97,12 @@ def verify(question: str, draft_out: dict, passages: list[dict]) -> tuple[dict, 
     return out, rec
 
 
-def answer(question: str, retriever_name: str = "basic") -> dict:
+def answer(question: str, retriever_name: str = "basic", qid: str | None = None) -> dict:
     t0 = time.perf_counter()
-    search_res = search(question, retriever_name)
+    search_res = search(question, retriever_name, qid)
     passages = search_res["passages"]
     d, d_rec = draft(question, passages)
-    v, v_rec = verify(question, d, passages)
+    v, v_rec = verify(question, d, passages, search_res.get("agent_answer", ""))
     total_ms = round((time.perf_counter() - t0) * 1000, 1)
     return {
         "question": question,
@@ -111,6 +114,7 @@ def answer(question: str, retriever_name: str = "basic") -> dict:
         "answer": v["final_answer"],
         "cited_ids": v["cited_ids"],
         "handoff": v["handoff"],
+        # agent cached면 search ms는 Agent를 미리 돌린 시간(기록값)
         "ms": {"search": search_res["ms"], "draft": d_rec["ms"], "verify": v_rec["ms"], "total": total_ms},
         "qwen_calls": [d_rec, v_rec],
     }
